@@ -1,11 +1,12 @@
 
 import {configureStore} from '@reduxjs/toolkit';
-import { despachoActions, terminalActions } from '@presentation/actions';
+import { despachoActions, terminalActions,utilitarioActions } from '@presentation/actions';
 
 export const store =configureStore({
     reducer:{
         despacho: despachoActions.reducer,
-        terminal: terminalActions.reducer
+        terminal: terminalActions.reducer,
+        utilitario: utilitarioActions.reducer
     },
     middleware: (getDefaultMiddleware) => getDefaultMiddleware({serializableCheck: false,}),
 })

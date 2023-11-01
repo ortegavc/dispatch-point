@@ -18,7 +18,8 @@
       "@interfaces/*": ["interfaces/*"],
       "@graphql/*":["graphql/*"],
       "@services/*":["services/*"],
-      "@eventDispatcher/*":["eventDispatcher/*"]
+      "@eventDispatcher/*":["eventDispatcher/*"],
+      "@components/*":["components/*"]
   }
 },
   "files": ["src/msp-shared.tsx"],
