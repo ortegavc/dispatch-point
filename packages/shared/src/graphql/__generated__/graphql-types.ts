@@ -4841,6 +4841,103 @@ export type TerminalUsuarioListQuery = {
     }> | null;
 };
 
+export type DespachoCollectionFieldsFragment = {
+    __typename?: "DespachoCollectionType";
+    data?: Array<{
+        __typename?: "DespachoForCollection";
+        id?: number | null;
+        tipotransaccion_id?: number | null;
+        tipodocumento_id?: number | null;
+        ejercicio?: number | null;
+        periodo?: number | null;
+        fechaegreso?: any | null;
+        documentorespaldo?: string | null;
+        numerotransaccion?: string | null;
+        usuariocreacion_id?: string | null;
+        turno_id?: number | null;
+        tipotransaccion: { __typename?: "TipoTransaccion"; id: number; nombre: string };
+        entidadorigen?: { __typename?: "Entidad"; id: number; nombre?: string | null; unicodigo?: string | null } | null;
+        usuariocreacion?: {
+            __typename?: "Usuario";
+            nombre: string;
+            nombres: string;
+            nombreusuario: string;
+            apellidos: string;
+        } | null;
+        turno?: {
+            __typename?: "TurnoBasic";
+            id: number;
+            numerodispensacion: number;
+            numeroturno: string;
+            fechainicio: any;
+            fechacierre?: any | null;
+            terminal?: { __typename?: "TerminalDespacho"; nombre: string; codigo: string } | null;
+        } | null;
+        colaborador?: { __typename?: "PacienteDespacho"; nombre?: string | null; identificacion?: string | null } | null;
+    }> | null;
+    pageInfo?: {
+        __typename?: "PageInfo";
+        count?: number | null;
+        hasNextPage?: boolean | null;
+        hasPreviousPage?: boolean | null;
+        limit?: number | null;
+        offset?: number | null;
+    } | null;
+};
+
+export type DespachoCollectionQueryVariables = Exact<{
+    inputWhere?: InputMaybe<DespachoFilterInput>;
+    inputOrder?: InputMaybe<StringOrderInput>;
+    inputPagination?: InputMaybe<PaginationInput>;
+}>;
+
+export type DespachoCollectionQuery = {
+    __typename?: "Query";
+    despachoCollection?: {
+        __typename?: "DespachoCollectionType";
+        data?: Array<{
+            __typename?: "DespachoForCollection";
+            id?: number | null;
+            tipotransaccion_id?: number | null;
+            tipodocumento_id?: number | null;
+            ejercicio?: number | null;
+            periodo?: number | null;
+            fechaegreso?: any | null;
+            documentorespaldo?: string | null;
+            numerotransaccion?: string | null;
+            usuariocreacion_id?: string | null;
+            turno_id?: number | null;
+            tipotransaccion: { __typename?: "TipoTransaccion"; id: number; nombre: string };
+            entidadorigen?: { __typename?: "Entidad"; id: number; nombre?: string | null; unicodigo?: string | null } | null;
+            usuariocreacion?: {
+                __typename?: "Usuario";
+                nombre: string;
+                nombres: string;
+                nombreusuario: string;
+                apellidos: string;
+            } | null;
+            turno?: {
+                __typename?: "TurnoBasic";
+                id: number;
+                numerodispensacion: number;
+                numeroturno: string;
+                fechainicio: any;
+                fechacierre?: any | null;
+                terminal?: { __typename?: "TerminalDespacho"; nombre: string; codigo: string } | null;
+            } | null;
+            colaborador?: { __typename?: "PacienteDespacho"; nombre?: string | null; identificacion?: string | null } | null;
+        }> | null;
+        pageInfo?: {
+            __typename?: "PageInfo";
+            count?: number | null;
+            hasNextPage?: boolean | null;
+            hasPreviousPage?: boolean | null;
+            limit?: number | null;
+            offset?: number | null;
+        } | null;
+    } | null;
+};
+
 export const DespachoCreateFieldsFragmentDoc = gql`
     fragment despachoCreateFields on DespachoResult {
         code
@@ -4997,6 +5094,59 @@ export const TurnoCloseCreateFieldsFragmentDoc = gql`
     fragment turnoCloseCreateFields on Turno {
         terminal_id
         observacioncierre
+    }
+`;
+export const DespachoCollectionFieldsFragmentDoc = gql`
+    fragment despachoCollectionFields on DespachoCollectionType {
+        data {
+            id
+            tipotransaccion_id
+            tipotransaccion {
+                id
+                nombre
+            }
+            tipodocumento_id
+            entidadorigen {
+                id
+                nombre
+                unicodigo
+            }
+            ejercicio
+            periodo
+            fechaegreso
+            documentorespaldo
+            numerotransaccion
+            usuariocreacion_id
+            usuariocreacion {
+                nombre
+                nombres
+                nombreusuario
+                apellidos
+            }
+            turno_id
+            turno {
+                id
+                numerodispensacion
+                numeroturno
+                fechainicio
+                fechacierre
+                terminal {
+                    nombre
+                    codigo
+                }
+            }
+            colaborador {
+                nombre
+                identificacion
+            }
+        }
+        pageInfo {
+            count
+            hasNextPage
+            hasPreviousPage
+            limit
+            offset
+        }
     }
 `;
 export const DespachoCreateDocument = gql`
@@ -5390,6 +5540,52 @@ export function useTerminalUsuarioListLazyQuery(
 export type TerminalUsuarioListQueryHookResult = ReturnType<typeof useTerminalUsuarioListQuery>;
 export type TerminalUsuarioListLazyQueryHookResult = ReturnType<typeof useTerminalUsuarioListLazyQuery>;
 export type TerminalUsuarioListQueryResult = Apollo.QueryResult<TerminalUsuarioListQuery, TerminalUsuarioListQueryVariables>;
+export const DespachoCollectionDocument = gql`
+    query DespachoCollection(
+        $inputWhere: DespachoFilterInput
+        $inputOrder: StringOrderInput
+        $inputPagination: PaginationInput
+    ) {
+        despachoCollection(where: $inputWhere, order: $inputOrder, pagination: $inputPagination) {
+            ...despachoCollectionFields
+        }
+    }
+    ${DespachoCollectionFieldsFragmentDoc}
+`;
+
+/**
+ * __useDespachoCollectionQuery__
+ *
+ * To run a query within a React component, call `useDespachoCollectionQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDespachoCollectionQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDespachoCollectionQuery({
+ *   variables: {
+ *      inputWhere: // value for 'inputWhere'
+ *      inputOrder: // value for 'inputOrder'
+ *      inputPagination: // value for 'inputPagination'
+ *   },
+ * });
+ */
+export function useDespachoCollectionQuery(
+    baseOptions?: Apollo.QueryHookOptions<DespachoCollectionQuery, DespachoCollectionQueryVariables>
+) {
+    const options = { ...defaultOptions, ...baseOptions };
+    return Apollo.useQuery<DespachoCollectionQuery, DespachoCollectionQueryVariables>(DespachoCollectionDocument, options);
+}
+export function useDespachoCollectionLazyQuery(
+    baseOptions?: Apollo.LazyQueryHookOptions<DespachoCollectionQuery, DespachoCollectionQueryVariables>
+) {
+    const options = { ...defaultOptions, ...baseOptions };
+    return Apollo.useLazyQuery<DespachoCollectionQuery, DespachoCollectionQueryVariables>(DespachoCollectionDocument, options);
+}
+export type DespachoCollectionQueryHookResult = ReturnType<typeof useDespachoCollectionQuery>;
+export type DespachoCollectionLazyQueryHookResult = ReturnType<typeof useDespachoCollectionLazyQuery>;
+export type DespachoCollectionQueryResult = Apollo.QueryResult<DespachoCollectionQuery, DespachoCollectionQueryVariables>;
 export const namedOperations = {
     Query: {
         ProductoBodegaCollection: "ProductoBodegaCollection",
@@ -5398,6 +5594,7 @@ export const namedOperations = {
         Receta: "Receta",
         StockProductoBodegaList: "StockProductoBodegaList",
         TerminalUsuarioList: "TerminalUsuarioList",
+        DespachoCollection: "DespachoCollection",
     },
     Mutation: {
         DespachoCreate: "DespachoCreate",
@@ -5414,5 +5611,6 @@ export const namedOperations = {
         terminalUsuarioListFields: "terminalUsuarioListFields",
         turnoOpenCreateFields: "turnoOpenCreateFields",
         turnoCloseCreateFields: "turnoCloseCreateFields",
+        despachoCollectionFields: "despachoCollectionFields",
     },
 };
