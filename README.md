@@ -1,4 +1,4 @@
-# Proyecto Front-end para Sistema Integral de Gestión de inventarios
+# Proyecto Front-end para Sistema: Terminal de Despacho de Medicamentos e Insumos Médicos.
 **ESTADO**: ACTIVO
 ### Tabla de contenidos
 1. [Actores](#actores)
