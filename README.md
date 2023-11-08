@@ -1,116 +1,159 @@
-# app_inventario_despacho
+# Proyecto Front-end para Sistema Integral de Gestión de inventarios
+**ESTADO**: ACTIVO
+### Tabla de contenidos
+1. [Actores](#actores)
+2. [Fases del proyecto](#fases)
+3. [Aspectos funcionales](#aspectos-funcionales)
+4. [Aspectos técnicos](#aspectos-técnicos)
+5. [Procedimiento de instalación](#procedimiento-de-instalación)
+6. [Otros documentos](#otros-documentos)
 
-## Deploy Dev
+## Actores
+* **Álvaro Sánchez** / MSP - Arquitecto de Software / alvaro.sanchez@msp.gob.ec
+* **Cristian Ortega** / MSP - Responsable Técnico / roberto.maldonado@msp.gob.ec
 
-```sh
-$ for dir in ./scripts/ ./packages/app-root/scripts/ ./packages/import-maps/scripts/ ./packages/shared/scripts/ ./packages/terminal/scripts/; do chmod +x "$dir"*.sh; done
-$ rm -rf node_modules
-$ lerna clean
-$ lerna bootstrap
-$ yarn codegen
-$ yarn build:shared
+## Fases
+- [X] Planificación
+- [X] Implementación
+- [ ] Producción
+
+### Objetivo:
+
+El objetivo principal de la aplicación de terminal de despacho de medicamentos, insumos y dispositivos en farmacias, integrada al sistema de inventario nacional de medicamentos del Ministerio de Salud Pública del Ecuador, es mejorar la gestión de recursos médicos y garantizar una atención médica segura, eficiente y oportuna para los pacientes.
+
+## Información de la Aplicación
+
+- **Nombre de la Aplicación**: Aplicación de Terminal de Despacho de Medicamentos e Insumos Médicos.
+
+- **Descripción**: Esta aplicación es una herramienta esencial en el sistema de atención médica del Ecuador, diseñada para gestionar el despacho de medicamentos, insumos médicos y dispositivos. Integrada al sistema de inventario nacional de medicamentos del Ministerio de Salud Pública, su objetivo principal es garantizar una atención médica segura, eficiente y oportuna para los pacientes.
+
+## Características Clave
+
+1. **Gestión de Recetas**:
+   - Posibilidad de despachar tanto recetas manuales como electrónicas, permitiendo una atención médica ágil y precisa.
+
+2. **Control de Usuarios y Seguridad**:
+   - Acceso restringido a personal autorizado para garantizar la confidencialidad de la información del paciente y la seguridad del inventario.
+
+3. **Configuración de Terminales**:
+   - Adaptabilidad a las necesidades específicas de diferentes bodegas y farmacias en entidades médicas, asegurando una gestión eficiente de recursos.
+
+4. **Integración con el Inventario Nacional**:
+   - Conexión en tiempo real con el sistema de inventario nacional del Ministerio de Salud Pública para garantizar el acceso a información actualizada sobre el inventario de medicamentos y suministros médicos.
+
+
+## Beneficios
+
+- Asegura la disponibilidad de medicamentos y suministros médicos en todo el país.
+- Agiliza la atención al paciente y reduce los errores en la dispensación de medicamentos.
+- Contribuye a la seguridad y confidencialidad de la información del paciente.
+- Facilita la gestión y el control de recursos en entidades médicas.
+
+
+### Arquitectura
+
+- Microfrontend
+
+
+La organización interna de archivos en cada microfrontend tiene un enfoque de arquitectura limpia (Clean Architecture) y utilizando patrones de diseño recomendados por react js como es Flux , HOC, Children, dispatchEvent, entre otros que más adelante se describe a detalle.
+
+### Herramientas
+
+Lenguaje de programación: Javascript / typescript
+
+- Framework: Single-spa con React js
+
+### A quien va dirigido:
+
+Desarrolladores
+
+## Aspectos Técnicos
+
+
+### Pre-requisitos
+
+*   Node js: 18.13.0 LTS
+*   Npm: 8.19.3
+*   yarn
+*   Lerna
+*   single-spa 4.1.3
+
+ 
+
+### Fix Unable to Run Yarn in Windows Terminal – PowerShell
+Si tiene problemas para ejecutar yarn en sistema operativo Windows, abra PowerShell como administrador y ejecute 
+"Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted"
+
+### Clonar proyecto
+
+```plaintext
+$ git clone https://git.msp.gob.ec/microservicios/proyectos/frontend/app_inventario_despacho.git
+
+```
+### Instalar las dependencias del proyecto
+
+```plaintext
+$ yarn bootstrap
+
+```
+
+```
+### Ejecutar 
+
+```plaintext
+$ yarn start
+
+```
+
+###  Compilar el código de la aplicación
+
+Es recomendable borrar el código compilado durante el desarrollo y las pruebas.
+
+- Borrar las dependencias y descargar nuevamente
+
+```plaintext
+$ yarn clean
+```
+
+- Compilar el ccódigo
+
+```plaintext
 $ yarn build
+```
+### Subir al servidor los archivos estáticos
+
+Para automatizar la carga de los archivos estáticos al repositorio gitlab se requiere almacenar las credenciales en la computadora local.
+ 
+Los siguientes comandos se puede utilizar en un ambiente de Linux.
+
+```plaintext
+# Cache por una hora
+git config --global credential.helper "cache --timeout=3600"
+
+# Cache por un dia
+git config --global credential.helper "cache --timeout=86400"
+
+# Cache por una semana
+git config --global credential.helper "cache --timeout=604800"
+```
+#### Comando la subir los archivos estáticos al Gitlab
+
+```plaintext
 $ yarn deploy:dev
-```
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
--   [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
--   [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+$ yarn deploy:test
+$ yarn deploy:prod
 
 ```
-cd existing_repo
-git remote add origin https://git.msp.gob.ec/microservicios/proyectos/frontend/app_inventario_despacho.git
-git branch -M main
-git push -uf origin main
-```
+#### Ramas utilizadas para desplegar de acuerdo al entorno
 
-## Integrate with your tools
+- static_dev
+- static_test
+- static_prod
 
--   [ ] [Set up project integrations](https://git.msp.gob.ec/microservicios/proyectos/frontend/app_inventario_despacho/-/settings/integrations)
+### Actualizar la rutas de las nuevas librerías JavaScript
 
-## Collaborate with your team
+ Existen dos archivos donde se debe actualizar estas librerías en la raíz de la aplicación de acuerdo al entorno
 
--   [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
--   [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
--   [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
--   [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
--   [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+ - importmap.stg.json (dev y test)
+ - importmap.prod.json (producción)
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
--   [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
--   [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
--   [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
--   [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
--   [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
----
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-
-Choose a self-explaining name for your project.
-
-## Description
-
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-
-Show your appreciation to those who have contributed to the project.
-
-## License
-
-For open source projects, say how it is licensed.
-
-## Project status
-
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
