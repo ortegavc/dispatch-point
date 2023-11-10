@@ -2,9 +2,18 @@ const { mergeWithRules } = require("webpack-merge");
 const singleSpaDefaults = require("webpack-config-single-spa-react-ts");
 const TsconfigPathsPlugin = require("tsconfig-paths-webpack-plugin");
 const path = require('path');
-const {CleanWebpackPlugin} = require('clean-webpack-plugin');
+const webpack = require('webpack');
 
-// Comentario descriptivo del propósito de esta configuración
+let dotenv = require('dotenv').config({ path: __dirname + '/.envLocal' });
+
+if(process.env.NODE_ENV === 'test'){
+   dotenv = require('dotenv').config({ path: __dirname + '/.envTest' });
+}else if(process.env.NODE_ENV == 'prod'){
+   dotenv = require('dotenv').config({ path: __dirname + '/.envProd' });
+}else if(process.env.NODE_ENV == 'dev'){
+  dotenv = require('dotenv').config({ path: __dirname + '/.envDev' });
+}
+
 const defaultConfig = singleSpaDefaults({
   orgName: "msp",
   projectName: "shared",
@@ -44,7 +53,18 @@ module.exports = mergeWithRules({
     },
   },
   plugins: [
-    
+    new webpack.DefinePlugin({
+      process:{
+          'NODE_ENV': JSON.stringify(process.env.NODE_ENV),
+          'URLCONEXIONGRAPQL': JSON.stringify(dotenv.parsed.URLCONEXIONGRAPQL),
+          'URLKEYCLOACK': JSON.stringify(dotenv.parsed.URLKEYCLOACK),
+          'REALMKEYCLOACK': JSON.stringify(dotenv.parsed.REALMKEYCLOACK),
+          'CLIENTCLOACK': JSON.stringify(dotenv.parsed.CLIENTCLOACK),
+          'URLHOME': JSON.stringify(dotenv.parsed.URLHOME),
+          'CLIENT_KEYCLOACK_ROL': JSON.stringify(dotenv.parsed.CLIENT_KEYCLOACK_ROL),
+          'FRONT_ETIQUETA': JSON.stringify(dotenv.parsed.FRONT_ETIQUETA),
+      }
+    })
   ],
   devtool: 'source-map',
  

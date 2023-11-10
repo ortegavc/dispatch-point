@@ -1,0 +1,7 @@
+URLCONEXIONGRAPQL = 'https://test-sni-api.msp.gob.ec/graphql'
+URLKEYCLOACK = 'https://test-sso.msp.gob.ec/'
+REALMKEYCLOACK = 'msp-nacional'
+CLIENTCLOACK = 'app-inventarios-terminal'
+URLHOME = 'https://test-sni-pdd.msp.gob.ec/'
+CLIENT_KEYCLOACK_ROL = 'api-inventarios'
+FRONT_ETIQUETA = 'AMBIENTE DE PRUEBAS'
