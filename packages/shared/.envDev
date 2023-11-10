@@ -1,0 +1,7 @@
+URLCONEXIONGRAPQL = 'http://10.64.103.116:3002/graphql'
+URLKEYCLOACK = 'https://dev-sso.msp.gob.ec/'
+REALMKEYCLOACK = 'msp-nacional'
+CLIENTCLOACK = 'app-inventarios-terminal'
+URLHOME = 'http://dev-sni-pdd.msp.gob.ec'
+CLIENT_KEYCLOACK_ROL = 'api-inventarios'
+FRONT_ETIQUETA = 'AMBIENTE DESARROLLO'

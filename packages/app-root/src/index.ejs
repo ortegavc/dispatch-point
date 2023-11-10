@@ -47,26 +47,16 @@
 
   <% if (!isLocal) { %>
   <script id="env-import-map">
-    var subdomain = window.location.hostname.split('.')[0];
-    var validEnvs = ["dev", "test"];
-    var resolvedEnv = "prod"; // Valor predeterminado para producción
-  
-    if (validEnvs.indexOf(subdomain) !== -1) {
-      // Si el subdominio coincide con "dev" o "test", usa ese valor
-      resolvedEnv = subdomain;
+  var params = new URLSearchParams(window.location.search);
+    var environmentUrl= '<%= htmlWebpackPlugin.options.environmentUrl %>';
+    var environment= '<%= htmlWebpackPlugin.options.environment %>';
+    var script = document.createElement('script');
+
+    if(environment != "local"){
+      script.setAttribute('src', environmentUrl + '/importmap.' + environment + '.json')
+      script.setAttribute('type', 'systemjs-importmap');
+      document.querySelector('#env-import-map').after(script);
     }
-  
-  
-    var importMap = {
-      dev: "http://dev.sni.msp.gob.ec/importmap.dev.json",
-      test: "http://test.sni.msp.gob.ec/importmap.test.json",
-      prod: "http://sni.gob.ec/importmap.prod.json",
-    };
-  
-    var script = document.createElement("script");
-    script.setAttribute("src", importMap[resolvedEnv]);
-    script.setAttribute("type", "systemjs-importmap");
-    document.querySelector("#env-import-map").after(script);
   </script>
    <% } %>
 

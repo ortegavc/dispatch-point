@@ -2,6 +2,17 @@ const singleSpaDefaults = require("webpack-config-single-spa-ts");
 const HtmlWebpackPlugin = require("html-webpack-plugin"); 
 const debug = require("debug")("root-app");
 
+
+let dotenv = require('dotenv').config({ path: __dirname + '/.envLocal' });
+
+if(process.env.NODE_ENV === 'test'){
+   dotenv = require('dotenv').config({ path: __dirname + '/.envTest' });
+}else if(process.env.NODE_ENV == 'prod'){
+   dotenv = require('dotenv').config({ path: __dirname + '/.envProd' });
+}else if(process.env.NODE_ENV == 'dev'){
+  dotenv = require('dotenv').config({ path: __dirname + '/.envDev' });
+}
+
 module.exports = (webpackConfigEnv, argv) => {
   const orgName = "msp";
   const isLocal = webpackConfigEnv && webpackConfigEnv.isLocal;
@@ -35,6 +46,8 @@ module.exports = (webpackConfigEnv, argv) => {
         // In local dev, WDS will serve index.html in place of 404
         // in GitHub Pages, use 404.html as a catch-all
         filename: isLocal ? "index.html" : "index.html",
+        environmentUrl:dotenv.parsed.URLHOME,
+        environment: process.env.NODE_ENV,
         template: "src/index.ejs",
         templateParameters: {
           isLocal,

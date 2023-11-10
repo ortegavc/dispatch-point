@@ -11,8 +11,6 @@ import Keycloak from "keycloak-js";
 import { ReactKeycloakProvider } from "@react-keycloak/web";
 import { ApolloProvider } from '@apollo/client';
 import { client } from '@codegen/client'
-import * as configDev from '@config/config.local';
-import * as configProd from '@config/config.prod';
 import * as graphql from "@graphql/__generated__/graphql-types";
 
 interface IlayoutProps {
@@ -20,16 +18,12 @@ interface IlayoutProps {
 }
 
 const Layout = ({ children }: IlayoutProps) => {
-
-  const isDevelopment = process.env.NODE_ENV === 'development';
-  const config = isDevelopment ? configDev : configProd;
-
-
+  const dataEnv:any =process;
   //Configuramos keycloak
   const keycloak = new Keycloak({
-    url: config.Constantes.URLKEYCLOACK,
-    realm: config.Constantes.REALMKEYCLOACK,
-    clientId: config.Constantes.CLIENTCLOACK,
+    url: dataEnv.URLKEYCLOACK,
+    realm: dataEnv.REALMKEYCLOACK,
+    clientId: dataEnv.CLIENTCLOACK,
   });
 
 
