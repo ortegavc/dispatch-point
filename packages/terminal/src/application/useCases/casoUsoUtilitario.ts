@@ -2,7 +2,9 @@ import { MouseEvent } from "react"
 
 
 export interface utilitario {
-	
+
+	navegacion:navegacion,
+
 	isEditRecord: boolean
     isNewRecord:boolean
     isDeleteRecord:boolean
@@ -11,6 +13,12 @@ export interface utilitario {
 	loadView:boolean
 
 	cache:string
+
+	viewModal:viewModal
+	viewModalNew:viewModal
+	viewDrawer:viewDrawer
+	viewGridModal:viewGridModal
+	viewGridModalNew:viewGridModal
 
 	pageInfo: pageInfo
 
@@ -33,6 +41,31 @@ export interface utilitario {
 
 }
 
+interface navegacion {
+	formularioNavegacion:boolean,
+	recordNavegacion:boolean,
+	searchNavegacion:boolean,
+	newItemNavegacion:boolean,
+	etiquetaNavegacion:boolean
+}
+
+interface viewModal{
+	open:boolean
+}
+
+interface viewDrawer{
+	open:boolean
+}
+
+
+interface viewGridModal{
+	open:boolean
+	title:string
+	opt:string
+	data:any
+}
+
+
 
 interface pageInfo{
 	count: number | null
@@ -45,7 +78,34 @@ interface pageInfo{
 
 
 export const initialStateUtil:utilitario={
-   
+	navegacion: {
+		formularioNavegacion: true,
+		recordNavegacion: false,
+		searchNavegacion: false,
+		newItemNavegacion: false,
+		etiquetaNavegacion: false
+	},
+	viewModal: {
+		open: false
+	},
+	viewModalNew: {
+		open: false
+	},
+	viewDrawer: {
+		open: false
+	},
+	viewGridModal: {
+		open: false,
+		title: '',
+		opt: 'N',
+		data: ''
+	},
+	viewGridModalNew:{
+		open:false,
+		title:'',
+		opt:'',
+		data:''
+	},
 	pageInfo:{
 		count: 0,
 		hasNextPage: false,
@@ -81,7 +141,7 @@ export const initialStateUtil:utilitario={
 	datagridOffsetNew: 0,
 	datagridWhereNew: null,
 	datagridOrderNew: null,
-	
+
 	dataSaveSuccess: false,
 	dataSaveError: false,
 	dataSaveRecord: null,

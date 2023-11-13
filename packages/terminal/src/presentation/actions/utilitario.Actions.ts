@@ -2,11 +2,11 @@ import { createSlice } from '@reduxjs/toolkit'
 import { initialStateUtil } from "@application/useCases";
 
 
-export const utilitarioActions = createSlice({ 
+export const utilitarioActions = createSlice({
     name:'utilitario',
     initialState:initialStateUtil,
     reducers:{
-        resetAction: (state) => {           
+        resetAction: (state) => {
 
             state.datagridLimit  = 10;
             state.datagridOffset = 0;
@@ -16,6 +16,14 @@ export const utilitarioActions = createSlice({
             state.dataSaveSuccess= false;
             state.dataSaveError= false;
             state.dataSaveRecord= null;
+
+            state.viewModal.open=false;
+
+            state.navegacion.formularioNavegacion=true;
+            state.navegacion.recordNavegacion=false;
+            state.navegacion.searchNavegacion=false;
+            state.navegacion.newItemNavegacion=false;
+            state.navegacion.etiquetaNavegacion=false;
 
             state.entidadesList= null;
 
@@ -39,19 +47,19 @@ export const utilitarioActions = createSlice({
             state.cache='cache-first';
 
         },
-       
-       
+
+
         onNew:(state)=>{
             state.isNewRecord =true;
-            state.isCompleteRecord =false; 
+            state.isCompleteRecord =false;
         },
         onEdit:(state)=>{
             state.isEditRecord =true;
-            state.isCompleteRecord =false; 
+            state.isCompleteRecord =false;
         },
         onDelete:(state)=>{
             state.isDeleteRecord =true;
-            state.isCompleteRecord =false; 
+            state.isCompleteRecord =false;
         },
         onError:(state,action)=>{
             state.isErrorRecord =action.payload;
@@ -98,7 +106,7 @@ export const utilitarioActions = createSlice({
         setStatusSaveRecord:(state,action)=>{
             state.dataSaveRecord = action.payload;
         },
-      
+
         setEntidadListado:(state,action)=>{
             state.entidadesList = action.payload;
         },
@@ -132,15 +140,29 @@ export const utilitarioActions = createSlice({
         },
         setLoadView:(state,action)=>{
             state.loadView=action.payload;
-        }
+        },
+        setNavegacion:(state,action)=>{
+            state.navegacion.formularioNavegacion=(action.payload.formularioNavegacion)?action.payload.formularioNavegacion:false;
+            state.navegacion.recordNavegacion=(action.payload.recordNavegacion)?action.payload.recordNavegacion:false;
+            state.navegacion.searchNavegacion=(action.payload.searchNavegacion)?action.payload.searchNavegacion:false;
+            state.navegacion.newItemNavegacion=(action.payload.newItemNavegacion)?action.payload.newItemNavegacion:false;
+            state.navegacion.etiquetaNavegacion=(action.payload.etiquetaNavegacion)?action.payload.etiquetaNavegacion:false;
+        },
+        setViewDrawer:(state,action)=>{
+            state.viewDrawer.open=(action.payload.open)?action.payload.open:false;
+        },
+        setViewModal:(state,action)=>{
+            state.viewModal.open=(action.payload.open)?action.payload.open:false;
+        },
+
     },
 })
 
 
-export const { 
+export const {
     resetAction,onNew,onEdit,onDelete,onError,setDatosBusquedaFiltros,
     onComplete,setEntidadListado,
-    setDatagridPaginationLimit, setDatagridPaginationOffset,
+    setDatagridPaginationLimit, setDatagridPaginationOffset, setNavegacion, setViewDrawer, setViewModal,
     setDatagridPaginationLimitNew, setDatagridPaginationOffsetNew,setDatagridWhereNew,setDataGridRecordNew,
     setPageinfo,setPageinfoNew,setDataGridRecord,setCache,setDatagridWhere, setDatagridOrder,
     setStatusSaveSuccess, setStatusSaveError, setResetStatusSave, setStatusSaveRecord,

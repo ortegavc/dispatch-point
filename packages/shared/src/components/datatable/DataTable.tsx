@@ -34,7 +34,7 @@ export function Datatable(props: any) {
     const { datagridLimit, datagridOffset, datosBusquedaFiltro, filtroSearch } = variables;
     const { datagridLimitNew, datagridOffsetNew, datosBusquedaFiltroNew, filtroSearchNew } = variablesNew;
 
-    
+
     const  totalRows = pageInfo?.count;
     const  totalRowsNew = pageInfoNew?.count;
 
@@ -274,7 +274,7 @@ export function Datatable(props: any) {
                     </CSVLink>
                 </div>
             </>:null}
-           
+
 
             <DataTable
                 columns={columns}
