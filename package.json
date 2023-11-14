@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "format": "prettier --write 'src/**/*.{js,jsx,ts,tsx}'",
-    "start:local": "export NODE_ENV=local && lerna run build-dev --scope=@msp/shared && node ./scripts/start.js",
+    "start:local": "set NODE_ENV=local && lerna run build-dev --scope=@msp/shared && node ./scripts/start.js",
     "start:dev": "export NODE_ENV=dev && lerna run build-dev  --scope=@msp/shared && node ./scripts/start.js",
     "start:test": "export NODE_ENV=test && lerna run build-dev  --scope=@msp/shared && node ./scripts/start.js",
     "start:prod": "export NODE_ENV=prod && lerna run build-dev --scope=@msp/shared && node ./scripts/start.js",

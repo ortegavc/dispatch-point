@@ -1,51 +1,48 @@
 import React from 'react';
 import { Link } from "react-router-dom";
 
-
 export default function Footer() {
   return (
-    <footer className="flex w-full flex-row flex-wrap items-center p-4 justify-center gap-y-6 gap-x-12 border-t border-blue-gray-50 py-6 text-center md:justify-between bg-white">
-        <h1 color="blue-gray" className="font-normal text-sm">
-        &copy; 2023 Gobierno de la Republica del Ecuador
+    <footer className="fixed bottom-0 left-0 w-full bg-gray-800 text-white p-4 text-center z-10">
+      <div className="flex flex-row justify-between items-center">
+        <h1 className="font-normal text-sm">
+          &copy; 2023 Gobierno de la República del Ecuador
         </h1>
         <ul className="flex flex-wrap items-center gap-y-2 gap-x-8">
-        <li>
+          <li>
             <Link
-            to="#"
-            color="blue-gray"
-            className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
+              to="#"
+              className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
             >
-            Soporte Técnico
+              Soporte Técnico
             </Link>
-        </li>
-        <li>
+          </li>
+          <li>
             <Link
-            to="#"
-            color="blue-gray"
-            className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
+              to="#"
+              className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
             >
-             Politica de privacidad
+              Política de Privacidad
             </Link>
-        </li>
-        <li>
+          </li>
+          <li>
             <Link
-            to="#"
-            color="blue-gray"
-            className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
+              to="#"
+              className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
             >
-            Licenciamiento
+              Licenciamiento
             </Link>
-        </li>
-        <li>
+          </li>
+          <li>
             <Link
-            to="#"
-            color="blue-gray"
-            className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
+              to="#"
+              className="text-sm font-normal transition-colors hover:text-blue-500 focus:text-blue-500"
             >
-              Contacto 
+              Contacto
             </Link>
-        </li>
+          </li>
         </ul>
+      </div>
     </footer>
   );
 }

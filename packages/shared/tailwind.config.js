@@ -2,7 +2,8 @@
 const path = require('path');
 module.exports = {
   content: [
-    "./src/**/*.{js,ts,jsx,tsx,mdx}"
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
+    '../../node_modules/@msp/terminal/src/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   presets: [],
   darkMode: 'media', // or 'class'

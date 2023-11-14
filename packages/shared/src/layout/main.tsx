@@ -19,12 +19,14 @@ export const Main = () => {
             <SidebarProvider>
                 <RequireAuth>
                     <Navbar />
-                    <CenterMain> 
-                    <Slider />
-                    <Content>
-                        <Outlet />
-                    </Content>
-                    <Footer />
+                    <CenterMain>
+                        <Slider />
+                        <Content>
+                            <Fragment>
+                                <Outlet />
+                            </Fragment>
+                        </Content>
+                        <Footer />
                     </CenterMain>
                 </RequireAuth>
             </SidebarProvider>

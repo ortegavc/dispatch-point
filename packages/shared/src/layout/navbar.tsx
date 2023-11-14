@@ -18,6 +18,7 @@ export default function Navbar() {
     useEffect(function () {
 
         eventDispatcher.subscribe("infoUserClicked", function (data) {
+
             setInfoUser(data)
         });
         //Quitamos el mensaje de error
@@ -30,36 +31,37 @@ export default function Navbar() {
     return (
 
         <div className="w-full px-2 sm:px-6 lg:px-8 bg-blue-600 top-0 fixed z-10">
-            <div className="relative flex h-16 items-center justify-end">
-                <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
+            <div className="relative flex h-16 items-center justify-between">
+                <div className="absolute inset-y-0 left-0 flex items-center ">
+                    {/* Botón del menú para pantallas pequeñas */}
                     <button id="menu-button" onClick={toggleSidebar}>
                         <i className="fas fa-bars text-white text-lg"></i>
                     </button>
+                </div>
 
-                    <div className="flex flex-1 sm:items-center justify-center md:justify-center">
-                        <div className='flex mx-7'>
-                            <div className='md:flex text-gray-100 md:items-center' >Ministerio de Salud Pública</div>
-
-                            <div className="flex flex-shrink-0 items-center px-3">
-                                <img
-                                    className="h-8 w-auto"
-                                    src="http://dev-sni.msp.gob.ec/@msp/shared/1.0.0/20231bc1ffac3dcc134d.svg"
-                                    alt="Ministerio Salud Publica"
-                                />
-                            </div>
-                            <div className='md:flex text-gray-100 md:items-center' >República del Ecuador</div>
+                {/* Texto e imagen para pantallas medianas y grandes */}
+                <div className="hidden md:flex items-center justify-center">
+                    <div className="flex mx-7">
+                        <div className="text-gray-100 md:items-center">Ministerio de Salud Pública</div>
+                        <div className="flex-shrink-0 items-center px-3">
+                            <img
+                                className="h-8 w-auto"
+                                src="http://dev-sni.msp.gob.ec/@msp/shared/1.0.0/20231bc1ffac3dcc134d.svg"
+                                alt="Ministerio Salud Publica"
+                            />
                         </div>
-                        <div className='w-7'></div>
-                        <div className="px-7 sm:ml-6 sm:block text-white">
-                            <div className="flex space-x-3">
-                                {infoUser?.nombre}  {infoUser?.bodega}  {infoUser?.nombreTerminal}  {infoUser?.numeroturno}
-                            </div>
+                        <div className="md:flex text-gray-100 md:items-center">República del Ecuador</div>
+                    </div>
+                    <div className="w-7"></div>
+                    <div className="px-7 ml-6 block text-white">
+                        <div className="flex space-x-3">
+                            {infoUser?.nombre} {infoUser?.bodega} {infoUser?.nombreTerminal} {infoUser?.numeroturno}
                         </div>
                     </div>
                 </div>
+
+                {/* Resto del contenido (para pantallas pequeñas) */}
                 <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-
-
                     {/* Profile dropdown */}
                     <Menu as="div" className="relative ml-3">
                         <div>
@@ -69,10 +71,9 @@ export default function Navbar() {
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="#ffffff" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-7 h-7">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
-
-
                             </Menu.Button>
                         </div>
+                        {/* Contenido del menú dropdown */}
                         <Transition
                             as={Fragment}
                             enter="transition ease-out duration-100"
@@ -83,32 +84,25 @@ export default function Navbar() {
                             leaveTo="transform opacity-0 scale-95"
                         >
                             <Menu.Items className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                                {/* Opciones del menú dropdown */}
                                 <Menu.Item>
                                     {({ active }) => (
-                                        <a
-                                            href="#"
-                                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
-                                        >
+                                        <a href="#" className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}>
                                             Editar perfil
                                         </a>
                                     )}
                                 </Menu.Item>
                                 <Menu.Item>
                                     {({ active }) => (
-
                                         <Link to="/terminal/configuracion">
                                             <i className="fa-solid fa-gear"></i>
                                             <span className={`font-normal text-sm px-3 transition-all duration-200`}>Configurar</span>
                                         </Link>
-
                                     )}
                                 </Menu.Item>
                                 <Menu.Item>
                                     {({ active }) => (
-                                        <a
-                                            href="#"
-                                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
-                                        >
+                                        <a href="#" className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}>
                                             Salir
                                         </a>
                                     )}

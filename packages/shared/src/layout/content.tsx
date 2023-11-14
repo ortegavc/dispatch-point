@@ -11,7 +11,7 @@ const Content = ({ children }: IlayoutProps) => {
 
     return (
         <div className={`flex min-h-screen`}>
-            <div className={`${margin} bg-gray-200 h-screen fixed ${width} transition-all duration-200 ease-in-out overflow-auto`}>
+            <div className={`${margin} bg-gray-200 h-screen  ${width} transition-all duration-200 ease-in-out`}>
                 {children}
             </div>
         </div>
