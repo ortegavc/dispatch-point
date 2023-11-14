@@ -136,7 +136,13 @@ export function Terminal() {
         const mutator: {} = { create: setDespachoCreate };
         // Format the date as "YYYY-MM-DD"
         const formattedDate = new Date().toISOString().slice(0, 10);
-        if (recetaProductos.some((item) => item.cantidaddespachada === 0)) {
+        if (!recetaProductos.length) {
+            setInfoDialogProps({
+                parrafo: "No hay productos en la lista de despacho.",
+                titulo: "Despacho de recetas",
+                isOpen: true,
+            });
+        } else if (recetaProductos.some((item) => item.cantidaddespachada === 0)) {
             setInfoDialogProps({
                 parrafo: "Revisar items con cantidad despachada igual a cero.",
                 titulo: "Despacho de recetas",
