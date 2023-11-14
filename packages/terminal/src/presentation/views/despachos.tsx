@@ -138,49 +138,51 @@ export const Despachos=()=> {
 
     return (
         <>
-            <div className="border p-4 w-full grid grid-cols-1">
-                    <legend className="text-blue-500 justify-start p-2 text-lg font-semibold">
-                        Lista de Despachos
-                    </legend>
-                    <div className="justify-center grid grid-cols-1 md:grid-cols-2">
-                        {/*<div className="border p-2 w-full rounded-lg mb-5">*/}
-                            <SearchDespacho
-                                datagridLimit={datagridLimit}
-                                datagridOffset={datagridOffset}
-                                dispatch={dispatch}
-                                placeholder="Filtrar por:"
-                                setDataGridRecord={setDataGridRecord}
-                                setMensajeGridDespachos={setMensajeGridDespachos}
-                                setLoadingSearchDespachos={setLoadingSearchDespachos}
-                            />
-                        {/*</div>*/}
-                    </div>
-                    <fieldset className="border p-2 w-full rounded-lg">
-
-                        {/*{(viewGridModalPDF.open)&&*/}
-                        {/*<ViewDespachoPDF dispatch={dispatch} viewGridModalPDF={viewGridModalPDF}  setOpen={setViewGridModalPDF} />*/}
-                        {/*}*/}
-                        <Datatable
-                            dispatch={dispatch}
-                            datos={dataGridRecord}
-                            pageInfo={pageInfo}
-                            cabecera={columns}
-                            // onhandleClick={onhandleClickDespacho}
+            <div className="p-4 pt-2 w-full grid grid-cols-2">
+                <legend className="text-blue-500 justify-start p-2 text-lg font-semibold">
+                    Lista de Despachos
+                </legend>
+                <div className="justify-center grid grid-cols-1 md:grid-cols-1">
+                    {/*<div className="border p-2 w-full rounded-lg mb-5">*/}
+                    <SearchDespacho
+                        datagridLimit={datagridLimit}
+                        datagridOffset={datagridOffset}
+                        dispatch={dispatch}
+                        placeholder="Filtrar por:"
+                        setDataGridRecord={setDataGridRecord}
+                        setMensajeGridDespachos={setMensajeGridDespachos}
+                        setLoadingSearchDespachos={setLoadingSearchDespachos}
+                    />
+                {/*</div>*/}
+                </div>
+            </div>
+            <div className="p-4 pt-0 grid grid-cols-1 w-full">
+            <fieldset className="border p-2 w-full grid grid-cols-1 rounded-lg">
+                {/*{(viewGridModalPDF.open)&&*/}
+                {/*<ViewDespachoPDF dispatch={dispatch} viewGridModalPDF={viewGridModalPDF}  setOpen={setViewGridModalPDF} />*/}
+                {/*}*/}
+                <Datatable
+                    dispatch={dispatch}
+                    datos={dataGridRecord}
+                    pageInfo={pageInfo}
+                    cabecera={columns}
+                    // onhandleClick={onhandleClickDespacho}
                             // permisos={btnSegurityDespacho({onEdit:false,onView:true,onDelete:false, onPrint:true})}
-                            load={loading}
-                            fixed={true}
-                            estados=''
-                            metodos={{setDatagridPaginationLimit, setDatagridPaginationOffset}}
-                            variables={{datagridLimit, datagridOffset, datosBusquedaFiltro, filtroSearch}}
-                            viewGridModal={viewGridModal}
-                            // setOpen={setViewGridModal}
-                            // setViewDrawer={setViewDrawer}
-                            viewDrawer={viewDrawer}
-                            // view={<FormDespachoView/>}
-                            // setOpenPDF={setViewGridModalPDF}
-                            // onhandleClickPrint={(row:any)=>{dispatch(setViewGridModalPDF({open:true,title:'Comprobante Despacho',data:row}))}}
-                        />
-                    </fieldset>
+                    load={loading}
+                    fixed={true}
+                    estados=''
+                    metodos={{setDatagridPaginationLimit, setDatagridPaginationOffset}}
+                    variables={{datagridLimit, datagridOffset, datosBusquedaFiltro, filtroSearch}}
+                    viewGridModal={viewGridModal}
+                    // setOpen={setViewGridModal}
+                    // setViewDrawer={setViewDrawer}
+                    viewDrawer={viewDrawer}
+                    exportcsv={true}
+                    // view={<FormDespachoView/>}
+                    // setOpenPDF={setViewGridModalPDF}
+                    // onhandleClickPrint={(row:any)=>{dispatch(setViewGridModalPDF({open:true,title:'Comprobante Despacho',data:row}))}}
+                />
+            </fieldset>
             </div>
         </>
     )

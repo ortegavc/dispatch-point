@@ -2,6 +2,7 @@ import { FC, useEffect, useState } from 'react'
 import {format} from "date-fns";
 import DataTable,{ ExpanderComponentProps, TableColumn } from "react-data-table-component";
 import { CSVLink } from "react-csv";
+import {Download2Fill} from "@components/views/ViewIcons";
 
 
 interface columnacampos {
@@ -267,10 +268,10 @@ export function Datatable(props: any) {
             {exportcsv?<>
                 <div className="flex pt-0">
                     <CSVLink filename={"datos.csv"} data={exportCsv} className="" >
-                        {/* <Button  className="flex items-center gap-3 mt-2 text-green-600 normal-case border" variant="text" size="sm" color="green"> */}
-                            <span className='hidden lg:block'>Exportar CSV</span>
-                            {/* <Download2Fill className="w-4 h-4 fill-green-600"/> */}
-                        {/* </Button> */}
+                         <button  className="flex items-center gap-3 mt-2 text-green-600 normal-case border p-2 rounded-lg" color="green">
+                            <span className="lg:block">Exportar CSV</span>
+                             <Download2Fill className="w-4 h-4 fill-green-600"/>
+                         </button>
                     </CSVLink>
                 </div>
             </>:null}
