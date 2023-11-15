@@ -190,6 +190,12 @@ export function Terminal() {
         control,
     });
 
+    const cancelar = () => {
+        setRecetaProductos([]);
+        dispatch(updateDespacho(defaultValues));
+        navigate("/terminal");
+    };
+
     const closeInfoDialog = () => {
         setInfoDialogProps({ isOpen: !infoDialogProps.isOpen, parrafo: "", titulo: "" });
     };
@@ -422,7 +428,7 @@ export function Terminal() {
                                         {...register("numeroreceta", { required: true, maxLength: 20 })}
                                         onKeyDown={(e: React.KeyboardEvent) => {
                                             if (e.keyCode === 9 || e.keyCode === 13) {
-                                                if(isRecetaElectronica) {
+                                                if (isRecetaElectronica) {
                                                     handleClickSearchReceta();
                                                 }
                                             }
@@ -603,6 +609,7 @@ export function Terminal() {
                                 <button
                                     type="button"
                                     className="rounded px-3 py-2 text-center font-medium bg-blue-50 hover:bg-blue-100"
+                                    onClick={cancelar}
                                 >
                                     Cancelar
                                 </button>
