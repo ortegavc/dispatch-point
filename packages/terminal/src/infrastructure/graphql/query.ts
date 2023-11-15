@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client';
 
-import { PRODUCTO_BODEGA_COLLECTION_FIELDS, PRODUCTO_BY_CODIGO_FIELDS, PRODUCTO_STOCK_BODEGA_FIELDS, STOCK_PRODUCTO_BODEGA_FIELDS, RECETA_ELECTRONICA_FIELDS, TERMINAL_USUARIO_FIELDS } from './fragment';
+import { PRODUCTO_BODEGA_COLLECTION_FIELDS, PRODUCTO_BY_CODIGO_FIELDS, PRODUCTO_STOCK_BODEGA_FIELDS, STOCK_PRODUCTO_BODEGA_FIELDS, RECETA_ELECTRONICA_FIELDS, TERMINAL_USUARIO_FIELDS, PACIENTE_IDENTIFCACION_FIELDS } from './fragment';
 
 export const GET_PRODUCTO_BODEGA_COLLECTION = () => {
     return gql`
@@ -103,5 +103,13 @@ export const GET_TERMINAL_USUARIOS = () => {
         `
 }
 
-
-
+export const GET_PACIENTE_BY_IDENTIFICACION = () => {
+    return gql`
+        ${PACIENTE_IDENTIFCACION_FIELDS}
+            query PacienteIdentificacion($identificacion: String!){
+                pacienteIdentificacion(identificacion: $identificacion){
+                    ...pacienteIdentificacionFields
+                }
+            }
+    `
+}

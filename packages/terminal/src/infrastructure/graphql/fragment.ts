@@ -167,3 +167,11 @@ export const TURNO_CLOSE = gql`
         observacioncierre
     }
 `
+
+export const PACIENTE_IDENTIFCACION_FIELDS = gql`
+    fragment pacienteIdentificacionFields on Paciente {
+        id
+        identificacion
+        nombre
+    }
+`

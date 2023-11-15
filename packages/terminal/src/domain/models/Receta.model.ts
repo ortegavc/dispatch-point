@@ -1,3 +1,9 @@
+export interface IPacienteIdentificacion {
+    id: number;
+    identificacion: string;
+    nombre: string;
+}
+
 export interface IProducto {
     codigoproducto: string;
     estado: boolean;

@@ -6,7 +6,14 @@ import { AdjustmentsHorizontalIcon, TrashIcon } from "@heroicons/react/20/solid"
 import { createDespachoService } from "@application/services/despachoCreateService";
 import { casoUsoRecetaElectronica } from "@application/useCases";
 import { graphql } from "@msp/shared";
-import { IDespacho, IDespachoDetalle, IProducto, IStockProductoBodegaItem, ModalProps } from "@domain/models";
+import {
+    IDespacho,
+    IDespachoDetalle,
+    IPacienteIdentificacion,
+    IProducto,
+    IStockProductoBodegaItem,
+    ModalProps,
+} from "@domain/models";
 import { IRecetaDetalle, IRecetaElectronica } from "@infrastructure/adapters/recetaElectronica.Model";
 import { addMedicamento, deleteMedicamento, updateDespacho, updateMedicamento } from "@presentation/actions";
 import { RootState } from "@presentation/stores";
@@ -37,7 +44,13 @@ export function Terminal() {
         watch,
     } = useForm<IDespacho>({ defaultValues });
 
-    const { useDespachoCreateMutation, useProductoStockBodegaLazyQuery, useRecetaLazyQuery } = graphql;
+    const {
+        useDespachoCreateMutation,
+        useProductoStockBodegaLazyQuery,
+        useRecetaLazyQuery,
+        usePacienteIdentificacionLazyQuery,
+    } = graphql;
+    const [getPacienteIdentificacionLazyQuery] = usePacienteIdentificacionLazyQuery();
     const [getProductoStockBodegaLazyQuery] = useProductoStockBodegaLazyQuery();
     const [getRecetaLazyQuery] = useRecetaLazyQuery();
     const [setDespachoCreate] = useDespachoCreateMutation();
@@ -223,13 +236,24 @@ export function Terminal() {
     // const watchFields = watch(["numeroreceta"]); // you can also target specific fields by their names
     // Callback version of watch.  It's your responsibility to unsubscribe when done.
     useEffect(() => {
-        console.log("useEffect", "watch");
         const subscription = watch((value, { name, type }) => {
             if (name !== undefined && type === "change") {
-                console.log(value, name, type);
                 let pattern = /^despachodetalle/;
                 if (pattern.test(name)) {
                     dispatch(updateMedicamento(value.despachodetalle));
+                } else if (name === "paciente.identificacion" && value.paciente?.identificacion) {
+                    getPacienteIdentificacionLazyQuery({
+                        variables: {
+                            identificacion: value.paciente.identificacion,
+                        },
+                        onCompleted: async ({ pacienteIdentificacion }: any) => {
+                            if (pacienteIdentificacion) {
+                                let paciente: IPacienteIdentificacion = pacienteIdentificacion;
+                                value.paciente = paciente;
+                            }
+                            dispatch(updateDespacho(value));
+                        },
+                    });
                 } else {
                     dispatch(updateDespacho(value));
                 }
