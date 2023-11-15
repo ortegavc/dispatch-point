@@ -241,7 +241,7 @@ export function Terminal() {
                 let pattern = /^despachodetalle/;
                 if (pattern.test(name)) {
                     dispatch(updateMedicamento(value.despachodetalle));
-                } else if (name === "paciente.identificacion" && value.paciente?.identificacion) {
+                } else if (name === "paciente.identificacion" && value.paciente?.identificacion && !isRecetaElectronica) {
                     getPacienteIdentificacionLazyQuery({
                         variables: {
                             identificacion: value.paciente.identificacion,
