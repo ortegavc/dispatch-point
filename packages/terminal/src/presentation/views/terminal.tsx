@@ -422,7 +422,9 @@ export function Terminal() {
                                         {...register("numeroreceta", { required: true, maxLength: 20 })}
                                         onKeyDown={(e: React.KeyboardEvent) => {
                                             if (e.keyCode === 9 || e.keyCode === 13) {
-                                                handleClickSearchReceta();
+                                                if(isRecetaElectronica) {
+                                                    handleClickSearchReceta();
+                                                }
                                             }
                                         }}
                                     />
