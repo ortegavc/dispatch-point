@@ -256,8 +256,8 @@ export function Terminal() {
                         },
                         onCompleted: async ({ pacienteIdentificacion }: any) => {
                             if (pacienteIdentificacion) {
-                                let paciente: IPacienteIdentificacion = pacienteIdentificacion;
-                                value.paciente = paciente;
+                                const paciente: IPacienteIdentificacion = pacienteIdentificacion;
+                                value.paciente = { ...value.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
                             }
                             dispatch(updateDespacho(value));
                         },
