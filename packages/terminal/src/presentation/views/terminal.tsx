@@ -58,7 +58,7 @@ export function Terminal() {
     const [btnSubmitDisabled, setBtnSubmitDisabled] = useState<boolean>(false);
     const [modalDistLoteIsOpen, setModalDistLoteIsOpen] = useState<boolean>(false);
     const [productosRadioGroup, setProductosRadioGroup] = useState<IProducto[]>([]);
-    const [recetaProductos, setRecetaProductos] = useState<IProducto[]>([]);
+    const [recetaProductos, setRecetaProductos] = useState<IProducto[]>([]); // Lista de productos seleccionados consolidada, usada para presentación
     const [productoModal, setProductoModal] = useState<IProducto | any>(null);
     const [productoGridSelected, setProductoGridSelected] = useState<IProducto | null>(null);
     const [loadingSearchProducts, setLoadingSearchProducts] = useState<boolean>(false);
@@ -126,22 +126,30 @@ export function Terminal() {
     };
 
     /**
-     * Manejar cantidad despachada/requerida en fila de producto sin lote
+     * Cambios en cantidades de productos que no contienen lote
      *
      * @param e
      */
-    const handleChangeCantidad = (e: any) => {
-        let detalle = [...datosDespacho.despachodetalle];
-        let index = detalle.findIndex((item) => item.producto_id == e.target.id.slice(9));
-        let item = { ...detalle[index] };
-        let cantidad = parseInt(e.target.value);
-        if (e.target.id.includes("des")) {
-            item.cantidaddespachada = cantidad;
-        } else if (e.target.id.includes("req")) {
-            item.cantidadrequerida = cantidad;
-        }
-        detalle[index] = item;
-        dispatch(updateMedicamento(detalle));
+    const handleChangeCantidad = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const cantidad = parseInt(e.target.value);
+        const id = parseInt(e.target.id.slice(9));
+        const tipo = e.target.id.includes("des") ? "cantidaddespachada" : "cantidadrequerida";
+
+        let despachodetalle = [...datosDespacho.despachodetalle];
+        let indexDespachoDetalle = despachodetalle.findIndex((item: IDespachoDetalle) => item.producto_id === id);
+        let itemDespachoDetalle = { ...despachodetalle[indexDespachoDetalle] };
+
+        let recetaProductosTmp = [...recetaProductos];
+        let indexRecetaProducto = recetaProductosTmp.findIndex((item: IProducto) => item.id === id);
+        let itemRecetaProducto = { ...recetaProductosTmp[indexRecetaProducto] };
+
+        itemDespachoDetalle[tipo] = cantidad;
+        itemRecetaProducto[tipo] = cantidad;
+
+        despachodetalle[indexDespachoDetalle] = itemDespachoDetalle;
+        recetaProductosTmp[indexRecetaProducto] = itemRecetaProducto;
+        dispatch(updateMedicamento(despachodetalle));
+        setRecetaProductos(recetaProductosTmp);
     };
 
     const onSubmit: SubmitHandler<IDespacho> = (data) => {
@@ -155,7 +163,7 @@ export function Terminal() {
                 titulo: "Despacho de recetas",
                 isOpen: true,
             });
-        } else if (recetaProductos.some((item) => item.cantidaddespachada === 0)) {
+        } else if (recetaProductos.some((item) => !item.cantidaddespachada)) {
             setInfoDialogProps({
                 parrafo: "Revisar items con cantidad despachada igual a cero.",
                 titulo: "Despacho de recetas",
