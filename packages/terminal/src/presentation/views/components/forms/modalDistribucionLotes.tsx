@@ -25,15 +25,20 @@ export function ModalDistribucionLote({
     const [getStockProductoBodegaListLazyQuery] = useStockProductoBodegaListLazyQuery();
     const [productoModal, setProductoModal] = useState<IProducto | any>(null);
     const [productUpdReq, setProductUpdReq] = useState<boolean>(false);
+    const [mensajeError, setMensajeError] = useState<String>("");
     const terminal: any = useSelector<RootState>((state) => state.terminal);
 
     const handleAcceptClick = () => {
-        if (JSON.stringify(producto) === JSON.stringify(productoModal)) {
-            setProductoModal(null);
-            finalizar(false);
+        if (cantdisttotal() > 0) {
+            if (JSON.stringify(producto) === JSON.stringify(productoModal)) {
+                setProductoModal(null);
+                finalizar(false);
+            } else {
+                setProducto(productoModal);
+                setProductUpdReq(true);
+            }
         } else {
-            setProducto(productoModal);
-            setProductUpdReq(true);
+            setMensajeError("Cantidad a despachar debe ser mayor a cero, menor o igual a cantidad prescrita");
         }
     };
 
@@ -133,6 +138,11 @@ export function ModalDistribucionLote({
                                     <div className="flex-initial w-20">Solicitado</div>
                                     <div className="flex-initial w-20">Despachado</div>
                                 </div>
+
+                                {mensajeError.trim() && (
+                                    <div className="w-full mt-2 bg-red-200 text-red-600">{mensajeError}</div>
+                                )}
+
                                 <div className="flex py-2 gap-1">
                                     <div className="flex-1 w-64 justify-between text-base font-medium text-gray-900">
                                         <h3>{producto?.nombre}</h3>
