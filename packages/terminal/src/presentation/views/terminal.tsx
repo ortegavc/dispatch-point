@@ -84,6 +84,11 @@ export function Terminal() {
         });
     };
 
+    const cancelarDistribucionLote = () => {
+        setModalDistLoteIsOpen(false);
+        setProductoModal(null);
+    };
+
     const finalizarDistribucionLote = () => {
         console.log("finalizarDistribucionLote");
         const index = recetaProductos.findIndex((item: IProducto) => item.id === productoModal.id);
@@ -669,6 +674,7 @@ export function Terminal() {
                 isRecetaElectronica={isRecetaElectronica}
                 producto={productoModal}
                 setProducto={setProductoModal}
+                cancelar={cancelarDistribucionLote}
                 finalizar={finalizarDistribucionLote}
             />
         </div>

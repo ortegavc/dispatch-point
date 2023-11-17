@@ -9,7 +9,8 @@ import { RootState } from "@presentation/stores";
 interface ModalDistribucionLoteProps {
     isOpen: boolean;
     isRecetaElectronica: boolean;
-    finalizar: (e: any) => void;
+    cancelar: () => void;
+    finalizar: (e: boolean) => void;
     producto: IProducto | null;
     setProducto: (e: IProducto) => void;
 }
@@ -17,6 +18,7 @@ interface ModalDistribucionLoteProps {
 export function ModalDistribucionLote({
     isOpen,
     isRecetaElectronica,
+    cancelar,
     finalizar,
     producto,
     setProducto,
@@ -179,10 +181,17 @@ export function ModalDistribucionLote({
                                     </div>
                                 </div>
                                 <StockProductoBodegaList productoModal={productoModal} setProductoModal={setProductoModal} />
-                                <div className="mt-4 sm:flex sm:flex-row-reverse sm:px-6">
+                                <div className="mt-4 flex justify-end text-center text-sm font-medium gap-2">
                                     <button
                                         type="button"
-                                        className="inline-flex justify-center rounded-md border border-transparent bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                                        className="rounded px-3 py-2 text-gray-500 bg-blue-50 hover:bg-blue-100"
+                                        onClick={cancelar}
+                                    >
+                                        Cancelar
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="rounded px-3 py-2 font-medium leading-5 bg-blue-500 text-white hover:bg-blue-600"
                                         onClick={handleAcceptClick}
                                     >
                                         Aceptar
