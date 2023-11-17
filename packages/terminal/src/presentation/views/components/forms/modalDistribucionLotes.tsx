@@ -97,8 +97,7 @@ export function ModalDistribucionLote({
             }
         }
 
-        // Esto es para consulta automatica de lotes en factura electrónica
-        if (productoModal && !!productoModal.cantidadrequerida && isRecetaElectronica) {
+        if (productoModal && !!productoModal.cantidadrequerida) {
             getLotesProducto();
         }
     }, [productoModal]);

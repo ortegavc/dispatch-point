@@ -293,7 +293,7 @@ export function Terminal() {
                                     ...productoGridSelected,
                                     ...{
                                         cantidaddespachada: 0,
-                                        cantidadrequerida: 0,
+                                        cantidadrequerida: 1,
                                         lotes: [],
                                     },
                                 });
