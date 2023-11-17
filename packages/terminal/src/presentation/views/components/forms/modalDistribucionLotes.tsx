@@ -32,6 +32,7 @@ export function ModalDistribucionLote({
 
     const handleAcceptClick = () => {
         if (cantdisttotal() > 0) {
+            setMensajeError("");
             if (JSON.stringify(producto) === JSON.stringify(productoModal)) {
                 setProductoModal(null);
                 finalizar(false);
@@ -40,8 +41,13 @@ export function ModalDistribucionLote({
                 setProductUpdReq(true);
             }
         } else {
-            setMensajeError("Cantidad a despachar debe ser mayor a cero, menor o igual a cantidad prescrita");
+            setMensajeError("Cantidad a despachar debe ser mayor a cero y menor o igual a cantidad prescrita");
         }
+    };
+
+    const handleCancelClick = () => {
+        setMensajeError("");
+        cancelar();
     };
 
     const getLotesProducto = () => {
@@ -185,7 +191,7 @@ export function ModalDistribucionLote({
                                     <button
                                         type="button"
                                         className="rounded px-3 py-2 text-gray-500 bg-blue-50 hover:bg-blue-100"
-                                        onClick={cancelar}
+                                        onClick={handleCancelClick}
                                     >
                                         Cancelar
                                     </button>
