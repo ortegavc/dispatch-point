@@ -175,3 +175,63 @@ export const PACIENTE_IDENTIFCACION_FIELDS = gql`
         nombre
     }
 `
+
+
+export const DESPACHO_COLLECTION_FIELDS = gql`
+    fragment despachoCollectionFields on DespachoCollectionType
+    {
+       data 
+       {
+            id
+            tipotransaccion_id
+            tipotransaccion{
+                id 
+                nombre
+            }
+            tipodocumento_id
+            entidadorigen{
+                id
+                nombre
+                unicodigo
+            }
+            ejercicio
+            periodo
+            fechaegreso
+            documentorespaldo
+            numerotransaccion
+            usuariocreacion_id
+            usuariocreacion{
+                nombre
+                nombres
+                nombreusuario
+                apellidos
+            }
+            turno_id
+            turno{
+                id
+                numerodispensacion
+                numeroturno
+                fechainicio
+                fechacierre
+                terminal{
+                    nombre
+                    codigo
+                }
+            }
+            colaborador{
+                nombre
+                identificacion
+            }
+        }
+        pageInfo 
+        {
+            count
+            hasNextPage
+            hasPreviousPage
+            limit
+            offset
+        }
+
+    }
+
+`
