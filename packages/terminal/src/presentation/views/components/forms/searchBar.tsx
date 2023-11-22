@@ -108,6 +108,9 @@ export function SearchBar({
             variables: {
                 inputWhere: { bodega_id: { is: terminal.bodega.id }, producto: { nombre: { contains: query } } },
                 inputOrder: { asc: "producto.nombre" },
+                inputPagination: {
+                    limit: 10,
+                },
             },
             onCompleted: (c: any) => {
                 if (c.productoBodegaCollection.data.length) {
