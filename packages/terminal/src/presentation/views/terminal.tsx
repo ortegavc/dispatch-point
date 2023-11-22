@@ -529,7 +529,7 @@ export function Terminal() {
                             </div>
                             <div className="col-span-full mt-2 px-2 py-2 flex gap-1 justify-between text-sm font-medium leading-6 text-gray-900 bg-gray-400">
                                 <div className="flex-1 w-64">Producto</div>
-                                <div className="flex-initial w-20">Solicitado</div>
+                                <div className="flex-initial w-20">Prescrito</div>
                                 <div className="flex-initial w-20">Despachado</div>
                                 <div className="flex-initial w-10"></div>
                                 <div className="flex-initial w-10"></div>
