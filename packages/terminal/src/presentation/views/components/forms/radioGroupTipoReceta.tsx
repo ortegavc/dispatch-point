@@ -8,7 +8,7 @@ interface RadioGroupProps {
 
 const plans = [
     {
-        name: "Eletrónica",
+        name: "Electrónica",
     },
     {
         name: "Manual",
