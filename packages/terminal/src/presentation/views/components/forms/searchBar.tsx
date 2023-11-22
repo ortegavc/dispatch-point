@@ -7,7 +7,6 @@ import { RootState } from "@presentation/stores";
 
 interface FilterableListProps {
     disabled: boolean;
-    placeholder: string;
     setProductosRadioGroup: (p: IProducto[]) => void;
     setMensajeGridProductos: (m: string) => void;
     setLoadingSearchProducts: (status: boolean) => void;
@@ -42,9 +41,14 @@ const SelectCriterio = ({ criterio, setCriterio }: SelectCriterioProps) => {
     );
 };
 
+const placeHolders: any = {
+    barras: "Escanear codigo de barras del producto",
+    nombre: "Digite nombre del producto",
+    sku: "Digite SKU del producto",
+};
+
 export function SearchBar({
     disabled,
-    placeholder,
     setProductosRadioGroup,
     setMensajeGridProductos,
     setLoadingSearchProducts,
@@ -54,11 +58,13 @@ export function SearchBar({
     const [getProductoByCodigoLazyQuery] = useProductoByCodigoLazyQuery();
     const terminal: any = useSelector<RootState>((state) => state.terminal);
     const [criterio, setCriterio] = useState<string>("nombre");
+    const [placeholder, setPlaceHolder] = useState<string>("");
     const [query, setQuery] = useState<string>("");
 
     useEffect(() => {
         setQuery("");
         setProductosRadioGroup([]);
+        setPlaceHolder(placeHolders[criterio]);
     }, [criterio]);
 
     useEffect(() => {
