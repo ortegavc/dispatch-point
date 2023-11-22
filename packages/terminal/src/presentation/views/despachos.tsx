@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {forwardRef, useEffect, useState} from 'react';
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@presentation/stores";
 import {
@@ -10,6 +10,9 @@ import {
 import {graphql, Datatable, Loader} from "@msp/shared";
 import {SearchDespacho} from "./components/forms";
 import {Constantes} from "../../../../shared/src/helper/constantes";
+import {ViewDespacho} from "@presentation/views/components/forms/viewDespacho";
+import {BotonImprimir} from "@presentation/views/imprimir/botonImprimir";
+import {IProducto} from "@domain/models";
 
 interface IGridValues {
     name: string;
@@ -21,7 +24,7 @@ interface IGridValues {
     status?: string | null
 };
 
-export const Despachos=()=> {
+export const Despachos = ()=> {
 
     const dispatch = useDispatch();
     const {
@@ -31,17 +34,28 @@ export const Despachos=()=> {
         dataGridRecord,
         pageInfo,
         datagridWhere,
-        viewGridModal,
         viewDrawer,
         cache,
         datosBusquedaFiltro
     }: any = useSelector<RootState>((state) => state.utilitario);
-    // const { viewGridModalPDF }:any =useSelector<RootState>((state)=>state.utilitario);
     const {useDespachoCollectionLazyQuery} = graphql;
     const [getDespachoCollectionLazyQuery, {loading}] = useDespachoCollectionLazyQuery();
-    const [despachosRadioGroup, setDespachosRadioGroup] = useState<any>([]);
     const [loadingSearchDespachos, setLoadingSearchDespachos] = useState<boolean>(false);
+    const [modalViewOpen, setModalViewOpen] = useState<boolean>(false);
+    const [modalPDFOpen, setModalPDFOpen] = useState<boolean>(false);
+    const [row, setRow] = useState<any>(null);
     const [mensajeGridDespachos, setMensajeGridDespachos] = useState<string>("");
+
+    const openView = (row: any) => {
+        console.log(row);
+        setModalViewOpen(true);
+        setRow(row);
+    };
+
+    const openPDF = (row: any) => {
+        setModalPDFOpen(true);
+        setRow(row);
+    };
 
 
     const columns: IGridValues[] = [
@@ -95,9 +109,9 @@ export const Despachos=()=> {
             type: "string",
             visible: true,
             sortable: true,
-            width: '175px'
+            width: '150px'
         },
-        {name: 'Acciones', selector: 'acciones', type: 'string', visible: true, width: '100px'}
+        {name: 'Acciones', selector: 'acciones', type: 'string', visible: true, width: '75px'}
     ];
 
     useEffect(() => {
@@ -136,14 +150,24 @@ export const Despachos=()=> {
         })
     }, [datagridLimit, datagridOffset,datagridWhere])
 
+    const cerrarViewModal = () => {
+        setModalViewOpen(false);
+        setRow(null);
+    };
+
+
+    const cerrarPDFModal = () => {
+        setModalPDFOpen(false);
+        setRow(null);
+    };
+
     return (
         <>
-            <div className="p-4 pt-2 w-full grid grid-cols-2">
+            <div className="p-8 pb-2 pt-2 w-full grid grid-cols-2">
                 <legend className="text-blue-500 justify-start p-2 text-lg font-semibold">
                     Lista de Despachos
                 </legend>
                 <div className="justify-center grid grid-cols-1 md:grid-cols-1">
-                    {/*<div className="border p-2 w-full rounded-lg mb-5">*/}
                     <SearchDespacho
                         datagridLimit={datagridLimit}
                         datagridOffset={datagridOffset}
@@ -153,38 +177,33 @@ export const Despachos=()=> {
                         setMensajeGridDespachos={setMensajeGridDespachos}
                         setLoadingSearchDespachos={setLoadingSearchDespachos}
                     />
-                {/*</div>*/}
                 </div>
             </div>
-            <div className="p-4 pt-0 grid grid-cols-1 w-full">
-            <fieldset className="border p-2 w-full grid grid-cols-1 rounded-lg">
-                {/*{(viewGridModalPDF.open)&&*/}
-                {/*<ViewDespachoPDF dispatch={dispatch} viewGridModalPDF={viewGridModalPDF}  setOpen={setViewGridModalPDF} />*/}
-                {/*}*/}
+            <div className="p-8 pt-0 grid grid-cols-1 w-full">
+            <fieldset className="border p-2 pb-0 pt-0 w-full grid grid-cols-1 rounded-lg">
                 <Datatable
                     dispatch={dispatch}
                     datos={dataGridRecord}
                     pageInfo={pageInfo}
                     cabecera={columns}
-                    // onhandleClick={onhandleClickDespacho}
-                            // permisos={btnSegurityDespacho({onEdit:false,onView:true,onDelete:false, onPrint:true})}
+                    onClickView={openView}
                     load={loading}
                     fixed={true}
                     estados=''
                     metodos={{setDatagridPaginationLimit, setDatagridPaginationOffset}}
                     variables={{datagridLimit, datagridOffset, datosBusquedaFiltro, filtroSearch}}
-                    viewGridModal={viewGridModal}
-                    // setOpen={setViewGridModal}
-                    // setViewDrawer={setViewDrawer}
                     viewDrawer={viewDrawer}
                     exportcsv={true}
-                    // view={<FormDespachoView/>}
-                    // setOpenPDF={setViewGridModalPDF}
-                    // onhandleClickPrint={(row:any)=>{dispatch(setViewGridModalPDF({open:true,title:'Comprobante Despacho',data:row}))}}
+                    onView={true}
+                    onPrint={true}
+                    onClickPrint={openPDF}
+                    view={<ViewDespacho isOpen={modalViewOpen} despacho={row} cancelar={cerrarViewModal}/>}
+                    // print={<BotonImprimir/>}
                 />
             </fieldset>
             </div>
         </>
     )
 }
+
 

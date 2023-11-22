@@ -235,3 +235,76 @@ export const DESPACHO_COLLECTION_FIELDS = gql`
     }
 
 `
+
+export const DESPACHO_LIST_FIELDS = gql`
+    fragment despachoListFields on Despacho {
+        bodegaorigen_id
+        colaborador_id
+        documentorespaldo
+        ejercicio
+        entidadorigen_id
+        fechaegreso
+        id
+        numerotransaccion
+        periodo
+        tipodocumento_id
+        tipotransaccion_id
+        turno_id
+        identificareceptor
+        nombrereceptor
+        bodegaorigen {
+            id
+            nombre
+        }
+        colaborador {
+            identificacion
+            nombre
+        }
+        egresodetalle {            
+            cantidaddespachada
+            cantidadrequerida
+            id
+            producto_id
+            lote {
+                fechacaducidad
+                id
+                numerolote
+            }
+            producto {
+                codigoproducto
+                id
+                nombre
+                unidadmedidaproducto {
+                    abreviatura
+                    nombre
+                }
+            }
+        }
+        entidadorigen {
+            nombre
+            unicodigo
+        }
+        tipotransaccion {
+            id
+            nombre
+        }
+        turno {
+            numerodispensacion
+            numeroturno
+            terminal_id
+            terminal {
+                id
+                nombre
+            }
+        }
+        usuariocreacion {
+            apellidos
+            estado
+            id
+            nombre
+            nombres
+            nombreusuario
+        }
+    }
+`
+

@@ -3917,9 +3917,11 @@ export type StringWhereInput = {
 
 export type Terminal = {
     __typename?: "Terminal";
+    anchoimpresion?: Maybe<Scalars["Int"]["output"]>;
     bodega?: Maybe<Bodega>;
     bodega_id?: Maybe<Scalars["Int"]["output"]>;
     codigo?: Maybe<Scalars["String"]["output"]>;
+    cttipoimpresion_id?: Maybe<Scalars["Int"]["output"]>;
     entidad?: Maybe<Entidad>;
     entidad_id?: Maybe<Scalars["Int"]["output"]>;
     enuso?: Maybe<Scalars["Int"]["output"]>;
@@ -3952,13 +3954,15 @@ export type TerminalCollectionType = {
 };
 
 export type TerminalCreateInput = {
+    anchoimpresion?: InputMaybe<Scalars["Int"]["input"]>;
     bodega_id: Scalars["Int"]["input"];
     codigo: Scalars["String"]["input"];
+    cttipoimpresion_id?: InputMaybe<Scalars["Int"]["input"]>;
     entidad_id: Scalars["Int"]["input"];
-    estado: Scalars["Float"]["input"];
+    estado: Scalars["Int"]["input"];
     nombre?: InputMaybe<Scalars["String"]["input"]>;
     observacion?: InputMaybe<Scalars["String"]["input"]>;
-    recetaelectronica: Scalars["Float"]["input"];
+    recetaelectronica: Scalars["Int"]["input"];
     tipotransaccion_id: Scalars["Int"]["input"];
     usuarios?: InputMaybe<Array<Scalars["String"]["input"]>>;
 };
@@ -3984,8 +3988,10 @@ export type TerminalEgreso = {
 };
 
 export type TerminalFilterInput = {
+    anchoimpresion?: InputMaybe<NumberWhereInput>;
     bodega_id?: InputMaybe<RelationsWhereInput>;
     codigo?: InputMaybe<StringWhereInput>;
+    cttipoimpresion_id?: InputMaybe<NumberWhereInput>;
     entidad_id?: InputMaybe<RelationsWhereInput>;
     enuso?: InputMaybe<NumberWhereInput>;
     estado?: InputMaybe<NumberWhereInput>;
@@ -3996,14 +4002,16 @@ export type TerminalFilterInput = {
 };
 
 export type TerminalUpdateInput = {
+    anchoimpresion?: InputMaybe<Scalars["Int"]["input"]>;
     bodega_id?: InputMaybe<Scalars["Int"]["input"]>;
     codigo?: InputMaybe<Scalars["String"]["input"]>;
+    cttipoimpresion_id?: InputMaybe<Scalars["Int"]["input"]>;
     entidad_id?: InputMaybe<Scalars["Int"]["input"]>;
-    estado?: InputMaybe<Scalars["Float"]["input"]>;
+    estado?: InputMaybe<Scalars["Int"]["input"]>;
     id: Scalars["Int"]["input"];
     nombre?: InputMaybe<Scalars["String"]["input"]>;
     observacion?: InputMaybe<Scalars["String"]["input"]>;
-    recetaelectronica?: InputMaybe<Scalars["Float"]["input"]>;
+    recetaelectronica?: InputMaybe<Scalars["Int"]["input"]>;
     tipotransaccion_id?: InputMaybe<Scalars["Int"]["input"]>;
     usuarios?: InputMaybe<Array<Scalars["String"]["input"]>>;
 };
@@ -4755,6 +4763,59 @@ export type DespachoCollectionFieldsFragment = {
     } | null;
 };
 
+export type DespachoListFieldsFragment = {
+    __typename?: "Despacho";
+    bodegaorigen_id?: number | null;
+    colaborador_id?: number | null;
+    documentorespaldo?: string | null;
+    ejercicio?: number | null;
+    entidadorigen_id?: number | null;
+    fechaegreso?: any | null;
+    id?: number | null;
+    numerotransaccion?: string | null;
+    periodo?: number | null;
+    tipodocumento_id?: number | null;
+    tipotransaccion_id?: number | null;
+    turno_id?: number | null;
+    identificareceptor?: string | null;
+    nombrereceptor?: string | null;
+    bodegaorigen?: { __typename?: "Bodega"; id: number; nombre: string } | null;
+    colaborador?: { __typename?: "PacienteDespacho"; identificacion?: string | null; nombre?: string | null } | null;
+    egresodetalle?: Array<{
+        __typename?: "DespachoDetalle";
+        cantidaddespachada: number;
+        cantidadrequerida: number;
+        id: number;
+        producto_id: number;
+        lote?: { __typename?: "Lote"; fechacaducidad?: any | null; id: number; numerolote: string } | null;
+        producto: {
+            __typename?: "Producto";
+            codigoproducto: string;
+            id: number;
+            nombre?: string | null;
+            unidadmedidaproducto?: { __typename?: "UnidadMedida"; abreviatura?: string | null; nombre?: string | null } | null;
+        };
+    }> | null;
+    entidadorigen?: { __typename?: "Entidad"; nombre?: string | null; unicodigo?: string | null } | null;
+    tipotransaccion?: { __typename?: "TipoTransaccion"; id: number; nombre: string } | null;
+    turno?: {
+        __typename?: "TurnoBasic";
+        numerodispensacion: number;
+        numeroturno: string;
+        terminal_id: number;
+        terminal?: { __typename?: "TerminalDespacho"; id: number; nombre: string } | null;
+    } | null;
+    usuariocreacion?: {
+        __typename?: "Usuario";
+        apellidos: string;
+        estado: number;
+        id: string;
+        nombre: string;
+        nombres: string;
+        nombreusuario: string;
+    } | null;
+};
+
 export type DespachoCreateMutationVariables = Exact<{
     dataInput: DespachoCreateInput;
 }>;
@@ -5046,6 +5107,70 @@ export type DespachoCollectionQuery = {
     } | null;
 };
 
+export type DespachoQueryVariables = Exact<{
+    id: Scalars["Int"]["input"];
+}>;
+
+export type DespachoQuery = {
+    __typename?: "Query";
+    despacho?: {
+        __typename?: "Despacho";
+        bodegaorigen_id?: number | null;
+        colaborador_id?: number | null;
+        documentorespaldo?: string | null;
+        ejercicio?: number | null;
+        entidadorigen_id?: number | null;
+        fechaegreso?: any | null;
+        id?: number | null;
+        numerotransaccion?: string | null;
+        periodo?: number | null;
+        tipodocumento_id?: number | null;
+        tipotransaccion_id?: number | null;
+        turno_id?: number | null;
+        identificareceptor?: string | null;
+        nombrereceptor?: string | null;
+        bodegaorigen?: { __typename?: "Bodega"; id: number; nombre: string } | null;
+        colaborador?: { __typename?: "PacienteDespacho"; identificacion?: string | null; nombre?: string | null } | null;
+        egresodetalle?: Array<{
+            __typename?: "DespachoDetalle";
+            cantidaddespachada: number;
+            cantidadrequerida: number;
+            id: number;
+            producto_id: number;
+            lote?: { __typename?: "Lote"; fechacaducidad?: any | null; id: number; numerolote: string } | null;
+            producto: {
+                __typename?: "Producto";
+                codigoproducto: string;
+                id: number;
+                nombre?: string | null;
+                unidadmedidaproducto?: {
+                    __typename?: "UnidadMedida";
+                    abreviatura?: string | null;
+                    nombre?: string | null;
+                } | null;
+            };
+        }> | null;
+        entidadorigen?: { __typename?: "Entidad"; nombre?: string | null; unicodigo?: string | null } | null;
+        tipotransaccion?: { __typename?: "TipoTransaccion"; id: number; nombre: string } | null;
+        turno?: {
+            __typename?: "TurnoBasic";
+            numerodispensacion: number;
+            numeroturno: string;
+            terminal_id: number;
+            terminal?: { __typename?: "TerminalDespacho"; id: number; nombre: string } | null;
+        } | null;
+        usuariocreacion?: {
+            __typename?: "Usuario";
+            apellidos: string;
+            estado: number;
+            id: string;
+            nombre: string;
+            nombres: string;
+            nombreusuario: string;
+        } | null;
+    } | null;
+};
+
 export const DespachoCreateFieldsFragmentDoc = gql`
     fragment despachoCreateFields on DespachoResult {
         code
@@ -5261,6 +5386,77 @@ export const DespachoCollectionFieldsFragmentDoc = gql`
             hasPreviousPage
             limit
             offset
+        }
+    }
+`;
+export const DespachoListFieldsFragmentDoc = gql`
+    fragment despachoListFields on Despacho {
+        bodegaorigen_id
+        colaborador_id
+        documentorespaldo
+        ejercicio
+        entidadorigen_id
+        fechaegreso
+        id
+        numerotransaccion
+        periodo
+        tipodocumento_id
+        tipotransaccion_id
+        turno_id
+        identificareceptor
+        nombrereceptor
+        bodegaorigen {
+            id
+            nombre
+        }
+        colaborador {
+            identificacion
+            nombre
+        }
+        egresodetalle {
+            cantidaddespachada
+            cantidadrequerida
+            id
+            producto_id
+            lote {
+                fechacaducidad
+                id
+                numerolote
+            }
+            producto {
+                codigoproducto
+                id
+                nombre
+                unidadmedidaproducto {
+                    abreviatura
+                    nombre
+                }
+            }
+        }
+        entidadorigen {
+            nombre
+            unicodigo
+        }
+        tipotransaccion {
+            id
+            nombre
+        }
+        turno {
+            numerodispensacion
+            numeroturno
+            terminal_id
+            terminal {
+                id
+                nombre
+            }
+        }
+        usuariocreacion {
+            apellidos
+            estado
+            id
+            nombre
+            nombres
+            nombreusuario
         }
     }
 `;
@@ -5750,6 +5946,42 @@ export function useDespachoCollectionLazyQuery(
 export type DespachoCollectionQueryHookResult = ReturnType<typeof useDespachoCollectionQuery>;
 export type DespachoCollectionLazyQueryHookResult = ReturnType<typeof useDespachoCollectionLazyQuery>;
 export type DespachoCollectionQueryResult = Apollo.QueryResult<DespachoCollectionQuery, DespachoCollectionQueryVariables>;
+export const DespachoDocument = gql`
+    query Despacho($id: Int!) {
+        despacho(id: $id) {
+            ...despachoListFields
+        }
+    }
+    ${DespachoListFieldsFragmentDoc}
+`;
+
+/**
+ * __useDespachoQuery__
+ *
+ * To run a query within a React component, call `useDespachoQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDespachoQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDespachoQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useDespachoQuery(baseOptions: Apollo.QueryHookOptions<DespachoQuery, DespachoQueryVariables>) {
+    const options = { ...defaultOptions, ...baseOptions };
+    return Apollo.useQuery<DespachoQuery, DespachoQueryVariables>(DespachoDocument, options);
+}
+export function useDespachoLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DespachoQuery, DespachoQueryVariables>) {
+    const options = { ...defaultOptions, ...baseOptions };
+    return Apollo.useLazyQuery<DespachoQuery, DespachoQueryVariables>(DespachoDocument, options);
+}
+export type DespachoQueryHookResult = ReturnType<typeof useDespachoQuery>;
+export type DespachoLazyQueryHookResult = ReturnType<typeof useDespachoLazyQuery>;
+export type DespachoQueryResult = Apollo.QueryResult<DespachoQuery, DespachoQueryVariables>;
 export const namedOperations = {
     Query: {
         ProductoBodegaCollection: "ProductoBodegaCollection",
@@ -5760,6 +5992,7 @@ export const namedOperations = {
         TerminalUsuarioList: "TerminalUsuarioList",
         PacienteIdentificacion: "PacienteIdentificacion",
         DespachoCollection: "DespachoCollection",
+        Despacho: "Despacho",
     },
     Mutation: {
         DespachoCreate: "DespachoCreate",
@@ -5778,5 +6011,6 @@ export const namedOperations = {
         turnoCloseCreateFields: "turnoCloseCreateFields",
         pacienteIdentificacionFields: "pacienteIdentificacionFields",
         despachoCollectionFields: "despachoCollectionFields",
+        despachoListFields: "despachoListFields",
     },
 };

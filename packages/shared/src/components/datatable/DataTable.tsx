@@ -1,8 +1,9 @@
-import { FC, useEffect, useState } from 'react'
+import React, { FC, useEffect, useState } from 'react'
 import {format} from "date-fns";
 import DataTable,{ ExpanderComponentProps, TableColumn } from "react-data-table-component";
 import { CSVLink } from "react-csv";
 import {Download2Fill} from "@components/views/ViewIcons";
+import {EyeIcon,DocumentArrowDownIcon} from "@heroicons/react/24/solid";
 
 
 interface columnacampos {
@@ -20,13 +21,15 @@ interface columnacampos {
     columnaCondicion?:string
     valorCondicion?:string
     exportcsv?:boolean
+    onView?:boolean
+    onPrint?:boolean
 }
 
 export function Datatable(props: any) {
     const {
-            dispatch, datos, pageInfo, cabecera, onhandleClick, onhandleClickNew, metodos={},variables={},load, fixed,estados=[], valores=[],
-            viewGridModal, setOpen, setOpenNew, view,viewNew, columnaCondicion, valorCondicion,setViewDrawer,viewDrawer,viewGridModalNew,
-            variablesNew={},pageInfoNew,metodosNew={},opt=null, exportcsv=true,customStyles,setOpenPDF,onhandleClickPrint
+            dispatch, datos, pageInfo, cabecera, onClickView, onClickPrint, onhandleClick, onhandleClickNew, metodos={},variables={},load, fixed,estados=[], valores=[],
+            viewGridModal, setOpen, setOpenNew, view, print, viewNew, columnaCondicion, valorCondicion,setViewDrawer,viewDrawer,viewGridModalNew,
+            variablesNew={},pageInfoNew,metodosNew={},opt=null, exportcsv=true, onView=false, onPrint=false,customStyles,setOpenPDF,onhandleClickPrint
             } = props;
 
     const { setDatagridPaginationLimit, setDatagridPaginationOffset, setDatosBusquedaFiltros, resetFiltro } = metodos;
@@ -137,7 +140,32 @@ export function Datatable(props: any) {
                     omit: !column.visible,
                     compact:true,
                     cell: (row:any) => (
-                        'demo'
+
+                        <>
+                            {onView ? <>
+                        <div className="flex-initial w-10">
+                            <button type="button"
+                                className="px-2 py-2 rounded bg-white-600 font-medium text-center hover:bg-white-500 disabled:opacity-75"
+                                onClick={() => onClickView(row)}
+                            >
+                                <EyeIcon className="fill-indigo-600 h-5"
+                                         aria-hidden="true"/>
+                            </button>{" "}
+                        </div></> : null }
+                            {onPrint ? <>
+                        <div className="flex-initial w-10">
+                            <button type="button"
+                                    className="px-2 py-2 rounded bg-white-600 font-medium text-center hover:bg-white-500 disabled:opacity-75"
+                                    onClick={() => onClickPrint(row)}
+                            >
+                                <DocumentArrowDownIcon
+                                    className="text-red-500 h-5"
+                                    aria-hidden="true"
+                                />
+                            </button>{" "}
+                        </div></> : null }
+                            </>
+                        // 'demo'
                         // <GrupalBtn
                         //     onNew={(dataStatus?.new)?(row[dataStatus?.new?.colum] == dataStatus?.new?.valor)?true:false:onNew ? true: false}
                         //     onEdit={(dataStatus?.edit)?(row[dataStatus?.edit?.colum] == dataStatus?.edit?.valor)?true:false:onEdit ? true: false }
@@ -255,16 +283,20 @@ export function Datatable(props: any) {
 
     return (
         <div>
-            {(viewGridModal && viewGridModal.opt !== 'A')&&''
-               //Modal
-            }
+            {onView ? view : null}
+            {/*{(viewGridModal && viewGridModal.opt !== 'A')&&''*/}
+            {/*   //Modal*/}
+            {/*}*/}
 
-            {(viewGridModalNew)&&
-               '' //Modal View
-            }
-            {(estados)&&
-               '' //Estados
-            }
+            {/*{(viewGridModalNew)&&*/}
+            {/*   '' //Modal View*/}
+            {/*}*/}
+            {/*{(estados)&&*/}
+            {/*   '' //Estados*/}
+            {/*}*/}
+
+            {onPrint ? print : null}
+
             {exportcsv?<>
                 <div className="flex pt-0">
                     <CSVLink filename={"datos.csv"} data={exportCsv} className="" >
@@ -303,6 +335,7 @@ export function Datatable(props: any) {
                 expandableRows={expandableRows}
                 expandableRowsComponent={ExpandedComponent}
                 customStyles={customStyles}
+                selectableRowsSingle
             />
         </div>
     );

@@ -65,8 +65,6 @@ interface viewGridModal{
 	data:any
 }
 
-
-
 interface pageInfo{
 	count: number | null
 	hasNextPage: false
@@ -97,7 +95,7 @@ export const initialStateUtil:utilitario={
 	viewGridModal: {
 		open: false,
 		title: '',
-		opt: 'N',
+		opt: '',
 		data: ''
 	},
 	viewGridModalNew:{

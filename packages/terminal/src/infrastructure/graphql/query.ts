@@ -8,7 +8,7 @@ import {
     RECETA_ELECTRONICA_FIELDS,
     TERMINAL_USUARIO_FIELDS,
     PACIENTE_IDENTIFCACION_FIELDS,
-    DESPACHO_COLLECTION_FIELDS
+    DESPACHO_COLLECTION_FIELDS, DESPACHO_LIST_FIELDS
 } from './fragment';
 
 export const GET_PRODUCTO_BODEGA_COLLECTION = () => {
@@ -141,6 +141,18 @@ export const GET_DESPACHO_COLLECTION =()=>{
                 }
             }
       `
+}
+
+export const GET_DESPACHO_LIST =()=>{
+
+    return gql`
+        ${DESPACHO_LIST_FIELDS}
+        query Despacho($id: Int!){
+            despacho(id:$id){
+                ...despachoListFields
+            }
+        }    
+    `
 }
 
 
