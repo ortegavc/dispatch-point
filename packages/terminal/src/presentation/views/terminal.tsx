@@ -219,7 +219,6 @@ export function Terminal() {
     const cancelar = () => {
         setRecetaProductos([]);
         dispatch(updateDespacho(defaultValues));
-        navigate("/terminal");
     };
 
     const closeInfoDialog = () => {
