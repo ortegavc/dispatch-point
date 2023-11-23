@@ -75,9 +75,11 @@ export function SearchDespacho({
     };
 
     const searchDespacho = () => {
-        const  inputWhere = {entidadorigen_id:{is:parseFloat(localStorage.getItem('unicodigoEntidad') as any)},
-                usuariocreacion_id: { contains: localStorage.getItem("userId")},
-                tipotransaccion_id:{is: Constantes.TIPO_TRANSACCION_EGRESO_DESPACHO_PACIENTE},
+        const  inputWhere = {
+                // entidadorigen_id:{is:parseFloat(localStorage.getItem('unicodigoEntidad') as any)},
+                // usuariocreacion_id: { contains: localStorage.getItem("userId")},
+            usuariocreacion_id: {contains: sessionStorage.getItem("usuarioId_terminal")},
+            tipotransaccion_id:{is: Constantes.TIPO_TRANSACCION_EGRESO_DESPACHO_PACIENTE},
             };
         if (query.length > 0) {
             if (criterio === 'numerotransaccion') {
