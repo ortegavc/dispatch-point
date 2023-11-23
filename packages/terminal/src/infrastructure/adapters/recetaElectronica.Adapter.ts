@@ -38,7 +38,9 @@ export class RecetaElectronicaAdapter implements Adapter<IDespacho> {
             numeroreceta: String(receta.numero_receta),
             identificareceptor: String(receta.acompaniante_cedula),
             nombrereceptor: receta.acompaniante,
+            emisor: null,
             oid: receta.oid,
+            observacion: "",
             recetaelectronica: 1, // 1-> El despacho tiene origen una receta electrónica
             turno_id: turnoId, // Utiliza el valor obtenido de manera segura
             paciente: this.adaptPaciente(receta.paciente),

@@ -3,9 +3,11 @@ export interface IDespacho {
     numeroreceta: string;
     identificareceptor: string | null;
     nombrereceptor: string | null;
+    emisor: string | null;
     recetaelectronica: number;
     paciente: IDespachoPaciente;
     oid: string;
+    observacion: string;
     turno_id: number;
     despachodetalle: IDespachoDetalle[];
 }
@@ -34,9 +36,11 @@ export class PrescripcionMedica implements IDespacho {
     numeroreceta: string;
     identificareceptor: string;
     nombrereceptor: string;
+    emisor: string;
     recetaelectronica: number;
     paciente: IDespachoPaciente;
     oid: string;
+    observacion: string;
     turno_id: number;
     despachodetalle: IDespachoDetalle[];
 
@@ -44,18 +48,22 @@ export class PrescripcionMedica implements IDespacho {
         numeroreceta: string,
         identificareceptor: string,
         nombrereceptor: string,
+        emisor: string,
         recetaelectronica: number,
         paciente: IDespachoPaciente,
         oid: string,
+        observacion: string,
         turno_id: number,
         despachodetalle: IDespachoDetalle[]
     ) {
         this.numeroreceta = numeroreceta;
         this.identificareceptor = identificareceptor;
         this.nombrereceptor = nombrereceptor;
+        this.emisor = emisor;
         this.recetaelectronica = recetaelectronica;
         this.paciente = paciente;
         this.oid = oid;
+        this.observacion = observacion;
         this.turno_id = turno_id;
         this.despachodetalle = despachodetalle;
     }
@@ -75,9 +83,11 @@ export const initialState: IDespacho = {
     numeroreceta: "",
     identificareceptor: "",
     nombrereceptor: "",
+    emisor: "",
     recetaelectronica: 0,
     paciente: pacientePersona,
     oid: "",
+    observacion: "",
     turno_id: 125,
     despachodetalle: [],
 };

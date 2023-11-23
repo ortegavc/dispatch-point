@@ -601,13 +601,15 @@ export function Terminal() {
                                         id="dni-receptor"
                                         autoComplete="dni-receptor"
                                         className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                                        {...register("identificareceptor")}
+                                        {...register("identificareceptor", {
+                                            required: "Identificación del receptor requerido",
+                                        })}
                                     />
-                                    {/* {errors.identificareceptor && (
+                                    {errors.identificareceptor && (
                                         <p role="alert" className="mt-1 truncate text-xs leading-5 text-red-500">
                                             {errors.identificareceptor.message}
                                         </p>
-                                    )} */}
+                                    )}
                                 </div>
                             </div>
                             <div>
@@ -624,7 +626,7 @@ export function Terminal() {
                                         autoComplete="nombre-receptor"
                                         className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                                         {...register("nombrereceptor", {
-                                            // required: "Nombre de receptor requerido",
+                                            required: "Nombre de receptor requerido",
                                             minLength: {
                                                 value: 6,
                                                 message: "Nombre de paciente debe tener mínimo seis caracteres",
@@ -638,6 +640,38 @@ export function Terminal() {
                                         </p>
                                     )}
                                 </div>
+                            </div>
+                            <div className="mt-6 flex col-span-full">
+                                <input
+                                    type="text"
+                                    id="nombre-emisor"
+                                    autoComplete="nombre-emisor"
+                                    className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                    placeholder="Ingrese nombres y apellidos del profesional que emitió la receta"
+                                    {...register("emisor", {
+                                        required: "Nombre de emisor de receta requerido",
+                                        minLength: {
+                                            value: 8,
+                                            message: "Nombre del emisor debe tener mínimo ocho caracteres",
+                                        },
+                                        pattern: /^[A-Za-z\s'-]+$/i,
+                                    })}
+                                />
+                                {errors.emisor && (
+                                    <p role="alert" className="mt-1 truncate text-xs leading-5 text-red-500">
+                                        {errors.emisor.message}
+                                    </p>
+                                )}
+                            </div>
+                            <div className="mt-6 flex col-span-full">
+                                <input
+                                    type="text"
+                                    id="observacion"
+                                    autoComplete="observacion"
+                                    className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                    placeholder="Observación"
+                                    {...register("observacion")}
+                                />
                             </div>
                             <div className="mt-6 flex items-center justify-end gap-x-6 col-span-full">
                                 <button
