@@ -4,9 +4,7 @@ import { graphql } from "@msp/shared";
 import { useSelector } from "react-redux";
 import { RootState } from "@presentation/stores";
 import {Constantes} from "../../../../../../shared/src/helper/constantes";
-import {IProductoByCodigo} from "@domain/models";
 import {setDataGridRecord, setPageinfo} from "@presentation/actions";
-import {format} from "date-fns";
 
 interface FilterableListProps {
     // disabled: boolean;
@@ -50,18 +48,16 @@ const SelectCriterio = ({ criterio, setCriterio }: SelectCriterioProps) => {
 };
 
 export function SearchDespacho({
-    // disabled,
-                                   datagridLimit,
-                                   datagridOffset,
-                                   dispatch,
-    placeholder,
-                                   setDataGridRecord,
-    setMensajeGridDespachos,
-    setLoadingSearchDespachos,
+           datagridLimit,
+           datagridOffset,
+           dispatch,
+           placeholder,
+           setDataGridRecord,
+           setMensajeGridDespachos,
+           setLoadingSearchDespachos,
 }: FilterableListProps) {
     const { useDespachoCollectionLazyQuery } = graphql;
     const [getDespachoCollectionLazyQuery] = useDespachoCollectionLazyQuery();
-    // const [getProductoByCodigoLazyQuery] = useProductoByCodigoLazyQuery();
     const terminal: any = useSelector<RootState>((state) => state.terminal);
     const [criterio, setCriterio] = useState<string>("numerotransaccion");
     const [query, setQuery] = useState<string>("");
@@ -71,12 +67,6 @@ export function SearchDespacho({
         setDataGridRecord({dataGridRecord:[]});
     }, [criterio]);
 
-    // useEffect(() => {
-    //     if (disabled) {
-    //         setQuery("");
-    //         setDespachosRadioGroup([]);
-    //     }
-    // }, [disabled]);
 
     const handleSearch = () => {
         setLoadingSearchDespachos(true);
@@ -84,48 +74,6 @@ export function SearchDespacho({
         return searchDespacho();
     };
 
-    // const searchDespacho = () => {
-    //     console.log(query);
-    //     getDespachoCollectionLazyQuery({
-    //         variables: {
-    //             inputWhere: {
-    //                 entidadorigen_id:{is:parseFloat(localStorage.getItem('unicodigoEntidad') as any)},
-    //                 usuariocreacion_id: { contains: localStorage.getItem("userId")},
-    //                 tipotransaccion_id:{is: Constantes.TIPO_TRANSACCION_EGRESO_DESPACHO_PACIENTE},
-    //                 // numerotransaccion: criterio === "numerotransaccion" ? query : null,
-    //                 // codigoproducto: criterio === "sku" ? query : null,
-    //                 numerotransaccion:{contains: query}
-    //             },
-    //             inputOrder: { asc: "id" },
-    //         },
-    //         onCompleted: (c: any) => {
-    //             console.log('11111', c.despachoCollection.data);
-    //             if (c.despachoCollection.data.length > 0) {
-    //                 setDespachosRadioGroup(
-    //                     c.despachoCollection.data.map((item: any) => {
-    //                         return {
-    //                             id: item.id,
-    //                             numerotransaccion: item.numerotransaccion,
-    //                             colaborador: item.colaborador.nombre,
-    //                             fechaegreso: item.fechaegreso,
-    //                             terminal: item.turno.terminal.nombre,
-    //                             turno: item.turno.nombre,
-    //                             documentorespaldo: item.documentorespaldo,
-    //                             tipotransaccion: item.tipotransaccion.nombre,
-    //                             usuariocreacion: item.usuariocreacion.nombre,
-    //
-    //                         };
-    //                     })
-    //                 );
-    //             } else {
-    //             console.log('elseeee', c.despachoCollection.data);
-    //                 setDespachosRadioGroup([]);
-    //                 setMensajeGridDespachos(`No se encontraron registros con el criterio: ${query}`);
-    //             }
-    //             setLoadingSearchDespachos(false);
-    //         },
-    //     });
-    // };
     const searchDespacho = () => {
         const  inputWhere = {entidadorigen_id:{is:parseFloat(localStorage.getItem('unicodigoEntidad') as any)},
                 usuariocreacion_id: { contains: localStorage.getItem("userId")},

@@ -1,4 +1,4 @@
-import React, {forwardRef, useEffect, useState} from 'react';
+import React, {forwardRef, useEffect, useRef, useState} from 'react';
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@presentation/stores";
 import {
@@ -45,6 +45,7 @@ export const Despachos = ()=> {
     const [modalPDFOpen, setModalPDFOpen] = useState<boolean>(false);
     const [row, setRow] = useState<any>(null);
     const [mensajeGridDespachos, setMensajeGridDespachos] = useState<string>("");
+    const botonImprimirRef = React.useRef<any>(null);
 
     const openView = (row: any) => {
         console.log(row);
@@ -53,7 +54,10 @@ export const Despachos = ()=> {
     };
 
     const openPDF = (row: any) => {
-        setModalPDFOpen(true);
+        // setModalPDFOpen(true);
+        if (botonImprimirRef.current) {
+            botonImprimirRef.current.handlePrint();
+        }
         setRow(row);
     };
 
@@ -198,7 +202,7 @@ export const Despachos = ()=> {
                     onPrint={true}
                     onClickPrint={openPDF}
                     view={<ViewDespacho isOpen={modalViewOpen} despacho={row} cancelar={cerrarViewModal}/>}
-                    // print={<BotonImprimir/>}
+                    print={<BotonImprimir recetaProductos={[]} ref={botonImprimirRef}/>}
                 />
             </fieldset>
             </div>
