@@ -130,8 +130,8 @@ export const Despachos = ()=> {
                     offset: datagridOffset
                 },
                 inputWhere: datagridWhere ? datagridWhere : {
-                    entidadorigen_id: {is: parseFloat(localStorage.getItem('unicodigoEntidad') as any)},
-                    usuariocreacion_id: {contains: localStorage.getItem("userId")},
+                    // entidadorigen_id: {is: parseFloat(localStorage.getItem('unicodigoEntidad') as any)},
+                    usuariocreacion_id: {contains: sessionStorage.getItem("usuarioId_terminal")},
                     tipotransaccion_id: {is: Constantes.TIPO_TRANSACCION_EGRESO_DESPACHO_PACIENTE}
                 },
                 inputOrder: {

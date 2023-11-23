@@ -135,15 +135,15 @@ export function ViewDespacho({
                                                             <thead>
                                                             <tr className="rounded-md">
                                                                 <th className=" border-gray-100 bg-gray-50 p-2 rounded-l-lg text-xs w-10">&nbsp;</th>
-                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-88">Nombre</th>
-                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-52">Lote</th>
-                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-54">Fecha
+                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-40">Nombre</th>
+                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Lote</th>
+                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Fecha
                                                                     de Caducidad
                                                                 </th>
-                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-46">Cantidad
+                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Cantidad
                                                                     Solicitada
                                                                 </th>
-                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-54">Cantidad
+                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Cantidad
                                                                     Despachada
                                                                 </th>
                                                             </tr>
