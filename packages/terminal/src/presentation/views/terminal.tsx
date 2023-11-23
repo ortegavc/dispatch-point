@@ -5,7 +5,7 @@ import { useForm, useFieldArray, SubmitHandler } from "react-hook-form";
 import { AdjustmentsHorizontalIcon, TrashIcon } from "@heroicons/react/20/solid";
 import { createDespachoService } from "@application/services/despachoCreateService";
 import { casoUsoRecetaElectronica } from "@application/useCases";
-import { graphql } from "@msp/shared";
+import { graphql, Loader, Spinner, SearchButton } from "@msp/shared";
 import {
     IDespacho,
     IDespachoDetalle,
@@ -20,7 +20,7 @@ import { RootState } from "@presentation/stores";
 import { InfoDialog, TurnoCloseButton } from "./components";
 import { SearchBar, ModalDistribucionLote, GridProductos, RadioGroupTipoReceta } from "./components/forms";
 import { BotonImprimir } from "./imprimir/botonImprimir";
-import { Loader } from "@msp/shared";
+import { error } from "console";
 
 function classNames(...classes: string[]) {
     return classes.filter(Boolean).join(" ");
@@ -62,6 +62,8 @@ export function Terminal() {
     const [productoModal, setProductoModal] = useState<IProducto | any>(null);
     const [productoGridSelected, setProductoGridSelected] = useState<IProducto | null>(null);
     const [loadingSearchProducts, setLoadingSearchProducts] = useState<boolean>(false);
+    const [isSearchingPaciente, setIsSearchingPaciente] = useState<boolean>(false);
+    const [isSearchingReceta, setIsSearchingReceta] = useState<boolean>(false);
     const botonImprimirRef = React.useRef<any>(null);
 
     const editarDistribucionLotes = (producto: IProducto) => {
@@ -225,6 +227,22 @@ export function Terminal() {
         setInfoDialogProps({ isOpen: !infoDialogProps.isOpen, parrafo: "", titulo: "" });
     };
 
+    const searchPaciente = () => {
+        getPacienteIdentificacionLazyQuery({
+            variables: {
+                identificacion: datosDespacho.paciente.identificacion,
+            },
+            onCompleted: async ({ pacienteIdentificacion }: any) => {
+                if (pacienteIdentificacion) {
+                    const paciente: IPacienteIdentificacion = pacienteIdentificacion;
+                    const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: 0 } }; // change 0 by paciente.id when it's fixed
+                    const datosDespachoUpdated = { ...datosDespacho.paciente, paciente: pacienteUpdated };
+                    dispatch(updateDespacho(datosDespachoUpdated));
+                }
+            },
+        });
+    };
+
     // console.log("Validation errors", errors);
 
     useEffect(() => {
@@ -253,7 +271,7 @@ export function Terminal() {
                 let pattern = /^despachodetalle/;
                 if (pattern.test(name)) {
                     dispatch(updateMedicamento(value.despachodetalle));
-                } else if (name === "paciente.identificacion" && value.paciente?.identificacion && !isRecetaElectronica) {
+                } /*else if (name === "paciente.identificacion" && value.paciente?.identificacion && !isRecetaElectronica) {
                     getPacienteIdentificacionLazyQuery({
                         variables: {
                             identificacion: value.paciente.identificacion,
@@ -268,7 +286,8 @@ export function Terminal() {
                     });
                 } else {
                     dispatch(updateDespacho(value));
-                }
+                }*/
+                dispatch(updateDespacho(value));
             }
         });
 
@@ -334,14 +353,15 @@ export function Terminal() {
     }, [productoGridSelected]);
 
     function handleClickSearchReceta() {
-        console.log("handleClickSearchReceta");
         if (datosDespacho.numeroreceta.trim()) {
+            setIsSearchingReceta(true);
             getRecetaLazyQuery({
                 variables: {
                     oid: datosDespacho.numeroreceta.trim(),
                     bodega_id: terminal.bodega.id,
                 },
                 onCompleted: async (data: any) => {
+                    setIsSearchingReceta(false);
                     const recetaElectronica: IRecetaElectronica = data?.Receta;
                     const objetoDespacho: IDespacho = await casoUsoRecetaElectronica(recetaElectronica);
                     dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho
@@ -360,7 +380,6 @@ export function Terminal() {
                             unidadmedida_id: item.producto.unidadmedidaproducto.id,
                         };
                     });
-                    console.log("productos parseados de la receta elect", productos);
                     setRecetaProductos(productos);
                 },
             });
@@ -375,13 +394,9 @@ export function Terminal() {
     function openCloseModalDistLote() {
         setModalDistLoteIsOpen(!modalDistLoteIsOpen);
     }
-    const data = {
-        numeroReceta: "123456",
-        // Otros datos de la receta
-    };
+
     return (
         <div className="isolate bg-white px-6 py-4 sm:py-12 lg:px-8 min-h-screen mb-7">
-            {/* <Loader/> */}
             <TurnoCloseButton />
 
             <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} />
@@ -394,6 +409,7 @@ export function Terminal() {
                     <div className="border rounded px-2 py-2">
                         <SearchBar
                             disabled={isRecetaElectronica}
+                            loadingSearchProducts={loadingSearchProducts}
                             setProductosRadioGroup={setProductosRadioGroup}
                             setMensajeGridProductos={setMensajeGridProductos}
                             setLoadingSearchProducts={setLoadingSearchProducts}
@@ -439,21 +455,10 @@ export function Terminal() {
                                 </label>
                                 <div className="mt-1 relative">
                                     {isRecetaElectronica && (
-                                        <>
-                                            <button
-                                                type="button"
-                                                className="absolute top-1 left-2 flex h-6 w-6 items-center justify-center rounded-lg"
-                                                onClick={handleClickSearchReceta}
-                                            >
-                                                <svg
-                                                    fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    className="-ml-0.5 mr-1.5 h-5 w-5 fill-gray-400 hover:fill-gray-900"
-                                                >
-                                                    <path d="M20.47 21.53a.75.75 0 1 0 1.06-1.06l-1.06 1.06Zm-9.97-4.28a6.75 6.75 0 0 1-6.75-6.75h-1.5a8.25 8.25 0 0 0 8.25 8.25v-1.5ZM3.75 10.5a6.75 6.75 0 0 1 6.75-6.75v-1.5a8.25 8.25 0 0 0-8.25 8.25h1.5Zm6.75-6.75a6.75 6.75 0 0 1 6.75 6.75h1.5a8.25 8.25 0 0 0-8.25-8.25v1.5Zm11.03 16.72-5.196-5.197-1.061 1.06 5.197 5.197 1.06-1.06Zm-4.28-9.97c0 1.864-.755 3.55-1.977 4.773l1.06 1.06A8.226 8.226 0 0 0 18.75 10.5h-1.5Zm-1.977 4.773A6.727 6.727 0 0 1 10.5 17.25v1.5a8.226 8.226 0 0 0 5.834-2.416l-1.061-1.061Z"></path>
-                                                </svg>
-                                            </button>
-                                        </>
+                                        <SearchButton
+                                            handleClickSearch={handleClickSearchReceta}
+                                            isSearching={isSearchingReceta}
+                                        />
                                     )}
                                     <input
                                         type="text"
@@ -480,15 +485,21 @@ export function Terminal() {
                                 <label htmlFor="dni-paciente" className="block text-sm font-semibold leading-6 text-gray-900">
                                     Identificación Paciente
                                 </label>
-                                <div className="mt-1">
+                                <div className="mt-1 relative">
+                                    <SearchButton handleClickSearch={searchPaciente} isSearching={isSearchingPaciente} />
                                     <input
                                         type="text"
                                         id="dni-paciente"
                                         autoComplete="dni-paciente"
-                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                                         {...register("paciente.identificacion", {
                                             required: "Identificación de paciente requerido",
                                         })}
+                                        onKeyDown={(e: React.KeyboardEvent) => {
+                                            if (e.keyCode === 9 || e.keyCode === 13) {
+                                                searchPaciente();
+                                            }
+                                        }}
                                     />
                                     {errors.paciente?.identificacion && (
                                         <p role="alert" className="mt-1 truncate text-xs leading-5 text-red-500">

@@ -1,12 +1,13 @@
 import React, { ReactEventHandler, useEffect, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { IProducto, IProductoByCodigo } from "@domain/models";
-import { graphql } from "@msp/shared";
 import { useSelector } from "react-redux";
+import { graphql, Spinner } from "@msp/shared";
 import { RootState } from "@presentation/stores";
 
 interface FilterableListProps {
     disabled: boolean;
+    loadingSearchProducts: boolean;
     setProductosRadioGroup: (p: IProducto[]) => void;
     setMensajeGridProductos: (m: string) => void;
     setLoadingSearchProducts: (status: boolean) => void;
@@ -49,6 +50,7 @@ const placeHolders: any = {
 
 export function SearchBar({
     disabled,
+    loadingSearchProducts,
     setProductosRadioGroup,
     setMensajeGridProductos,
     setLoadingSearchProducts,
@@ -153,9 +155,13 @@ export function SearchBar({
 
     return (
         <div className="relative my-2">
-            <span className="pointer-events-auto absolute top-2 left-2 h-6 w-6">
-                <MagnifyingGlassIcon className="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400" aria-hidden="true" />
-            </span>
+            {loadingSearchProducts ? (
+                <Spinner />
+            ) : (
+                <span className="pointer-events-auto absolute top-2 left-2 h-6 w-6">
+                    <MagnifyingGlassIcon className="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400" aria-hidden="true" />
+                </span>
+            )}
             <input
                 id="producto-nombre"
                 name="producto-nombre"
