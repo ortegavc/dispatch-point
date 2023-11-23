@@ -49,7 +49,7 @@ export const TurnoCloseButton = () => {
 
     return (
         <button
-            className="bg-red-500 text-white rounded-md p-2 hover:bg-red-600 focus:outline-none top-right"
+            className="bg-red-500 text-white rounded-md mr-8 p-2 hover:bg-red-600 focus:outline-none top-left"
             onClick={handleTurnoClose}
         >
             Cerrar Turno
