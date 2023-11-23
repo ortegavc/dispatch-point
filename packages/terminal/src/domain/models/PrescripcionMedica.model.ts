@@ -20,7 +20,7 @@ export interface IDespachoDetalle {
 }
 
 export interface IDespachoPaciente {
-    id: number;
+    id: number | null;
     cttipoidentificacion_id: number;
     identificacion: string;
     nombre: string;
@@ -65,7 +65,7 @@ export class PrescripcionMedica implements IDespacho {
  * INICIALIZACIÓN DE LA CLASE
  */
 const pacientePersona: IDespachoPaciente = {
-    id: 0,
+    id: null,
     cttipoidentificacion_id: 49,
     identificacion: "",
     nombre: "",

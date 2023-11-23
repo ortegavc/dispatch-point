@@ -235,8 +235,8 @@ export function Terminal() {
             onCompleted: async ({ pacienteIdentificacion }: any) => {
                 if (pacienteIdentificacion) {
                     const paciente: IPacienteIdentificacion = pacienteIdentificacion;
-                    const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: 0 } }; // change 0 by paciente.id when it's fixed
-                    const datosDespachoUpdated = { ...datosDespacho.paciente, paciente: pacienteUpdated };
+                    const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
+                    const datosDespachoUpdated = { ...datosDespacho, paciente: pacienteUpdated };
                     dispatch(updateDespacho(datosDespachoUpdated));
                 }
             },
@@ -271,22 +271,7 @@ export function Terminal() {
                 let pattern = /^despachodetalle/;
                 if (pattern.test(name)) {
                     dispatch(updateMedicamento(value.despachodetalle));
-                } /*else if (name === "paciente.identificacion" && value.paciente?.identificacion && !isRecetaElectronica) {
-                    getPacienteIdentificacionLazyQuery({
-                        variables: {
-                            identificacion: value.paciente.identificacion,
-                        },
-                        onCompleted: async ({ pacienteIdentificacion }: any) => {
-                            if (pacienteIdentificacion) {
-                                const paciente: IPacienteIdentificacion = pacienteIdentificacion;
-                                value.paciente = { ...value.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
-                            }
-                            dispatch(updateDespacho(value));
-                        },
-                    });
-                } else {
-                    dispatch(updateDespacho(value));
-                }*/
+                }
                 dispatch(updateDespacho(value));
             }
         });
