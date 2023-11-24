@@ -263,6 +263,7 @@ export const DESPACHO_LIST_FIELDS = gql`
         egresodetalle {            
             cantidaddespachada
             cantidadrequerida
+            costo
             id
             producto_id
             lote {
@@ -283,6 +284,7 @@ export const DESPACHO_LIST_FIELDS = gql`
         entidadorigen {
             nombre
             unicodigo
+            direccion
         }
         tipotransaccion {
             id

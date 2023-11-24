@@ -1,7 +1,8 @@
-import React, {forwardRef, useEffect, useRef, useState} from 'react';
+import React, {forwardRef, useEffect, useState} from 'react';
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@presentation/stores";
 import {
+    addTerminal,updateDespacho,
     setDatagridPaginationLimit,
     setDatagridPaginationOffset,
     setDataGridRecord,
@@ -27,6 +28,7 @@ interface IGridValues {
 export const Despachos = ()=> {
 
     const dispatch = useDispatch();
+
     const {
         datagridLimit,
         datagridOffset,
@@ -45,21 +47,128 @@ export const Despachos = ()=> {
     const [modalPDFOpen, setModalPDFOpen] = useState<boolean>(false);
     const [row, setRow] = useState<any>(null);
     const [mensajeGridDespachos, setMensajeGridDespachos] = useState<string>("");
+    const [recetaProductos, setRecetaProductos] = useState<IProducto[]>([]);
     const botonImprimirRef = React.useRef<any>(null);
-
+    const {useDespachoLazyQuery} = graphql;
+    const [getDespachoLazyQuery, {loadingDataPrint}] = useDespachoLazyQuery();
+    // const [dataDespacho, setDataDespacho] = useState<any>()
     const openView = (row: any) => {
         console.log(row);
         setModalViewOpen(true);
         setRow(row);
     };
 
-    const openPDF = (row: any) => {
-        // setModalPDFOpen(true);
-        if (botonImprimirRef.current) {
-            botonImprimirRef.current.handlePrint();
+    const imprimir = async (row: any) => {
+
+     const dataProductos = await getDespachoLazyQuery(
+        {
+            variables: {
+                id: row?.id
+            },
+            onCompleted: (data: any) => {
+
+            const { entidadorigen , bodegaorigen, turno, usuariocreacion}= data.despacho;
+
+             //Llenamos los datos de la receta
+             dispatch( updateDespacho({
+                numeroreceta: data.despacho.documentorespaldo,
+                identificareceptor: data.despacho.identificareceptor,
+                nombrereceptor: data.despacho.nombrereceptor,
+                recetaelectronica: 0,
+                paciente: {
+                id: 0,
+                cttipoidentificacion_id: 0,
+                identificacion: data.despacho.colaborador?.identificacion,
+                nombre: data.despacho.colaborador?.nombre,
+                },
+                oid: '',
+                turno_id: 0,
+                despachodetalle: []
+            }))
+             //Llenamos el storage del datos de la terminal
+            dispatch(
+                addTerminal(
+                    {
+                        entidad: {
+                            id: 0,
+                            nombre: entidadorigen.nombre,
+                            unicodigo: entidadorigen.unicodigo,
+                            direccion:entidadorigen.direccion
+                        },
+                        bodega: {
+                            id: 0,
+                            codigo: bodegaorigen.id,
+                            nombre: bodegaorigen.nombre
+                        },
+                        turno: {
+                            id: 0,
+                            numeroturno: turno.numeroturno,
+                            numerodispensacion: turno.numerodispensacion,
+                            estado: true,
+                            fechainicio: null,
+                            usuario: usuariocreacion.nombres,
+                            idUsuario: usuariocreacion.id,
+                            rolUsuario: ''
+                        },
+                        id: 0,
+                        nombre: turno.terminal.nombre,
+                        recetaElectronica: true,
+
+
+
+                    }
+                )
+            );
+
+
+            }
         }
-        setRow(row);
+
+     )
+
+
+     //Llenamos el detalle
+
+     const {egresodetalle} = dataProductos.data.despacho;
+     if(egresodetalle){
+
+        const datosProductos: IProducto[] = await egresodetalle?.map((item: any) => ({
+            id: item.producto.id,
+            codigoproducto: item.producto.codigoproducto,
+            nombre: item.producto.nombre,
+            unidadmedida_id: item.producto.unidadmedidaproducto.nombre,
+            cantidadrequerida: item.cantidadrequerida,
+            cantidaddespachada: item.cantidaddespachada,
+            estado: true,
+            manejaLote: true,
+            stock: 0,
+            lotes: [
+                {
+            CANTIDAD:0,
+            CANTIDADDISTRIBUIDA:0,
+            CODIGOPRODUCTO: 0,
+            COSTO: item.costo,
+            FECHACADUCIDAD:item.lote.fechacaducidad,
+            FECHAELABORACION: item.lote.numerolote,
+            LOTEID: item.lote.id,
+            NOMBRE: '',
+            NUMEROLOTE: '',
+            PRODUCTOID: '',
+            UNIDADMEDIDAABREVIATURA:'',
+            UNIDADMEDIDAID: '',
+            UNIDADMEDIDANOMBRE: ''
+                }
+            ]
+          }));
+
+          if(Array.isArray(datosProductos) ){
+            setRecetaProductos(datosProductos)
+          }
+
+        botonImprimirRef.current.handlePrint();
+     }
     };
+
 
 
     const columns: IGridValues[] = [
@@ -159,14 +268,9 @@ export const Despachos = ()=> {
         setRow(null);
     };
 
-
-    const cerrarPDFModal = () => {
-        setModalPDFOpen(false);
-        setRow(null);
-    };
-
     return (
         <>
+        <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} />
             <div className="p-8 pb-2 pt-2 w-full grid grid-cols-2">
                 <legend className="text-blue-500 justify-start p-2 text-lg font-semibold">
                     Lista de Despachos
@@ -200,9 +304,9 @@ export const Despachos = ()=> {
                     exportcsv={true}
                     onView={true}
                     onPrint={true}
-                    onClickPrint={openPDF}
+                    onClickPrint={imprimir}
                     view={<ViewDespacho isOpen={modalViewOpen} despacho={row} cancelar={cerrarViewModal}/>}
-                    print={<BotonImprimir recetaProductos={[]} ref={botonImprimirRef}/>}
+
                 />
             </fieldset>
             </div>

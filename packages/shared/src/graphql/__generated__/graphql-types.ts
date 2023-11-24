@@ -665,7 +665,8 @@ export type Despacho = {
     documentorespaldo?: Maybe<Scalars["String"]["output"]>;
     egresodetalle?: Maybe<Array<DespachoDetalle>>;
     ejercicio?: Maybe<Scalars["Float"]["output"]>;
-    entidadorigen?: Maybe<Entidad>;
+    emisor?: Maybe<Scalars["String"]["output"]>;
+    entidadorigen?: Maybe<EntidadTerminal>;
     entidadorigen_id?: Maybe<Scalars["Float"]["output"]>;
     fechadocumento?: Maybe<Scalars["DateScalar"]["output"]>;
     fechaegreso?: Maybe<Scalars["DateScalar"]["output"]>;
@@ -692,10 +693,12 @@ export type DespachoCollectionType = {
 
 export type DespachoCreateInput = {
     despachodetalle: Array<DespachoDetalleCreateInput>;
+    emisor?: InputMaybe<Scalars["String"]["input"]>;
     fechareceta: Scalars["DateTime"]["input"];
     identificareceptor?: InputMaybe<Scalars["String"]["input"]>;
     nombrereceptor?: InputMaybe<Scalars["String"]["input"]>;
     numeroreceta: Scalars["String"]["input"];
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
     oid?: InputMaybe<Scalars["String"]["input"]>;
     paciente: PacienteInput;
     recetaelectronica?: InputMaybe<Scalars["Int"]["input"]>;
@@ -706,6 +709,7 @@ export type DespachoDetalle = {
     __typename?: "DespachoDetalle";
     cantidaddespachada: Scalars["Float"]["output"];
     cantidadrequerida: Scalars["Float"]["output"];
+    costo?: Maybe<Scalars["Float"]["output"]>;
     id: Scalars["Int"]["output"];
     lote?: Maybe<Lote>;
     lote_id?: Maybe<Scalars["Float"]["output"]>;
@@ -746,7 +750,8 @@ export type DespachoForCollection = {
     ctdocumentorespaldo_id?: Maybe<Scalars["Float"]["output"]>;
     documentorespaldo?: Maybe<Scalars["String"]["output"]>;
     ejercicio?: Maybe<Scalars["Float"]["output"]>;
-    entidadorigen?: Maybe<Entidad>;
+    emisor?: Maybe<Scalars["String"]["output"]>;
+    entidadorigen?: Maybe<EntidadTerminal>;
     entidadorigen_id: Scalars["Float"]["output"];
     fechadocumento?: Maybe<Scalars["DateScalar"]["output"]>;
     fechaegreso?: Maybe<Scalars["DateScalar"]["output"]>;
@@ -3917,10 +3922,11 @@ export type StringWhereInput = {
 
 export type Terminal = {
     __typename?: "Terminal";
-    anchoimpresion?: Maybe<Scalars["Int"]["output"]>;
+    anchoimpresion?: Maybe<Scalars["Float"]["output"]>;
     bodega?: Maybe<Bodega>;
     bodega_id?: Maybe<Scalars["Int"]["output"]>;
     codigo?: Maybe<Scalars["String"]["output"]>;
+    cttipoimpresion?: Maybe<CatalogoDetalle>;
     cttipoimpresion_id?: Maybe<Scalars["Int"]["output"]>;
     entidad?: Maybe<Entidad>;
     entidad_id?: Maybe<Scalars["Int"]["output"]>;
@@ -3938,6 +3944,7 @@ export type Terminal = {
 export type TerminalBasic = {
     __typename?: "TerminalBasic";
     bodega?: Maybe<Bodega>;
+    cttipoimpresion?: Maybe<CatalogoDetalle>;
     entidad?: Maybe<EntidadTerminal>;
     entidad_id?: Maybe<Scalars["Int"]["output"]>;
     enuso?: Maybe<Scalars["Int"]["output"]>;
@@ -3954,7 +3961,7 @@ export type TerminalCollectionType = {
 };
 
 export type TerminalCreateInput = {
-    anchoimpresion?: InputMaybe<Scalars["Int"]["input"]>;
+    anchoimpresion?: InputMaybe<Scalars["Float"]["input"]>;
     bodega_id: Scalars["Int"]["input"];
     codigo: Scalars["String"]["input"];
     cttipoimpresion_id?: InputMaybe<Scalars["Int"]["input"]>;
@@ -4002,7 +4009,7 @@ export type TerminalFilterInput = {
 };
 
 export type TerminalUpdateInput = {
-    anchoimpresion?: InputMaybe<Scalars["Int"]["input"]>;
+    anchoimpresion?: InputMaybe<Scalars["Float"]["input"]>;
     bodega_id?: InputMaybe<Scalars["Int"]["input"]>;
     codigo?: InputMaybe<Scalars["String"]["input"]>;
     cttipoimpresion_id?: InputMaybe<Scalars["Int"]["input"]>;
@@ -4734,7 +4741,12 @@ export type DespachoCollectionFieldsFragment = {
         usuariocreacion_id?: string | null;
         turno_id?: number | null;
         tipotransaccion: { __typename?: "TipoTransaccion"; id: number; nombre: string };
-        entidadorigen?: { __typename?: "Entidad"; id: number; nombre?: string | null; unicodigo?: string | null } | null;
+        entidadorigen?: {
+            __typename?: "EntidadTerminal";
+            id: number;
+            nombre?: string | null;
+            unicodigo?: string | null;
+        } | null;
         usuariocreacion?: {
             __typename?: "Usuario";
             nombre: string;
@@ -4785,6 +4797,7 @@ export type DespachoListFieldsFragment = {
         __typename?: "DespachoDetalle";
         cantidaddespachada: number;
         cantidadrequerida: number;
+        costo?: number | null;
         id: number;
         producto_id: number;
         lote?: { __typename?: "Lote"; fechacaducidad?: any | null; id: number; numerolote: string } | null;
@@ -4796,7 +4809,12 @@ export type DespachoListFieldsFragment = {
             unidadmedidaproducto?: { __typename?: "UnidadMedida"; abreviatura?: string | null; nombre?: string | null } | null;
         };
     }> | null;
-    entidadorigen?: { __typename?: "Entidad"; nombre?: string | null; unicodigo?: string | null } | null;
+    entidadorigen?: {
+        __typename?: "EntidadTerminal";
+        nombre?: string | null;
+        unicodigo?: string | null;
+        direccion?: string | null;
+    } | null;
     tipotransaccion?: { __typename?: "TipoTransaccion"; id: number; nombre: string } | null;
     turno?: {
         __typename?: "TurnoBasic";
@@ -5077,7 +5095,12 @@ export type DespachoCollectionQuery = {
             usuariocreacion_id?: string | null;
             turno_id?: number | null;
             tipotransaccion: { __typename?: "TipoTransaccion"; id: number; nombre: string };
-            entidadorigen?: { __typename?: "Entidad"; id: number; nombre?: string | null; unicodigo?: string | null } | null;
+            entidadorigen?: {
+                __typename?: "EntidadTerminal";
+                id: number;
+                nombre?: string | null;
+                unicodigo?: string | null;
+            } | null;
             usuariocreacion?: {
                 __typename?: "Usuario";
                 nombre: string;
@@ -5135,6 +5158,7 @@ export type DespachoQuery = {
             __typename?: "DespachoDetalle";
             cantidaddespachada: number;
             cantidadrequerida: number;
+            costo?: number | null;
             id: number;
             producto_id: number;
             lote?: { __typename?: "Lote"; fechacaducidad?: any | null; id: number; numerolote: string } | null;
@@ -5150,7 +5174,12 @@ export type DespachoQuery = {
                 } | null;
             };
         }> | null;
-        entidadorigen?: { __typename?: "Entidad"; nombre?: string | null; unicodigo?: string | null } | null;
+        entidadorigen?: {
+            __typename?: "EntidadTerminal";
+            nombre?: string | null;
+            unicodigo?: string | null;
+            direccion?: string | null;
+        } | null;
         tipotransaccion?: { __typename?: "TipoTransaccion"; id: number; nombre: string } | null;
         turno?: {
             __typename?: "TurnoBasic";
@@ -5416,6 +5445,7 @@ export const DespachoListFieldsFragmentDoc = gql`
         egresodetalle {
             cantidaddespachada
             cantidadrequerida
+            costo
             id
             producto_id
             lote {
@@ -5436,6 +5466,7 @@ export const DespachoListFieldsFragmentDoc = gql`
         entidadorigen {
             nombre
             unicodigo
+            direccion
         }
         tipotransaccion {
             id
