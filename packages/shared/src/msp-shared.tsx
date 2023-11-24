@@ -63,3 +63,4 @@ export { graphql }
 export * as sharedService from '@services/sharedServices';
 export { useEventDispatcher } from "@eventDispatcher/EventDispatcherContext";
 export * from './widgets';
+export {Datatable} from '@components/datatable/DataTable';

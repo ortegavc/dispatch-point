@@ -4,7 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Provider } from "react-redux";
 import { store } from "@presentation/stores";
 import Layout from '@msp/shared';
-import { Terminal, Dashboard, Despachos,Reportes, ConfiguracionImpresoraForm  } from '@presentation/views';
+import { Terminal, Dashboard, Despachos, Reportes, ConfiguracionImpresoraForm  } from '@presentation/views';
 
 export default function Root(props: any) {
 

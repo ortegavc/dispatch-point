@@ -175,3 +175,138 @@ export const PACIENTE_IDENTIFCACION_FIELDS = gql`
         nombre
     }
 `
+
+
+export const DESPACHO_COLLECTION_FIELDS = gql`
+    fragment despachoCollectionFields on DespachoCollectionType
+    {
+       data 
+       {
+            id
+            tipotransaccion_id
+            tipotransaccion{
+                id 
+                nombre
+            }
+            tipodocumento_id
+            entidadorigen{
+                id
+                nombre
+                unicodigo
+            }
+            ejercicio
+            periodo
+            fechaegreso
+            documentorespaldo
+            numerotransaccion
+            usuariocreacion_id
+            usuariocreacion{
+                nombre
+                nombres
+                nombreusuario
+                apellidos
+            }
+            turno_id
+            turno{
+                id
+                numerodispensacion
+                numeroturno
+                fechainicio
+                fechacierre
+                terminal{
+                    nombre
+                    codigo
+                }
+            }
+            colaborador{
+                nombre
+                identificacion
+            }
+        }
+        pageInfo 
+        {
+            count
+            hasNextPage
+            hasPreviousPage
+            limit
+            offset
+        }
+
+    }
+
+`
+
+export const DESPACHO_LIST_FIELDS = gql`
+    fragment despachoListFields on Despacho {
+        bodegaorigen_id
+        colaborador_id
+        documentorespaldo
+        ejercicio
+        entidadorigen_id
+        fechaegreso
+        id
+        numerotransaccion
+        periodo
+        tipodocumento_id
+        tipotransaccion_id
+        turno_id
+        identificareceptor
+        nombrereceptor
+        bodegaorigen {
+            id
+            nombre
+        }
+        colaborador {
+            identificacion
+            nombre
+        }
+        egresodetalle {            
+            cantidaddespachada
+            cantidadrequerida
+            costo
+            id
+            producto_id
+            lote {
+                fechacaducidad
+                id
+                numerolote
+            }
+            producto {
+                codigoproducto
+                id
+                nombre
+                unidadmedidaproducto {
+                    abreviatura
+                    nombre
+                }
+            }
+        }
+        entidadorigen {
+            nombre
+            unicodigo
+            direccion
+        }
+        tipotransaccion {
+            id
+            nombre
+        }
+        turno {
+            numerodispensacion
+            numeroturno
+            terminal_id
+            terminal {
+                id
+                nombre
+            }
+        }
+        usuariocreacion {
+            apellidos
+            estado
+            id
+            nombre
+            nombres
+            nombreusuario
+        }
+    }
+`
+

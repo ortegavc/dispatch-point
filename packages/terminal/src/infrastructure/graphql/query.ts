@@ -1,6 +1,15 @@
 import { gql } from '@apollo/client';
 
-import { PRODUCTO_BODEGA_COLLECTION_FIELDS, PRODUCTO_BY_CODIGO_FIELDS, PRODUCTO_STOCK_BODEGA_FIELDS, STOCK_PRODUCTO_BODEGA_FIELDS, RECETA_ELECTRONICA_FIELDS, TERMINAL_USUARIO_FIELDS, PACIENTE_IDENTIFCACION_FIELDS } from './fragment';
+import {
+    PRODUCTO_BODEGA_COLLECTION_FIELDS,
+    PRODUCTO_BY_CODIGO_FIELDS,
+    PRODUCTO_STOCK_BODEGA_FIELDS,
+    STOCK_PRODUCTO_BODEGA_FIELDS,
+    RECETA_ELECTRONICA_FIELDS,
+    TERMINAL_USUARIO_FIELDS,
+    PACIENTE_IDENTIFCACION_FIELDS,
+    DESPACHO_COLLECTION_FIELDS, DESPACHO_LIST_FIELDS
+} from './fragment';
 
 export const GET_PRODUCTO_BODEGA_COLLECTION = () => {
     return gql`
@@ -113,3 +122,38 @@ export const GET_PACIENTE_BY_IDENTIFICACION = () => {
             }
     `
 }
+
+export const GET_DESPACHO_COLLECTION =()=>{
+    return gql`
+        ${DESPACHO_COLLECTION_FIELDS}
+            query DespachoCollection(
+                $inputWhere: DespachoFilterInput,
+                $inputOrder:StringOrderInput,
+                $inputPagination:PaginationInput
+            ){
+                despachoCollection(
+                    where: $inputWhere
+                    order: $inputOrder
+                    pagination: $inputPagination
+                ){
+                    ...despachoCollectionFields
+                    
+                }
+            }
+      `
+}
+
+export const GET_DESPACHO_LIST =()=>{
+
+    return gql`
+        ${DESPACHO_LIST_FIELDS}
+        query Despacho($id: Int!){
+            despacho(id:$id){
+                ...despachoListFields
+            }
+        }    
+    `
+}
+
+
+
