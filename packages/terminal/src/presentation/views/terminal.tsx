@@ -430,7 +430,7 @@ export function Terminal() {
                                         type="date"
                                         id="fecha-receta"
                                         autoComplete="fecha-receta"
-                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                     />
                                 </div> */}
                             </div>
@@ -449,7 +449,7 @@ export function Terminal() {
                                         type="text"
                                         id="no-receta"
                                         autoComplete="no-receta"
-                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("numeroreceta", {
                                             required: "Número de receta requerido",
                                             pattern: {
@@ -482,7 +482,7 @@ export function Terminal() {
                                         type="text"
                                         id="dni-paciente"
                                         autoComplete="dni-paciente"
-                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("paciente.identificacion", {
                                             required: "Identificación de paciente requerido",
                                             pattern: {
@@ -515,7 +515,7 @@ export function Terminal() {
                                         type="text"
                                         id="nombre-paciente"
                                         autoComplete="nombre-paciente"
-                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("paciente.nombre", {
                                             required: "Nombre de paciente requerido",
                                             minLength: {
@@ -542,7 +542,7 @@ export function Terminal() {
                                 <div className="flex-initial w-10"></div>
                                 <div className="flex-initial w-10"></div>
                             </div>
-                            <div className="col-span-full border-b border-gray-900/10 h-64 overflow-y-auto">
+                            <div className="col-span-full border-b border-gray-900/10 max-h-64 overflow-y-auto">
                                 <div className="flow-root">
                                     <ul role="list" className="divide-y divide-gray-200">
                                         {recetaProductos.map((product, index) => (
@@ -556,7 +556,7 @@ export function Terminal() {
                                                     <input
                                                         type="number"
                                                         id={`cant-req-${product.id}`}
-                                                        className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                                        className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                                         value={product.cantidadrequerida}
                                                         min={0}
                                                         readOnly={product.manejaLote}
@@ -568,7 +568,7 @@ export function Terminal() {
                                                     <input
                                                         type="number"
                                                         id={`cant-des-${product.id}`}
-                                                        className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                                        className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                                         max={product.stock}
                                                         min={0}
                                                         value={product.cantidaddespachada}
@@ -613,7 +613,7 @@ export function Terminal() {
                                         type="text"
                                         id="dni-receptor"
                                         autoComplete="dni-receptor"
-                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("identificareceptor", {
                                             required: "Identificación del receptor requerido",
                                             pattern: {
@@ -641,7 +641,7 @@ export function Terminal() {
                                         type="text"
                                         id="nombre-receptor"
                                         autoComplete="nombre-receptor"
-                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("nombrereceptor", {
                                             required: "Nombre de receptor requerido",
                                             minLength: {
@@ -666,7 +666,7 @@ export function Terminal() {
                                     type="text"
                                     id="nombre-emisor"
                                     autoComplete="nombre-emisor"
-                                    className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                    className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                     placeholder="Ingrese nombres y apellidos del profesional que emitió la receta"
                                     {...register("emisor", {
                                         required: "Nombre de emisor de receta requerido",
@@ -691,12 +691,12 @@ export function Terminal() {
                                     type="text"
                                     id="observacion"
                                     autoComplete="observacion"
-                                    className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                    className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                     placeholder="Observación"
                                     {...register("observacion")}
                                 />
                             </div>
-                            <div className="mt-6 flex items-center justify-end gap-x-6 col-span-full">
+                            <div className="mt-2 flex items-center justify-end gap-x-2 col-span-full">
                                 <button
                                     type="button"
                                     className="rounded px-3 py-2 text-center font-medium bg-blue-50 hover:bg-blue-100"
