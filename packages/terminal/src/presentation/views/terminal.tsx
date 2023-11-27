@@ -243,7 +243,7 @@ export function Terminal() {
         });
     };
 
-    // console.log("Validation errors", errors);
+    console.log("Validation errors", errors);
 
     useEffect(() => {
         console.log("state.terminal", terminal);
@@ -413,11 +413,11 @@ export function Terminal() {
                     </div>
                 </div>
 
-                {/* Formulario Receta */}
+                {/* Formulario Despacho Receta */}
                 <div className="">
                     <form className="mx-auto max-w-full" onSubmit={handleSubmit(onSubmit)}>
-                        <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-2">
-                            <div className="sm:grid-cols-1 py-8">
+                        <div className="grid grid-cols-1 gap-x-1 sm:grid-cols-2">
+                            <div className="sm:grid-cols-1 py-6">
                                 <RadioGroupTipoReceta
                                     emiteRecetaElectronica={terminal.recetaElectronica}
                                     setTipoReceta={setEsRecetaElectronica}
@@ -438,7 +438,7 @@ export function Terminal() {
                                 <label htmlFor="no-receta" className="block text-sm font-semibold leading-6 text-gray-900">
                                     No. Receta
                                 </label>
-                                <div className="mt-1 relative">
+                                <div className="mt-0 relative">
                                     {isRecetaElectronica && (
                                         <SearchButton
                                             handleClickSearch={handleClickSearchReceta}
@@ -450,7 +450,13 @@ export function Terminal() {
                                         id="no-receta"
                                         autoComplete="no-receta"
                                         className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                                        {...register("numeroreceta", { required: true, maxLength: 20 })}
+                                        {...register("numeroreceta", {
+                                            required: "Número de receta requerido",
+                                            pattern: {
+                                                value: /^(\d{4,10}|\d{1}\.\d{6}\.\d{8})$/i,
+                                                message: "Formato incorrecto",
+                                            },
+                                        })}
                                         onKeyDown={(e: React.KeyboardEvent) => {
                                             if (e.keyCode === 9 || e.keyCode === 13) {
                                                 if (isRecetaElectronica) {
@@ -459,9 +465,9 @@ export function Terminal() {
                                             }
                                         }}
                                     />
-                                    {errors.numeroreceta?.type === "required" && (
+                                    {errors.numeroreceta && (
                                         <p role="alert" className="mt-1 truncate text-xs leading-5 text-red-500">
-                                            Número de receta requerido
+                                            {errors.numeroreceta.message}
                                         </p>
                                     )}
                                 </div>
@@ -470,7 +476,7 @@ export function Terminal() {
                                 <label htmlFor="dni-paciente" className="block text-sm font-semibold leading-6 text-gray-900">
                                     Identificación Paciente
                                 </label>
-                                <div className="mt-1 relative">
+                                <div className="mt-0 relative">
                                     <SearchButton handleClickSearch={searchPaciente} isSearching={isSearchingPaciente} />
                                     <input
                                         type="text"
@@ -479,6 +485,10 @@ export function Terminal() {
                                         className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                                         {...register("paciente.identificacion", {
                                             required: "Identificación de paciente requerido",
+                                            pattern: {
+                                                value: /^(\d{4,10})$/i,
+                                                message: "Formato incorrecto",
+                                            },
                                         })}
                                         onKeyDown={(e: React.KeyboardEvent) => {
                                             if (e.keyCode === 9 || e.keyCode === 13) {
@@ -500,7 +510,7 @@ export function Terminal() {
                                 >
                                     Nombre Paciente
                                 </label>
-                                <div className="mt-1">
+                                <div className="mt-0">
                                     <input
                                         type="text"
                                         id="nombre-paciente"
@@ -512,7 +522,10 @@ export function Terminal() {
                                                 value: 6,
                                                 message: "Nombre de paciente debe tener mínimo seis caracteres",
                                             },
-                                            pattern: /^[A-Za-z\s'-]+$/i,
+                                            pattern: {
+                                                value: /^[A-Za-z\s'-]+$/i,
+                                                message: "Formato incorrecto",
+                                            },
                                         })}
                                     />
                                     {errors.paciente?.nombre && (
@@ -603,6 +616,10 @@ export function Terminal() {
                                         className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                                         {...register("identificareceptor", {
                                             required: "Identificación del receptor requerido",
+                                            pattern: {
+                                                value: /^(\d{4,10})$/i,
+                                                message: "Formato incorrecto",
+                                            },
                                         })}
                                     />
                                     {errors.identificareceptor && (
@@ -631,17 +648,20 @@ export function Terminal() {
                                                 value: 6,
                                                 message: "Nombre de paciente debe tener mínimo seis caracteres",
                                             },
-                                            pattern: /^[A-Za-z\s'-]+$/i,
+                                            pattern: {
+                                                value: /^[A-Za-z\s'-]+$/i,
+                                                message: "Formato incorrecto",
+                                            },
                                         })}
                                     />
                                     {errors.nombrereceptor && (
-                                        <p role="alert" className="mt-1 truncate text-xs leading-5 text-red-500">
+                                        <p role="alert" className="mt-1 block w-full truncate text-xs leading-5 text-red-500">
                                             {errors.nombrereceptor.message}
                                         </p>
                                     )}
                                 </div>
                             </div>
-                            <div className="mt-6 flex col-span-full">
+                            <div className="mt-2 col-span-full">
                                 <input
                                     type="text"
                                     id="nombre-emisor"
@@ -654,7 +674,10 @@ export function Terminal() {
                                             value: 8,
                                             message: "Nombre del emisor debe tener mínimo ocho caracteres",
                                         },
-                                        pattern: /^[A-Za-z\s'-]+$/i,
+                                        pattern: {
+                                            value: /^[A-Za-z\s'-]+$/i,
+                                            message: "Formato incorrecto",
+                                        },
                                     })}
                                 />
                                 {errors.emisor && (
@@ -663,7 +686,7 @@ export function Terminal() {
                                     </p>
                                 )}
                             </div>
-                            <div className="mt-6 flex col-span-full">
+                            <div className="mt-2 col-span-full">
                                 <input
                                     type="text"
                                     id="observacion"
