@@ -47,6 +47,7 @@ export function ModalDistribucionLote({
 
     const handleCancelClick = () => {
         setMensajeError("");
+        setProductoModal(null);
         cancelar();
     };
 
