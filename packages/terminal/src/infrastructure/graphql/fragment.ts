@@ -135,6 +135,11 @@ export const TERMINAL_USUARIO_FIELDS = gql`
                   id
                   enuso
                   recetaelectronica
+                  anchoimpresion
+                cttipoimpresion {
+                    id
+                    nombre
+                }
                 entidad {
                     id
                     nombre
@@ -144,7 +149,8 @@ export const TERMINAL_USUARIO_FIELDS = gql`
                    codigo
                    id
                    nombre
-               }
+               },
+
            }
        }
    `

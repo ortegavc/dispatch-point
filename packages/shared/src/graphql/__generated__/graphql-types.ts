@@ -1088,6 +1088,51 @@ export type EntidadEgresoFilterInput = {
     unicodigo?: InputMaybe<StringWhereInput>;
 };
 
+export type EntidadFilterIngresoInput = {
+    activo?: InputMaybe<StateWhereInput>;
+    barrio?: InputMaybe<StringWhereInput>;
+    cantoncodigo?: InputMaybe<StringWhereInput>;
+    cantondescripcion?: InputMaybe<StringWhereInput>;
+    cedularepresentante?: InputMaybe<StringWhereInput>;
+    ctinstitucion_id?: InputMaybe<RelationsWhereInput>;
+    direccion?: InputMaybe<StringWhereInput>;
+    direccionreferencia?: InputMaybe<StringWhereInput>;
+    distritocodigo?: InputMaybe<StringWhereInput>;
+    distritodescripcion?: InputMaybe<StringWhereInput>;
+    entidadpadre?: InputMaybe<StringWhereInput>;
+    entidadpadrecodigo?: InputMaybe<RelationsWhereInput>;
+    eod?: InputMaybe<StateWhereInput>;
+    esigef?: InputMaybe<StateWhereInput>;
+    id?: InputMaybe<NumberWhereInput>;
+    igudescripcion?: InputMaybe<StringWhereInput>;
+    mail?: InputMaybe<StringWhereInput>;
+    nivelatencion?: InputMaybe<StringWhereInput>;
+    nivelatencioncodigo?: InputMaybe<RelationsWhereInput>;
+    nombre?: InputMaybe<StringWhereInput>;
+    nombrecomercial?: InputMaybe<StringWhereInput>;
+    parroquiacodigo?: InputMaybe<StringWhereInput>;
+    parroquiadescripcion?: InputMaybe<StringWhereInput>;
+    provinciacodigo?: InputMaybe<StringWhereInput>;
+    provinciadescripcion?: InputMaybe<StringWhereInput>;
+    representantelegal?: InputMaybe<StringWhereInput>;
+    ruc?: InputMaybe<StringWhereInput>;
+    ruceod?: InputMaybe<StringWhereInput>;
+    telefono?: InputMaybe<StringWhereInput>;
+    telefonorep?: InputMaybe<StringWhereInput>;
+    tipoarroquia?: InputMaybe<StringWhereInput>;
+    tipoatencion?: InputMaybe<StringWhereInput>;
+    tipoentidad?: InputMaybe<StringWhereInput>;
+    tipoentidadcodigo?: InputMaybe<RelationsWhereInput>;
+    tipoestablecemiento?: InputMaybe<RelationsWhereInput>;
+    tipologia?: InputMaybe<StringWhereInput>;
+    tipologiacodigo?: InputMaybe<RelationsWhereInput>;
+    tundescripcion?: InputMaybe<StringWhereInput>;
+    unicodigo?: InputMaybe<StringWhereInput>;
+    zonacodigo?: InputMaybe<StringWhereInput>;
+    zonadescripcion?: InputMaybe<StringWhereInput>;
+    zonadistribucion?: InputMaybe<StringWhereInput>;
+};
+
 export type EntidadFilterInput = {
     activo?: InputMaybe<StateWhereInput>;
     barrio?: InputMaybe<StringWhereInput>;
@@ -1503,6 +1548,7 @@ export type Ingreso = {
     ctdocumentorespaldo_id?: Maybe<Scalars["Float"]["output"]>;
     ctestado?: Maybe<CatalogoDetalleIngreso>;
     ctestado_id?: Maybe<Scalars["Float"]["output"]>;
+    ctestadoesbye_id?: Maybe<Scalars["Float"]["output"]>;
     ctorigengasto?: Maybe<CatalogoDetalleIngreso>;
     ctorigengasto_id?: Maybe<Scalars["Float"]["output"]>;
     docreferencia?: Maybe<Scalars["String"]["output"]>;
@@ -1614,6 +1660,17 @@ export type IngresoDetalleFilterInput = {
     total?: InputMaybe<NumberWhereInput>;
 };
 
+export type IngresoDetalleMefCreateInput = {
+    aplicaiva?: InputMaybe<Scalars["Float"]["input"]>;
+    cantidad: Scalars["Float"]["input"];
+    codigoproducto: Scalars["String"]["input"];
+    descripcion?: InputMaybe<Scalars["String"]["input"]>;
+    ingreso_id: Scalars["Float"]["input"];
+    ingresopartida: Array<IngresoPartidaMefCreateInput>;
+    subtotal?: InputMaybe<Scalars["Float"]["input"]>;
+    total?: InputMaybe<Scalars["Float"]["input"]>;
+};
+
 export type IngresoDetalleUpdateInput = {
     cantidad?: InputMaybe<Scalars["Float"]["input"]>;
     cantidadrequerida?: InputMaybe<Scalars["Float"]["input"]>;
@@ -1632,9 +1689,12 @@ export type IngresoFilterInput = {
     bodegadestino_id?: InputMaybe<RelationsWhereInput>;
     bodegaorigen_id?: InputMaybe<RelationsWhereInput>;
     ctestado_id?: InputMaybe<RelationsWhereInput>;
+    ctestadoesbye_id?: InputMaybe<NumberWhereInput>;
     cttipobodega_id?: InputMaybe<RelationsWhereInput>;
     ejercicio?: InputMaybe<NumberWhereInput>;
+    entidaddestino?: InputMaybe<EntidadFilterIngresoInput>;
     entidaddestino_id?: InputMaybe<RelationsWhereInput>;
+    entidadorigen?: InputMaybe<EntidadFilterIngresoInput>;
     entidadorigen_id?: InputMaybe<RelationsWhereInput>;
     fechacreacion?: InputMaybe<DateWhereInput>;
     id?: InputMaybe<NumberWhereInput>;
@@ -1657,6 +1717,7 @@ export type IngresoForCollection = {
     ctdocumentorespaldo_id?: Maybe<Scalars["Float"]["output"]>;
     ctestado?: Maybe<CatalogoDetalleIngreso>;
     ctestado_id?: Maybe<Scalars["Float"]["output"]>;
+    ctestadoesbye_id?: Maybe<Scalars["Float"]["output"]>;
     ctorigengasto?: Maybe<CatalogoDetalleIngreso>;
     ctorigengasto_id?: Maybe<Scalars["Float"]["output"]>;
     docreferencia?: Maybe<Scalars["String"]["output"]>;
@@ -1670,6 +1731,7 @@ export type IngresoForCollection = {
     fechadocumento?: Maybe<Scalars["DateScalar"]["output"]>;
     fechaingreso?: Maybe<Scalars["DateScalar"]["output"]>;
     id?: Maybe<Scalars["Int"]["output"]>;
+    ingresodetalle?: Maybe<Array<IngresoDetalle>>;
     numerodocumento?: Maybe<Scalars["String"]["output"]>;
     numerotransaccion?: Maybe<Scalars["String"]["output"]>;
     observacion?: Maybe<Scalars["String"]["output"]>;
@@ -1684,6 +1746,67 @@ export type IngresoForCollection = {
     usuario?: Maybe<UsuarioAIngreso>;
 };
 
+export type IngresoMef = {
+    __typename?: "IngresoMef";
+    bodegamef_id?: Maybe<Scalars["Float"]["output"]>;
+    canton_id?: Maybe<Scalars["Float"]["output"]>;
+    comparecienteent_id?: Maybe<Scalars["String"]["output"]>;
+    comparecienterec_id?: Maybe<Scalars["String"]["output"]>;
+    ctestado_id?: Maybe<Scalars["Float"]["output"]>;
+    cttransaccion_id?: Maybe<Scalars["Float"]["output"]>;
+    ejercicio?: Maybe<Scalars["Float"]["output"]>;
+    entidad?: Maybe<Scalars["Float"]["output"]>;
+    id?: Maybe<Scalars["Int"]["output"]>;
+    montoacta?: Maybe<Scalars["Float"]["output"]>;
+    numcompromiso?: Maybe<Scalars["Float"]["output"]>;
+    observacion?: Maybe<Scalars["String"]["output"]>;
+    provincia_id?: Maybe<Scalars["Float"]["output"]>;
+    rucproveedor?: Maybe<Scalars["Float"]["output"]>;
+    tipocomprobante_id?: Maybe<Scalars["Float"]["output"]>;
+    unidaddesconcentrada?: Maybe<Scalars["Float"]["output"]>;
+    unidadejecutora?: Maybe<Scalars["String"]["output"]>;
+    usuariotransaccion?: Maybe<Scalars["String"]["output"]>;
+};
+
+export type IngresoMefCreateInput = {
+    bodegamef_id: Scalars["Float"]["input"];
+    canton_id: Scalars["Float"]["input"];
+    comparecienteent_id: Scalars["String"]["input"];
+    comparecienterec_id: Scalars["String"]["input"];
+    ctestado_id?: InputMaybe<Scalars["Float"]["input"]>;
+    cttransaccion_id: Scalars["Float"]["input"];
+    ejercicio: Scalars["Float"]["input"];
+    entidad: Scalars["Float"]["input"];
+    ingresodetalle: Array<IngresoDetalleMefCreateInput>;
+    montoacta: Scalars["Float"]["input"];
+    numcompromiso?: InputMaybe<Scalars["Float"]["input"]>;
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
+    provincia_id: Scalars["Float"]["input"];
+    rucproveedor?: InputMaybe<Scalars["Float"]["input"]>;
+    tipocomprobante_id?: InputMaybe<Scalars["Float"]["input"]>;
+    unidaddesconcentrada: Scalars["Float"]["input"];
+    unidadejecutora: Scalars["String"]["input"];
+    usuariotransaccion?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+export type IngresoPartidaMefCreateInput = {
+    actividad?: InputMaybe<Scalars["String"]["input"]>;
+    detalle_id: Scalars["Float"]["input"];
+    fuente?: InputMaybe<Scalars["String"]["input"]>;
+    geografico?: InputMaybe<Scalars["String"]["input"]>;
+    item?: InputMaybe<Scalars["String"]["input"]>;
+    mayor?: InputMaybe<Scalars["String"]["input"]>;
+    montogasto?: InputMaybe<Scalars["Float"]["input"]>;
+    organismo?: InputMaybe<Scalars["String"]["input"]>;
+    prestamo?: InputMaybe<Scalars["String"]["input"]>;
+    programa?: InputMaybe<Scalars["String"]["input"]>;
+    proyecto?: InputMaybe<Scalars["String"]["input"]>;
+    subcuenta1?: InputMaybe<Scalars["String"]["input"]>;
+    subcuenta2?: InputMaybe<Scalars["String"]["input"]>;
+    subprograma?: InputMaybe<Scalars["String"]["input"]>;
+    tipoproyecto?: InputMaybe<Scalars["Float"]["input"]>;
+};
+
 export type IngresoUpdateInput = {
     bodegadestino_id?: InputMaybe<Scalars["Int"]["input"]>;
     bodegaorigen_id?: InputMaybe<Scalars["Float"]["input"]>;
@@ -1691,6 +1814,7 @@ export type IngresoUpdateInput = {
     colaborador_id?: InputMaybe<Scalars["Float"]["input"]>;
     ctdocumentorespaldo_id?: InputMaybe<Scalars["Float"]["input"]>;
     ctestado_id: Scalars["Int"]["input"];
+    ctestadoesbye_id?: InputMaybe<Scalars["Float"]["input"]>;
     ctorigengasto_id?: InputMaybe<Scalars["Float"]["input"]>;
     documentoadicional?: InputMaybe<Scalars["String"]["input"]>;
     ejercicio?: InputMaybe<Scalars["Float"]["input"]>;
@@ -1939,6 +2063,7 @@ export type Mutation = {
     ingresoDetalleCreate?: Maybe<IngresoDetalle>;
     ingresoDetalleDelete?: Maybe<IngresoDelete>;
     ingresoDetalleUpdate?: Maybe<IngresoDetalle>;
+    ingresoMefCreate?: Maybe<IngresoMef>;
     ingresoUpdate?: Maybe<Ingreso>;
     ingresoUpdateState?: Maybe<IngresoUpdateResult>;
     laboratorioFabricanteCreate?: Maybe<LaboratorioFabricante>;
@@ -1962,9 +2087,9 @@ export type Mutation = {
     registroSanitarioUpdate?: Maybe<RegistroSanitarioIngreso>;
     reglaAbastecimientoCreate?: Maybe<Array<ReglaAbastecimiento>>;
     solicitudCreate?: Maybe<Solicitud>;
-    solicitudDelete?: Maybe<SolicitudDelete>;
+    solicitudDelete?: Maybe<SolicitudStatus>;
     solicitudDetalleCreate?: Maybe<SolicitudDetalle>;
-    solicitudDetalleDelete?: Maybe<SolicitudDelete>;
+    solicitudDetalleDelete?: Maybe<SolicitudStatus>;
     solicitudDetalleUpdate?: Maybe<SolicitudDetalle>;
     solicitudUpdate?: Maybe<Solicitud>;
     stockCargaInicialCreate?: Maybe<CargaInicialResult>;
@@ -2116,6 +2241,10 @@ export type MutationIngresoDetalleDeleteArgs = {
 
 export type MutationIngresoDetalleUpdateArgs = {
     dataInput: IngresoDetalleUpdateInput;
+};
+
+export type MutationIngresoMefCreateArgs = {
+    IngresoMefCreateInput: IngresoMefCreateInput;
 };
 
 export type MutationIngresoUpdateArgs = {
@@ -2655,7 +2784,7 @@ export type ProductoSolicitud = {
     codigoproducto: Scalars["String"]["output"];
     id: Scalars["Int"]["output"];
     nombre: Scalars["String"]["output"];
-    unidadmedida?: Maybe<UnidadMedidaSolicitud>;
+    unidadmedidaproducto?: Maybe<UnidadMedidaSolicitud>;
 };
 
 export type ProductoStock = {
@@ -3723,28 +3852,30 @@ export type Solicitud = {
     bodegaabastece_id?: Maybe<Scalars["Float"]["output"]>;
     bodegasolicita?: Maybe<BodegaSolicitud>;
     bodegasolicita_id?: Maybe<Scalars["Float"]["output"]>;
-    ctestadoorden?: Maybe<CatalogoDetalleSolicitud>;
-    ctestadoorden_id?: Maybe<Scalars["Float"]["output"]>;
-    cttipoorden?: Maybe<CatalogoDetalleSolicitud>;
-    cttipoorden_id?: Maybe<Scalars["Float"]["output"]>;
-    cttiporequerimiento?: Maybe<CatalogoDetalleSolicitud>;
-    cttiporequerimiento_id?: Maybe<Scalars["Float"]["output"]>;
-    documentorespaldo?: Maybe<Scalars["String"]["output"]>;
+    ctdocrespaldo?: Maybe<CatalogoDetalleSolicitud>;
+    ctdocrespaldo_id?: Maybe<Scalars["Float"]["output"]>;
+    ctestadopedido?: Maybe<CatalogoDetalleSolicitud>;
+    ctestadopedido_id?: Maybe<Scalars["Float"]["output"]>;
+    cttipopedido?: Maybe<CatalogoDetalleSolicitud>;
+    cttipopedido_id?: Maybe<Scalars["Float"]["output"]>;
     ejercicio?: Maybe<Scalars["Float"]["output"]>;
     entidadabastece?: Maybe<EntidadSolicitud>;
     entidadabastece_id?: Maybe<Scalars["Float"]["output"]>;
     entidadsolicita?: Maybe<EntidadSolicitud>;
     entidadsolicita_id?: Maybe<Scalars["Float"]["output"]>;
+    fechaaprueba?: Maybe<Scalars["DateScalar"]["output"]>;
     fechacreacion?: Maybe<Scalars["DateScalar"]["output"]>;
-    fecharequerimiento?: Maybe<Scalars["DateScalar"]["output"]>;
+    fechadocumento?: Maybe<Scalars["DateScalar"]["output"]>;
+    fechapedido?: Maybe<Scalars["DateScalar"]["output"]>;
     id?: Maybe<Scalars["Int"]["output"]>;
-    numeroorden?: Maybe<Scalars["String"]["output"]>;
-    observacionabastece?: Maybe<Scalars["String"]["output"]>;
-    observacionsolicita?: Maybe<Scalars["String"]["output"]>;
+    numerodocumento?: Maybe<Scalars["String"]["output"]>;
+    numeropedido?: Maybe<Scalars["String"]["output"]>;
+    observacion?: Maybe<Scalars["String"]["output"]>;
+    observaciontecnica?: Maybe<Scalars["String"]["output"]>;
     periodo?: Maybe<Scalars["Float"]["output"]>;
     solicituddetalle?: Maybe<Array<SolicitudDetalle>>;
-    usuarioautorizacion?: Maybe<UsuarioSolicitud>;
-    usuarioautorizacion_id?: Maybe<Scalars["String"]["output"]>;
+    usuarioautoriza?: Maybe<UsuarioSolicitud>;
+    usuarioautoriza_id?: Maybe<Scalars["String"]["output"]>;
     usuariocreacion?: Maybe<UsuarioSolicitud>;
     usuariocreacion_id?: Maybe<Scalars["String"]["output"]>;
 };
@@ -3758,77 +3889,84 @@ export type SolicitudCollectionType = {
 export type SolicitudCreateInput = {
     bodegaabastece_id?: InputMaybe<Scalars["Float"]["input"]>;
     bodegasolicita_id?: InputMaybe<Scalars["Float"]["input"]>;
-    cttipoorden_id: Scalars["Float"]["input"];
-    cttiporequerimiento_id?: InputMaybe<Scalars["Float"]["input"]>;
-    documentorespaldo?: InputMaybe<Scalars["String"]["input"]>;
+    ctdocrespaldo_id?: InputMaybe<Scalars["Float"]["input"]>;
+    ctestadopedido_id: Scalars["Float"]["input"];
+    cttipopedido_id: Scalars["Float"]["input"];
     ejercicio: Scalars["Float"]["input"];
     entidadabastece_id?: InputMaybe<Scalars["Float"]["input"]>;
     entidadsolicita_id: Scalars["Float"]["input"];
-    fecharequerimiento: Scalars["DateTime"]["input"];
-    observacionsolicita?: InputMaybe<Scalars["String"]["input"]>;
+    fechadocumento?: InputMaybe<Scalars["DateTime"]["input"]>;
+    fechapedido: Scalars["DateTime"]["input"];
+    numerodocumento?: InputMaybe<Scalars["String"]["input"]>;
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
     periodo: Scalars["Float"]["input"];
     solicituddetalle: Array<SolicitudDetalleCreateInput>;
-};
-
-export type SolicitudDelete = {
-    __typename?: "SolicitudDelete";
-    message?: Maybe<Scalars["String"]["output"]>;
-    status?: Maybe<Scalars["Boolean"]["output"]>;
 };
 
 export type SolicitudDetalle = {
     __typename?: "SolicitudDetalle";
     cantidadaprobada?: Maybe<Scalars["Float"]["output"]>;
-    cantidaddespachada?: Maybe<Scalars["Float"]["output"]>;
     cantidadsolicitada: Scalars["Float"]["output"];
+    ctestado: CatalogoDetalleSolicitud;
+    ctestado_id: Scalars["Float"]["output"];
     id?: Maybe<Scalars["Int"]["output"]>;
+    observacion?: Maybe<Scalars["String"]["output"]>;
     ordenpedido_id: Scalars["Float"]["output"];
     producto: ProductoSolicitud;
     producto_id: Scalars["Float"]["output"];
+    unidadmedida: UnidadMedidaSolicitud;
+    unidadmedida_id: Scalars["Float"]["output"];
 };
 
 export type SolicitudDetalleCreateInput = {
     cantidadsolicitada: Scalars["Float"]["input"];
+    ctestado_id: Scalars["Float"]["input"];
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
     producto_id: Scalars["Float"]["input"];
+    unidadmedida_id: Scalars["Float"]["input"];
 };
 
 export type SolicitudDetalleUpdateInput = {
     cantidadaprobada?: InputMaybe<Scalars["Float"]["input"]>;
-    cantidaddespachada?: InputMaybe<Scalars["Float"]["input"]>;
     cantidadsolicitada?: InputMaybe<Scalars["Float"]["input"]>;
+    ctestado_id?: InputMaybe<Scalars["Float"]["input"]>;
     id?: InputMaybe<Scalars["Float"]["input"]>;
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
     ordenpedido_id: Scalars["Float"]["input"];
     producto_id?: InputMaybe<Scalars["Float"]["input"]>;
+    unidadmedida_id?: InputMaybe<Scalars["Float"]["input"]>;
 };
 
 export type SolicitudDetallesCreateInput = {
     cantidadsolicitada: Scalars["Float"]["input"];
+    ctestado_id: Scalars["Float"]["input"];
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
     ordenpedido_id: Scalars["Float"]["input"];
     producto_id: Scalars["Float"]["input"];
+    unidadmedida_id: Scalars["Float"]["input"];
 };
 
 export type SolicitudDetallesUpdateInput = {
     cantidadaprobada?: InputMaybe<Scalars["Float"]["input"]>;
-    cantidaddespachada?: InputMaybe<Scalars["Float"]["input"]>;
     cantidadsolicitada?: InputMaybe<Scalars["Float"]["input"]>;
+    ctestado_id?: InputMaybe<Scalars["Float"]["input"]>;
     id: Scalars["Float"]["input"];
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
     ordenpedido_id?: InputMaybe<Scalars["Float"]["input"]>;
     producto_id?: InputMaybe<Scalars["Float"]["input"]>;
+    unidadmedida_id?: InputMaybe<Scalars["Float"]["input"]>;
 };
 
 export type SolicitudFilterInput = {
     bodegaabastece_id?: InputMaybe<RelationsWhereInput>;
     bodegasolicita_id?: InputMaybe<RelationsWhereInput>;
-    ctestadoorden_id?: InputMaybe<RelationsWhereInput>;
-    cttipoorden_id?: InputMaybe<RelationsWhereInput>;
-    cttiporequerimiento_id?: InputMaybe<RelationsWhereInput>;
+    ctestadopedido_id?: InputMaybe<RelationsWhereInput>;
+    cttipopedido_id?: InputMaybe<RelationsWhereInput>;
     ejercicio: NumberWhereInput;
     entidadabastece_id?: InputMaybe<RelationsWhereInput>;
     entidadsolicita_id?: InputMaybe<RelationsWhereInput>;
-    id?: InputMaybe<StateWhereInput>;
-    numeroorden?: InputMaybe<StringWhereInput>;
     periodo?: InputMaybe<NumberWhereInput>;
-    usuarioautorizacion_id?: InputMaybe<RelationsWhereInput>;
+    usuarioautoriza_id?: InputMaybe<RelationsWhereInput>;
 };
 
 export type SolicitudForCollection = {
@@ -3837,41 +3975,46 @@ export type SolicitudForCollection = {
     bodegaabastece_id?: Maybe<Scalars["Float"]["output"]>;
     bodegasolicita?: Maybe<BodegaSolicitud>;
     bodegasolicita_id?: Maybe<Scalars["Float"]["output"]>;
-    ctestadoorden: CatalogoDetalleSolicitud;
-    ctestadoorden_id: Scalars["Float"]["output"];
-    cttipoorden: CatalogoDetalleSolicitud;
-    cttipoorden_id: Scalars["Float"]["output"];
-    cttiporequerimiento?: Maybe<CatalogoDetalleSolicitud>;
-    cttiporequerimiento_id?: Maybe<Scalars["Float"]["output"]>;
+    ctestadopedido: CatalogoDetalleSolicitud;
+    ctestadopedido_id: Scalars["Float"]["output"];
+    cttipopedido: CatalogoDetalleSolicitud;
+    cttipopedido_id: Scalars["Float"]["output"];
     ejercicio: Scalars["Float"]["output"];
     entidadabastece?: Maybe<EntidadSolicitud>;
     entidadabastece_id?: Maybe<Scalars["Float"]["output"]>;
     entidadsolicita: EntidadSolicitud;
     entidadsolicita_id: Scalars["Float"]["output"];
     fechacreacion: Scalars["DateScalar"]["output"];
-    fecharequerimiento: Scalars["DateScalar"]["output"];
+    fechapedido: Scalars["DateScalar"]["output"];
     id: Scalars["Int"]["output"];
-    numeroorden: Scalars["String"]["output"];
+    numeropedido: Scalars["String"]["output"];
     periodo: Scalars["Float"]["output"];
+};
+
+export type SolicitudStatus = {
+    __typename?: "SolicitudStatus";
+    message?: Maybe<Scalars["String"]["output"]>;
+    status?: Maybe<Scalars["Boolean"]["output"]>;
 };
 
 export type SolicitudUpdateInput = {
     bodegaabastece_id?: InputMaybe<Scalars["Float"]["input"]>;
     bodegasolicita_id?: InputMaybe<Scalars["Float"]["input"]>;
-    ctestadoorden_id?: InputMaybe<Scalars["Float"]["input"]>;
-    cttipoorden_id?: InputMaybe<Scalars["Float"]["input"]>;
-    cttiporequerimiento_id?: InputMaybe<Scalars["Float"]["input"]>;
-    documentorespaldo?: InputMaybe<Scalars["String"]["input"]>;
+    ctdocrespaldo_id?: InputMaybe<Scalars["Float"]["input"]>;
+    ctestadopedido_id?: InputMaybe<Scalars["Float"]["input"]>;
+    cttipopedido_id?: InputMaybe<Scalars["Float"]["input"]>;
     ejercicio?: InputMaybe<Scalars["Float"]["input"]>;
     entidadabastece_id?: InputMaybe<Scalars["Float"]["input"]>;
     entidadsolicita_id?: InputMaybe<Scalars["Float"]["input"]>;
-    fecharequerimiento?: InputMaybe<Scalars["DateTime"]["input"]>;
+    fechaaprueba?: InputMaybe<Scalars["DateTime"]["input"]>;
+    fechadocumento?: InputMaybe<Scalars["DateTime"]["input"]>;
+    fechapedido?: InputMaybe<Scalars["DateTime"]["input"]>;
     id: Scalars["Int"]["input"];
-    observacionabastece?: InputMaybe<Scalars["String"]["input"]>;
-    observacionsolicita?: InputMaybe<Scalars["String"]["input"]>;
+    numerodocumento?: InputMaybe<Scalars["String"]["input"]>;
+    observacion?: InputMaybe<Scalars["String"]["input"]>;
+    observaciontecnica?: InputMaybe<Scalars["String"]["input"]>;
     periodo?: InputMaybe<Scalars["Float"]["input"]>;
     solicituddetalle?: InputMaybe<Array<SolicitudDetalleUpdateInput>>;
-    usuarioautorizacion_id?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 /** Filtros para tipo estado */
@@ -3943,6 +4086,7 @@ export type Terminal = {
 
 export type TerminalBasic = {
     __typename?: "TerminalBasic";
+    anchoimpresion?: Maybe<Scalars["Float"]["output"]>;
     bodega?: Maybe<Bodega>;
     cttipoimpresion?: Maybe<CatalogoDetalle>;
     entidad?: Maybe<EntidadTerminal>;
@@ -4696,6 +4840,8 @@ export type TerminalUsuarioListFieldsFragment = {
         id?: number | null;
         enuso?: number | null;
         recetaelectronica?: number | null;
+        anchoimpresion?: number | null;
+        cttipoimpresion?: { __typename?: "CatalogoDetalle"; id?: number | null; nombre?: string | null } | null;
         entidad?: { __typename?: "EntidadTerminal"; id: number; nombre?: string | null; direccion?: string | null } | null;
         bodega?: { __typename?: "Bodega"; codigo?: string | null; id: number; nombre: string } | null;
     } | null;
@@ -5052,6 +5198,8 @@ export type TerminalUsuarioListQuery = {
             id?: number | null;
             enuso?: number | null;
             recetaelectronica?: number | null;
+            anchoimpresion?: number | null;
+            cttipoimpresion?: { __typename?: "CatalogoDetalle"; id?: number | null; nombre?: string | null } | null;
             entidad?: { __typename?: "EntidadTerminal"; id: number; nombre?: string | null; direccion?: string | null } | null;
             bodega?: { __typename?: "Bodega"; codigo?: string | null; id: number; nombre: string } | null;
         } | null;
@@ -5327,6 +5475,11 @@ export const TerminalUsuarioListFieldsFragmentDoc = gql`
             id
             enuso
             recetaelectronica
+            anchoimpresion
+            cttipoimpresion {
+                id
+                nombre
+            }
             entidad {
                 id
                 nombre

@@ -53,6 +53,10 @@ export function Dashboard() {
                             idUsuario: sessionStorage.getItem("usuarioId_terminal"),
                             rolUsuario: sessionStorage.getItem("rol_seleccionado")
                         },
+                        tipoimpresion:{
+                            nombre: apiTerminal.cttipoimpresion.nombre,
+                            anchoImpresion: apiTerminal.anchoimpresion
+                        },
                         id: turnoOpen.terminal_id,
                         nombre: apiTerminal.nombre,
                         recetaElectronica: apiTerminal.recetaelectronica ? true : false,
