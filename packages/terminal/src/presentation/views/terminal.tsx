@@ -293,9 +293,11 @@ export function Terminal() {
                     },
                     fetchPolicy: "cache-and-network",
                     onCompleted: (c: any) => {
-                        productoGridSelected.stock = c.productoStockBodega.length ? c.productoStockBodega[0].saldo : 0;
+                        productoGridSelected.stock = c.productoStockBodega.length
+                            ? c.productoStockBodega[0].saldodisponible
+                            : 0;
 
-                        if (c.productoStockBodega.length) {
+                        if (productoGridSelected.stock) {
                             if (productoGridSelected.manejaLote) {
                                 setProductoModal({
                                     ...productoGridSelected,

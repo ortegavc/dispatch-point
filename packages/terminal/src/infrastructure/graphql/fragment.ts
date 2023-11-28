@@ -57,6 +57,7 @@ export const PRODUCTO_STOCK_BODEGA_FIELDS = gql`
         bodega_id
         producto_id
         saldo
+        saldodisponible
         stockcomprometido
         stockdespacho
         stockinicial
