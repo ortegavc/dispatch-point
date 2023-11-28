@@ -14,9 +14,7 @@ function Sidebar() {
   const sidebarWidth = expanded ? 400 : 20;
   const sidebayOpacity = expanded ? 100 : 0;
 
-  const handleLogout = () => {
-    keycloak.logout({ redirectUri: config.Constantes.URLHOME });  
-  };
+ 
 
 
   const navigation = [
@@ -24,31 +22,24 @@ function Sidebar() {
     { name: 'Despachar', to: '/terminal/usuario', icon: 'fa-solid fa-cart-plus', current: false },
     { name: 'Despachos', to: '/terminal/despachos', icon: 'fa-solid fa-dolly', current: false },
     { name: 'Reportes', to: '/terminal/reportes', icon: 'fa-solid fa-file-pdf', current: false },
-    { name: 'Salir', to: '#', icon: 'fa-solid fa-right-from-bracket', current: false },
+   
   ]
 
   return (
-    <div id="sidebar" className={`w-${sidebarWidth} bg-gray-200 h-screen fixed rounded-none border-none transition-all duration-200 ease-in-out overflow-hidden`}>
+    <div id="sidebar" className={`w-${sidebarWidth} h-screen fixed rounded-none border-none transition-all duration-200 ease-in-out overflow-hidden`}>
 
-      <div className="p-2 space-y-4 ">
+      <div className="px-2 ">
 
         {navigation.map((item, i) => (
           <Fragment key={i}>
-            {item.name !== 'Salir' ? (
+            {
               <li className="relative px-3 py-3 flex items-center space-x-4 justify-start text-gray-800 rounded-lg group gap-3">
                 <Link to={item.to}>
                   <i className={item.icon}></i>
                   <span className={`font-normal text-sm px-3 transition-all duration-200 opacity-${sidebayOpacity}`}>{item.name}</span>
                 </Link>
               </li>
-            ) : (
-              <li className="relative px-3 py-3 flex items-center space-x-4 justify-start text-gray-600 rounded-lg group gap-3">
-                <Link to="#" onClick={handleLogout}>
-                  <i className={item.icon}></i>
-                  <span className={`font-normal text-sm px-3 transition-all duration-200 opacity-${sidebayOpacity}`}>{item.name}</span>
-                </Link>
-              </li>
-            )}
+          }
           </Fragment>
         ))}
 

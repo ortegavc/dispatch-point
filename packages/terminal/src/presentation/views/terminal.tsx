@@ -383,7 +383,7 @@ export function Terminal() {
     }
 
     return (
-        <div className="isolate px-7 py-4 min-h-screen">
+        <div className="isolate px-7 py-4 min-h-screen mb-60">
             <TurnoCloseButton />
 
             <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} />

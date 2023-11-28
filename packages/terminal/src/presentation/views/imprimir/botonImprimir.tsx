@@ -1,6 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { useReactToPrint } from "react-to-print";
-import { frontendDb } from '@infrastructure/db/configuracion';
 import { useSelector } from "react-redux";
 import { RecetaTicket } from "@application/useCases/";
 import { RootState } from "@presentation/stores";
@@ -19,7 +18,7 @@ interface TerminalDespachoMSP {
 
   const [config, setConfig] = useState<TerminalDespachoMSP>({
     tipoImpresion: 'A4',
-    anchoPapelPersonalizado: 80
+    anchoPapelPersonalizado: 210
   });
 
   const componentRef = useRef<any>(null);
@@ -62,8 +61,13 @@ interface TerminalDespachoMSP {
   //PAGE_SIZE
 
   const handleAfterPrint = useCallback(() => {
-    setCssBoton("bg-blue-500 text-white rounded-md p-2 hover:bg-red-600 focus:outline-none");
-    console.log("`onAfterPrint` called"); // tslint:disable-line no-console
+
+
+    if(terminal.id>0){
+      setCssBoton("bg-blue-500 text-white rounded-md p-2 hover:bg-red-600 focus:outline-none");
+    }
+    
+    
   }, []);
 
   const handleBeforePrint = useCallback(() => {
@@ -74,7 +78,7 @@ interface TerminalDespachoMSP {
     console.log("`onBeforeGetContent` called"); // tslint:disable-line no-console
 
     setLoading(true);
-    setText("Loading new text...");
+    setText("Loading...");
 
     return new Promise<boolean>((resolve) => {
 
@@ -82,7 +86,7 @@ interface TerminalDespachoMSP {
 
       setTimeout(() => {
         setLoading(false);
-        setText("New, Updated Text!");
+        setText("Imprimiendo receta...");
         resolve(true);
       }, 2000);
     });
@@ -92,7 +96,6 @@ interface TerminalDespachoMSP {
     return componentRef.current;
   }, [componentRef]);
 
-  //const componentRefBoton = useRef<any>(null);
   
   const handlePrint = useReactToPrint({
     content: reactToPrintContent,
@@ -110,7 +113,7 @@ interface TerminalDespachoMSP {
 
   useEffect(() => {
     if (
-      text === "New, Updated Text!" &&
+      text === "Imprimiendo receta..." &&
       onBeforeGetContentResolve.current
     ) {
       onBeforeGetContentResolve.current(true);
