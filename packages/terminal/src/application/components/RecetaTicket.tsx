@@ -84,6 +84,7 @@ console
           <hr className="my-2" />
           <p className="text-sm"><strong>Receta No.</strong> {receta.numeroreceta}</p>
           <p className="text-sm"><strong>Fecha de receta:</strong> {this.fechaActual.toLocaleString()}</p>
+          <p className="text-sm"><strong>Médico:</strong> {receta.emisor}</p>
 
           <hr className="my-2" />
           <h3 className="text-lg font-semibold mb-3">Datos del Paciente</h3>

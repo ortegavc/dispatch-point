@@ -1548,6 +1548,7 @@ export type Ingreso = {
     ctdocumentorespaldo_id?: Maybe<Scalars["Float"]["output"]>;
     ctestado?: Maybe<CatalogoDetalleIngreso>;
     ctestado_id?: Maybe<Scalars["Float"]["output"]>;
+    ctestadoesbye?: Maybe<CatalogoDetalleIngreso>;
     ctestadoesbye_id?: Maybe<Scalars["Float"]["output"]>;
     ctorigengasto?: Maybe<CatalogoDetalleIngreso>;
     ctorigengasto_id?: Maybe<Scalars["Float"]["output"]>;
@@ -1717,6 +1718,7 @@ export type IngresoForCollection = {
     ctdocumentorespaldo_id?: Maybe<Scalars["Float"]["output"]>;
     ctestado?: Maybe<CatalogoDetalleIngreso>;
     ctestado_id?: Maybe<Scalars["Float"]["output"]>;
+    ctestadoesbye?: Maybe<CatalogoDetalleIngreso>;
     ctestadoesbye_id?: Maybe<Scalars["Float"]["output"]>;
     ctorigengasto?: Maybe<CatalogoDetalleIngreso>;
     ctorigengasto_id?: Maybe<Scalars["Float"]["output"]>;
@@ -2092,6 +2094,7 @@ export type Mutation = {
     solicitudDetalleDelete?: Maybe<SolicitudStatus>;
     solicitudDetalleUpdate?: Maybe<SolicitudDetalle>;
     solicitudUpdate?: Maybe<Solicitud>;
+    solicitudUpdateState?: Maybe<SolicitudStatus>;
     stockCargaInicialCreate?: Maybe<CargaInicialResult>;
     terminalCreate?: Maybe<Terminal>;
     terminalDelete?: Maybe<TerminalDelete>;
@@ -2359,6 +2362,11 @@ export type MutationSolicitudDetalleUpdateArgs = {
 
 export type MutationSolicitudUpdateArgs = {
     dataInput: SolicitudUpdateInput;
+};
+
+export type MutationSolicitudUpdateStateArgs = {
+    ctestadopedido_id: Scalars["Int"]["input"];
+    id: Scalars["Int"]["input"];
 };
 
 export type MutationStockCargaInicialCreateArgs = {
@@ -3617,12 +3625,12 @@ export type QuerySolicitudArgs = {
 
 export type QuerySolicitudCollectionArgs = {
     order?: InputMaybe<StringOrderInput>;
-    pagination: PaginationInput;
+    pagination?: InputMaybe<PaginationInput>;
     where?: InputMaybe<SolicitudFilterInput>;
 };
 
 export type QuerySolicitudPorNumeroOrdenArgs = {
-    numeroorden: Scalars["String"]["input"];
+    numeropedido: Scalars["String"]["input"];
 };
 
 export type QueryStockProductoBodegaListArgs = {
@@ -3965,8 +3973,11 @@ export type SolicitudFilterInput = {
     ejercicio: NumberWhereInput;
     entidadabastece_id?: InputMaybe<RelationsWhereInput>;
     entidadsolicita_id?: InputMaybe<RelationsWhereInput>;
+    fechacreacion?: InputMaybe<DateWhereInput>;
+    numeropedido?: InputMaybe<StringWhereInput>;
     periodo?: InputMaybe<NumberWhereInput>;
-    usuarioautoriza_id?: InputMaybe<RelationsWhereInput>;
+    usuarioautoriza?: InputMaybe<UsuarioSolicitudFilterInput>;
+    usuariocreacion?: InputMaybe<UsuarioSolicitudFilterInput>;
 };
 
 export type SolicitudForCollection = {
@@ -4690,6 +4701,16 @@ export type UsuarioSolicitud = {
     nombre: Scalars["String"]["output"];
     nombres: Scalars["String"]["output"];
     nombreusuario: Scalars["String"]["output"];
+};
+
+export type UsuarioSolicitudFilterInput = {
+    activo?: InputMaybe<StateWhereInput>;
+    apellidos?: InputMaybe<StringWhereInput>;
+    estado: StateWhereInput;
+    id?: InputMaybe<StringWhereInput>;
+    nombre?: InputMaybe<StringWhereInput>;
+    nombres?: InputMaybe<StringWhereInput>;
+    nombreusuario?: InputMaybe<StringWhereInput>;
 };
 
 export type UsuariosBodegaAdminInput = {

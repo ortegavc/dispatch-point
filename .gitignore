@@ -60,7 +60,9 @@ typings/
 # next.js build output
 .next
 dist
-__generated__/
+
+# ignorar archivos generados por codegen
+**/__generated__/
 
 # Editor directories and files
 .idea
