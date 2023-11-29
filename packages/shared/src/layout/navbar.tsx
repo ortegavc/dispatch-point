@@ -3,8 +3,9 @@ import { Disclosure, Menu, Transition } from '@headlessui/react';
 import { Link } from 'react-router-dom';
 import { useSidebar } from './SidebarContext';
 import { useEventDispatcher } from 'eventDispatcher';
-
-
+import { useKeycloak } from "@react-keycloak/web";
+import * as configDev from '@config/config.local';
+import * as configProd from '@config/config.prod';
 
 function classNames(...classes: string[]) {
     return classes.filter(Boolean).join(' ')
@@ -14,6 +15,9 @@ export default function Navbar() {
     const { toggleSidebar } = useSidebar();
     const [infoUser, setInfoUser] = useState<any>();
     const eventDispatcher = useEventDispatcher();
+    const isDevelopment = process.env.NODE_ENV === 'development';
+    const config = isDevelopment ? configDev : configProd;
+    const { keycloak } = useKeycloak();
 
     useEffect(function () {
 
@@ -27,7 +31,9 @@ export default function Navbar() {
 
         }, 2000);
     });
-
+    const handleLogout = () => {
+        keycloak.logout({ redirectUri: config.Constantes.URLHOME });  
+      };
     return (
 
         <div className="w-full px-2 sm:px-6 lg:px-8 bg-blue-600 top-0 fixed z-10">
@@ -85,26 +91,16 @@ export default function Navbar() {
                         >
                             <Menu.Items className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                                 {/* Opciones del menú dropdown */}
+                                
+                                
                                 <Menu.Item>
                                     {({ active }) => (
-                                        <a href="#" className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}>
-                                            Editar perfil
-                                        </a>
-                                    )}
-                                </Menu.Item>
-                                <Menu.Item>
-                                    {({ active }) => (
-                                        <Link to="/terminal/configuracion">
-                                            <i className="fa-solid fa-gear"></i>
-                                            <span className={`font-normal text-sm px-3 transition-all duration-200`}>Configurar</span>
-                                        </Link>
-                                    )}
-                                </Menu.Item>
-                                <Menu.Item>
-                                    {({ active }) => (
-                                        <a href="#" className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}>
-                                            Salir
-                                        </a>
+                                       <li className="relative px-3 py-3 flex items-center space-x-4 justify-start text-gray-600 rounded-lg group gap-3">
+                                       <Link to="#" onClick={handleLogout}>
+                                         <i className="fa-solid fa-right-from-bracket"></i>
+                                         <span className={`font-normal text-sm px-3 transition-all duration-200`}>Salir</span>
+                                       </Link>
+                                     </li> 
                                     )}
                                 </Menu.Item>
                             </Menu.Items>

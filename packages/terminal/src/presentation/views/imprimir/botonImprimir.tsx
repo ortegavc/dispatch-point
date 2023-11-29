@@ -1,6 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { useReactToPrint } from "react-to-print";
-import { frontendDb } from '@infrastructure/db/configuracion';
 import { useSelector } from "react-redux";
 import { RecetaTicket } from "@application/useCases/";
 import { RootState } from "@presentation/stores";
@@ -8,22 +7,18 @@ import { IProducto } from "@domain/models";
 import { Loader } from "@msp/shared";
 
 
-
 interface TerminalDespachoMSP {
-  id?: number;
-  impresionAutomatica: boolean;
-  tamanioPapel: string;
+ 
+  tipoImpresion: string;
   anchoPapelPersonalizado: number;
 }
 
-//export const BotonImprimir: React.FC<{ recetaProductos: IProducto[] }> = ({ recetaProductos }) => {
   export const BotonImprimir = forwardRef((props: { recetaProductos: IProducto[] }, ref) => {
     const { recetaProductos } = props;
 
   const [config, setConfig] = useState<TerminalDespachoMSP>({
-    impresionAutomatica: false,
-    tamanioPapel: 'A4',
-    anchoPapelPersonalizado: 80
+    tipoImpresion: 'A4',
+    anchoPapelPersonalizado: 210
   });
 
   const componentRef = useRef<any>(null);
@@ -35,6 +30,7 @@ interface TerminalDespachoMSP {
   const datosDespacho = useSelector((state: RootState) => state.despacho);
 
   const terminal = useSelector((state: RootState) => state.terminal);
+
   const [cssBoton, setCssBoton] = useState<string>("hidden");
 
   const [text, setText] = useState<string>("Imprimir");
@@ -44,21 +40,19 @@ interface TerminalDespachoMSP {
    
     // Recupera la configuración de IndexedDB al cargar la página
     const getStoredConfig = async () => {
-      
-      const configData = await frontendDb.confImprimir.get(1);
-      if (configData) {
-       
-        if (configData.tamanioPapel === 'A4') {
-          setConfig({
-            impresionAutomatica: configData.impresionAutomatica, 
-            tamanioPapel: 'A4',
-            anchoPapelPersonalizado: 210
-          });
-        } else {
-          setConfig(configData);
-        }
 
+      if(terminal.tipoimpresion.anchoImpresion<=0){
+        setConfig({
+          tipoImpresion:terminal.tipoimpresion.nombre ,
+          anchoPapelPersonalizado: 210
+        });
+      }else{
+        setConfig({
+          tipoImpresion:terminal.tipoimpresion.nombre ,
+          anchoPapelPersonalizado: terminal.tipoimpresion.anchoImpresion
+        });
       }
+
     };
     
     getStoredConfig();
@@ -67,8 +61,13 @@ interface TerminalDespachoMSP {
   //PAGE_SIZE
 
   const handleAfterPrint = useCallback(() => {
-    setCssBoton("bg-blue-500 text-white rounded-md p-2 hover:bg-red-600 focus:outline-none");
-    console.log("`onAfterPrint` called"); // tslint:disable-line no-console
+
+
+    if(terminal.id>0){
+      setCssBoton("bg-blue-500 text-white rounded-md p-2 hover:bg-red-600 focus:outline-none");
+    }
+    
+    
   }, []);
 
   const handleBeforePrint = useCallback(() => {
@@ -79,7 +78,7 @@ interface TerminalDespachoMSP {
     console.log("`onBeforeGetContent` called"); // tslint:disable-line no-console
 
     setLoading(true);
-    setText("Loading new text...");
+    setText("Loading...");
 
     return new Promise<boolean>((resolve) => {
 
@@ -87,7 +86,7 @@ interface TerminalDespachoMSP {
 
       setTimeout(() => {
         setLoading(false);
-        setText("New, Updated Text!");
+        setText("Imprimiendo receta...");
         resolve(true);
       }, 2000);
     });
@@ -97,7 +96,6 @@ interface TerminalDespachoMSP {
     return componentRef.current;
   }, [componentRef]);
 
-  //const componentRefBoton = useRef<any>(null);
   
   const handlePrint = useReactToPrint({
     content: reactToPrintContent,
@@ -115,7 +113,7 @@ interface TerminalDespachoMSP {
 
   useEffect(() => {
     if (
-      text === "New, Updated Text!" &&
+      text === "Imprimiendo receta..." &&
       onBeforeGetContentResolve.current
     ) {
       onBeforeGetContentResolve.current(true);
@@ -124,7 +122,8 @@ interface TerminalDespachoMSP {
 
   return (
     <div>
-      {loading && <Loader />}
+      {loading && <Loader label={`Imprimiendo receta en formato  ${config.tipoImpresion?config.tipoImpresion:'A4'}`} />}
+
       <button onClick={handlePrint} className={cssBoton}>
         Imprimir
       </button>

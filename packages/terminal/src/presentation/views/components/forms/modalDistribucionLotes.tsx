@@ -47,6 +47,7 @@ export function ModalDistribucionLote({
 
     const handleCancelClick = () => {
         setMensajeError("");
+        setProductoModal(null);
         cancelar();
     };
 
@@ -62,7 +63,7 @@ export function ModalDistribucionLote({
                     producto_id: productoModal.id,
                     caducado: false,
                 },
-                fetchPolicy: "cache-and-network",
+                // fetchPolicy: "cache-and-network",
                 onCompleted: (c: any) => {
                     console.log("getStockProductoBodegaListLazyQuery completed...");
                     setProductoModal({ ...productoModal, ...{ lotes: c.stockProductoBodegaList } });
@@ -142,7 +143,7 @@ export function ModalDistribucionLote({
                                 </Dialog.Title>
                                 <div className="col-span-full mt-2 px-2 py-2 flex gap-1 justify-between text-sm font-medium leading-6 text-gray-900 bg-gray-400">
                                     <div className="flex-1 w-64">Producto</div>
-                                    <div className="flex-initial w-20">Solicitado</div>
+                                    <div className="flex-initial w-20">Prescrito</div>
                                     <div className="flex-initial w-20">Despachado</div>
                                 </div>
 
@@ -161,7 +162,7 @@ export function ModalDistribucionLote({
                                             id="cant-req"
                                             value={productoModal?.cantidadrequerida}
                                             min={1}
-                                            className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                            className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                             onBlur={getLotesProducto}
                                             onChange={handleChangeCantidadRequerida}
                                             onKeyDown={(e: React.KeyboardEvent) => {
@@ -182,7 +183,7 @@ export function ModalDistribucionLote({
                                             id="cant-des"
                                             value={productoModal?.cantidaddespachada}
                                             readOnly
-                                            className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                            className="w-full rounded-md border-0 py-1.5 pl-4 pr-2 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         />
                                     </div>
                                 </div>

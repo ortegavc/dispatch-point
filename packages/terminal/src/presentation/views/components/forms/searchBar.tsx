@@ -31,7 +31,7 @@ const SelectCriterio = ({ criterio, setCriterio }: SelectCriterioProps) => {
             <select
                 id="criterio"
                 name="criterio"
-                className="h-full rounded-md border-0 bg-transparent py-0 pl-2 pr-2 text-gray-500 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
+                className="h-full rounded-md border-0 bg-transparent py-0 pl-2 pr-2 text-gray-500 sm:text-sm"
                 onChange={handleChange}
             >
                 <option selected={criterio === "barras"}>BARRAS</option>
@@ -167,7 +167,7 @@ export function SearchBar({
                 name="producto-nombre"
                 type="text"
                 autoComplete="producto-nombre"
-                className="block w-full rounded-md border-0 px-8 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                className="block w-full rounded-md border-0 px-8 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                 disabled={disabled}
                 placeholder={placeholder}
                 value={query}

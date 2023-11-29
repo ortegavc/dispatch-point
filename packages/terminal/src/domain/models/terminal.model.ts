@@ -9,6 +9,10 @@ export interface ITerminal {
     id: number;
     nombre: String;
     recetaElectronica:boolean;
+    tipoimpresion:{
+        nombre:string;
+        anchoImpresion:number;
+    };
 }
 
 export const initialState: ITerminal = {
@@ -17,5 +21,9 @@ export const initialState: ITerminal = {
     turno: initialStateTurno,
     id: 0,
     nombre: "",
-    recetaElectronica: false
+    recetaElectronica: false,
+    tipoimpresion: {
+        nombre: "",
+        anchoImpresion: 0
+    }
 };

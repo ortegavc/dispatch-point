@@ -57,6 +57,7 @@ export const PRODUCTO_STOCK_BODEGA_FIELDS = gql`
         bodega_id
         producto_id
         saldo
+        saldodisponible
         stockcomprometido
         stockdespacho
         stockinicial
@@ -135,6 +136,11 @@ export const TERMINAL_USUARIO_FIELDS = gql`
                   id
                   enuso
                   recetaelectronica
+                  anchoimpresion
+                cttipoimpresion {
+                    id
+                    nombre
+                }
                 entidad {
                     id
                     nombre
@@ -144,7 +150,8 @@ export const TERMINAL_USUARIO_FIELDS = gql`
                    codigo
                    id
                    nombre
-               }
+               },
+
            }
        }
    `

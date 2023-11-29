@@ -80,7 +80,7 @@ export const Despachos = ()=> {
                 nombre: data.despacho.colaborador?.nombre,
                 },
                 oid: '',
-                turno_id: 0,
+                turno_id:0,
                 despachodetalle: []
             }))
              //Llenamos el storage del datos de la terminal
@@ -108,7 +108,7 @@ export const Despachos = ()=> {
                             idUsuario: usuariocreacion.id,
                             rolUsuario: ''
                         },
-                        id: 0,
+                        id: -1,//Necesario poner negativo para ocultar el botón imprimir 
                         nombre: turno.terminal.nombre,
                         recetaElectronica: true,
 
