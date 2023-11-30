@@ -354,21 +354,23 @@ export function Terminal() {
                     const objetoDespacho: IDespacho = await casoUsoRecetaElectronica(recetaElectronica);
                     dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho, solo header, no detalle
                     // Agregar items de receta electronica al componente de lista de receta
-                    const productos = recetaElectronica.recetaDetalle.map((item: IRecetaDetalle): IProducto => {
-                        return {
-                            cantidaddespachada: 0,
-                            cantidadrequerida: item.cantidad_prescrita,
-                            codigoproducto: item.producto.codigoproducto,
-                            estado: true,
-                            id: item.producto.id,
-                            lotes: [],
-                            manejaLote: !!item.producto.manejalote,
-                            nombre: item.producto.nombre,
-                            oid: item.oid,
-                            stock: item.producto.productostockbodega?.saldo ?? 0,
-                            unidadmedida_id: item.producto.unidadmedidaproducto.id,
-                        };
-                    });
+                    const productos = recetaElectronica.recetaDetalle
+                        .filter((item: IRecetaDetalle) => item.cantidad_dispensada < item.cantidad_prescrita) // filtrar items con cantidades pendientes de dispensar
+                        .map((item: IRecetaDetalle): IProducto => {
+                            return {
+                                cantidaddespachada: 0,
+                                cantidadrequerida: item.cantidad_prescrita,
+                                codigoproducto: item.producto.codigoproducto,
+                                estado: true,
+                                id: item.producto.id,
+                                lotes: [],
+                                manejaLote: !!item.producto.manejalote,
+                                nombre: item.producto.nombre,
+                                oid: item.oid,
+                                stock: item.producto.productostockbodega?.saldo ?? 0,
+                                unidadmedida_id: item.producto.unidadmedidaproducto.id,
+                            };
+                        });
                     setRecetaProductos(productos);
                 },
                 onError: (e: any) => {
