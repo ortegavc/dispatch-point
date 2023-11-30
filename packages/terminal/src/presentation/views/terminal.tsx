@@ -244,7 +244,7 @@ export function Terminal() {
         });
     };
 
-    console.log("Validation errors", errors);
+    //console.log("Validation errors", errors);
 
     useEffect(() => {
         console.log("state.terminal", terminal);
@@ -352,7 +352,6 @@ export function Terminal() {
                     setIsSearchingReceta(false);
                     const recetaElectronica: IRecetaElectronica = data?.Receta;
                     const objetoDespacho: IDespacho = await casoUsoRecetaElectronica(recetaElectronica);
-                    console.log("dispatch(updateDespacho(objetoDespacho))", objetoDespacho); //1.000912.00555131
                     dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho, solo header, no detalle
                     // Agregar items de receta electronica al componente de lista de receta
                     const productos = recetaElectronica.recetaDetalle.map((item: IRecetaDetalle): IProducto => {
@@ -371,6 +370,16 @@ export function Terminal() {
                         };
                     });
                     setRecetaProductos(productos);
+                },
+                onError: (e: any) => {
+                    setIsSearchingReceta(false);
+                    setInfoDialogProps({
+                        parrafo:
+                            "Se ha detectado un error en la consulta de receta eléctronica, por favor verfique el número ingresado.",
+                        titulo: "Despacho de recetas",
+                        isOpen: true,
+                    });
+                    console.error(e);
                 },
             });
         }
