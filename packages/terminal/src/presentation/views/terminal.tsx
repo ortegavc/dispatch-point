@@ -72,7 +72,7 @@ export function Terminal() {
         openCloseModalDistLote();
     };
 
-    const addLotesDespachoDetalle = (lotes: IStockProductoBodegaItem[]) => {
+    const addLotesDespachoDetalle = (lotes: IStockProductoBodegaItem[], oid: string) => {
         lotes.forEach((lote: IStockProductoBodegaItem) => {
             dispatch(
                 addMedicamento({
@@ -81,6 +81,7 @@ export function Terminal() {
                     cantidadrequerida: productoModal.cantidadrequerida,
                     lote_id: parseInt(lote.LOTEID),
                     producto_id: lote.PRODUCTOID,
+                    oid: oid,
                 })
             );
         });
@@ -95,8 +96,8 @@ export function Terminal() {
         console.log("finalizarDistribucionLote");
         const index = recetaProductos.findIndex((item: IProducto) => item.id === productoModal.id);
         if (index >= 0) {
-            console.log("finalizarDistribucionLote: producto ya esta en recetaProductos");
             const producto = { ...recetaProductos[index] };
+            console.log("finalizarDistribucionLote: producto ya esta en recetaProductos", producto);
             if (JSON.stringify(producto) !== JSON.stringify(productoModal)) {
                 console.log("finalizarDistribucionLote: actualizar recetaProductos");
                 // Actualizar receta, usada en form visual
@@ -116,17 +117,17 @@ export function Terminal() {
                     console.log("finalizarDistribucionLote: actualizar despachoDetalle:", tmpDespachoDetalle);
                     dispatch(updateMedicamento(tmpDespachoDetalle));
                 } else {
-                    console.log("Agregar lotes a despachodetalle en storage de redux");
+                    console.log("Agregar lotes a despachodetalle en storage de redux", productoModal.oid);
                     // Agregar lotes a despachodetalle en storage de redux
-                    addLotesDespachoDetalle(productoModal.lotes);
+                    addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
                 }
             }
         } else {
-            // TODO: revisar si este bloque de codigo es necesario, caso contrario suprimir
-            console.log("finalizarDistribucionLote: producto no esta en recetaProductos, REVISAR");
-            setRecetaProductos([...recetaProductos, productoModal]);
-            // Agregar lotes a despachodetalle en storage de redux
-            addLotesDespachoDetalle(productoModal.lotes);
+            // // TODO: revisar si este bloque de codigo es necesario, caso contrario suprimir
+            // console.log("finalizarDistribucionLote: producto no esta en recetaProductos, REVISAR");
+            // setRecetaProductos([...recetaProductos, productoModal]);
+            // // Agregar lotes a despachodetalle en storage de redux
+            // addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
         }
         setModalDistLoteIsOpen(false);
         setProductoModal(null);
@@ -351,7 +352,8 @@ export function Terminal() {
                     setIsSearchingReceta(false);
                     const recetaElectronica: IRecetaElectronica = data?.Receta;
                     const objetoDespacho: IDespacho = await casoUsoRecetaElectronica(recetaElectronica);
-                    dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho
+                    console.log("dispatch(updateDespacho(objetoDespacho))", objetoDespacho); //1.000912.00555131
+                    dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho, solo header, no detalle
                     // Agregar items de receta electronica al componente de lista de receta
                     const productos = recetaElectronica.recetaDetalle.map((item: IRecetaDetalle): IProducto => {
                         return {
@@ -363,6 +365,7 @@ export function Terminal() {
                             lotes: [],
                             manejaLote: !!item.producto.manejalote,
                             nombre: item.producto.nombre,
+                            oid: item.oid,
                             stock: item.producto.productostockbodega?.saldo ?? 0,
                             unidadmedida_id: item.producto.unidadmedidaproducto.id,
                         };

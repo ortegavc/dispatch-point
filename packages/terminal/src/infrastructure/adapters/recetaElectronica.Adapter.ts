@@ -64,7 +64,7 @@ export class RecetaElectronicaAdapter implements Adapter<IDespacho> {
         }
 
         return {
-            id: 0,
+            id: null,
             cttipoidentificacion_id: paciente.tipo_identificacion_id, // Se debe homologar los catálogos
             identificacion: paciente.identificacion,
             nombre: `${paciente.nombres} ${paciente.apellidos}`,
