@@ -123,11 +123,10 @@ export function Terminal() {
                 }
             }
         } else {
-            // // TODO: revisar si este bloque de codigo es necesario, caso contrario suprimir
-            // console.log("finalizarDistribucionLote: producto no esta en recetaProductos, REVISAR");
-            // setRecetaProductos([...recetaProductos, productoModal]);
-            // // Agregar lotes a despachodetalle en storage de redux
-            // addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
+            // Finalizar Distribucion Lote Receta Manual
+            setRecetaProductos([...recetaProductos, productoModal]);
+            // Agregar lotes a despachodetalle en storage de redux
+            addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
         }
         setModalDistLoteIsOpen(false);
         setProductoModal(null);
@@ -179,6 +178,9 @@ export function Terminal() {
             });
         } else {
             setBtnSubmitDisabled(true);
+            // Descartar lotes no utilizados
+            data.despachodetalle = data.despachodetalle.filter((item) => item.cantidaddespachada > 0);
+            // POST
             createDespachoService({ ...data, ...{ fechareceta: formattedDate, turno_id: terminal.turno.id } }, mutator)
                 .then((response: any) => {
                     // You can access the response here
@@ -209,8 +211,6 @@ export function Terminal() {
                     console.log("Submit End");
                 });
         }
-        // Descartar lotes no utilizados
-        data.despachodetalle = data.despachodetalle.filter((item) => item.cantidaddespachada > 0);
     };
 
     // Watch in Field Array
