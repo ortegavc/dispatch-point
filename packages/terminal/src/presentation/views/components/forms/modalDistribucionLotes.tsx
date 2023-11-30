@@ -63,10 +63,16 @@ export function ModalDistribucionLote({
                     producto_id: productoModal.id,
                     caducado: false,
                 },
-                // fetchPolicy: "cache-and-network",
-                onCompleted: (c: any) => {
-                    console.log("getStockProductoBodegaListLazyQuery completed...");
-                    setProductoModal({ ...productoModal, ...{ lotes: c.stockProductoBodegaList } });
+                fetchPolicy: "cache-and-network",
+                onCompleted: ({ stockProductoBodegaList }: any) => {
+                    if (stockProductoBodegaList.length) {
+                        setProductoModal({ ...productoModal, ...{ lotes: stockProductoBodegaList } });
+                    } else {
+                        setMensajeError("No se encontraron lotes ingresados para el producto.");
+                    }
+                },
+                onError: (e: any) => {
+                    console.error(e);
                 },
             });
         }
