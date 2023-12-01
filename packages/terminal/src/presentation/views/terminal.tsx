@@ -359,7 +359,7 @@ export function Terminal() {
                         .map((item: IRecetaDetalle): IProducto => {
                             return {
                                 cantidaddespachada: 0,
-                                cantidadrequerida: item.cantidad_prescrita,
+                                cantidadrequerida: item.cantidad_prescrita - item.cantidad_dispensada,
                                 codigoproducto: item.producto.codigoproducto,
                                 estado: true,
                                 id: item.producto.id,
