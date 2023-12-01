@@ -99,6 +99,12 @@ export const RECETA_ELECTRONICA_FIELDS = gql`
                     nombres
                     tipo_identificacion_id
                 }
+                prescriptor {
+                    apellidos
+                    fecha_nacimiento
+                    identificacion
+                    nombres
+                }
                 recetaDetalle {
                     cantidad_dispensada
                     cantidad_prescrita

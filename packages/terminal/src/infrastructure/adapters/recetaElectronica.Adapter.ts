@@ -38,7 +38,7 @@ export class RecetaElectronicaAdapter implements Adapter<IDespacho> {
             numeroreceta: receta.numero_receta.toString(),
             identificareceptor: receta.acompaniante_cedula ? receta.acompaniante_cedula.toString() : receta.paciente.identificacion,
             nombrereceptor: receta.acompaniante_cedula ? receta.acompaniante : receta.paciente.nombres + ' ' + receta.paciente.apellidos,
-            emisor: null,
+            emisor: receta.prescriptor.nombres + ' ' + receta.prescriptor.apellidos,
             oid: receta.oid,
             observacion: '',
             recetaelectronica: 1, // 1-> El despacho tiene origen una receta electrónica

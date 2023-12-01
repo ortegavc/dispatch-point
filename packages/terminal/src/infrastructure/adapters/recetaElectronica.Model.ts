@@ -7,11 +7,19 @@ export interface IRecetaElectronica {
     fecha_receta: string;
     numero_receta: number;
     paciente: IRecetaPaciente;
+    prescriptor: IRecetaPrescriptor;
     recetaDetalle: IRecetaDetalle[];
 }
 
 export interface IRecetaPaciente {
     tipo_identificacion_id: number;
+    identificacion: string;
+    apellidos: string;
+    nombres: string;
+    fecha_nacimiento: string;
+}
+
+export interface IRecetaPrescriptor {
     identificacion: string;
     apellidos: string;
     nombres: string;
@@ -59,6 +67,7 @@ export class RecetaElectronica implements IRecetaElectronica {
     acompaniante: string | null;
     numero_receta: number;
     paciente: IRecetaPaciente;
+    prescriptor: IRecetaPrescriptor;
     recetaDetalle: IRecetaDetalle[];
 
     constructor(
@@ -70,6 +79,7 @@ export class RecetaElectronica implements IRecetaElectronica {
         acompaniante: string | null,
         numero_receta: number,
         paciente: IRecetaPaciente,
+        prescriptor: IRecetaPrescriptor,
         recetaDetalle: IRecetaDetalle[]
     ) {
         this.id = id;
@@ -80,6 +90,7 @@ export class RecetaElectronica implements IRecetaElectronica {
         this.acompaniante = acompaniante;
         this.numero_receta = numero_receta;
         this.paciente = paciente;
+        this.prescriptor = prescriptor;
         this.recetaDetalle = recetaDetalle;
     }
 }
