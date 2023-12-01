@@ -6,10 +6,12 @@ export const terminalActions = createSlice({
     initialState,
     reducers: {
         addTerminal: (state, action) => {
-            console.log('terminal----',action.payload )
             return { ...state, ...action.payload };
+        },
+        resetTerminal: (state) => {
+            return { ...state, ...initialState };
         },
     },
 });
 
-export const { addTerminal } = terminalActions.actions;
+export const { addTerminal, resetTerminal } = terminalActions.actions;
