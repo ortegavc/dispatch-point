@@ -493,12 +493,15 @@ export function Terminal() {
                                     Identificación Paciente
                                 </label>
                                 <div className="mt-0 relative">
-                                    <SearchButton handleClickSearch={searchPaciente} isSearching={isSearchingPaciente} />
+                                    {!isRecetaElectronica && (
+                                        <SearchButton handleClickSearch={searchPaciente} isSearching={isSearchingPaciente} />
+                                    )}
                                     <input
                                         type="text"
                                         id="dni-paciente"
                                         autoComplete="dni-paciente"
                                         className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
+                                        readOnly={isRecetaElectronica}
                                         {...register("paciente.identificacion", {
                                             required: "Identificación de paciente requerido",
                                             pattern: {
@@ -532,6 +535,7 @@ export function Terminal() {
                                         id="nombre-paciente"
                                         autoComplete="nombre-paciente"
                                         className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
+                                        readOnly={isRecetaElectronica}
                                         {...register("paciente.nombre", {
                                             required: "Nombre de paciente requerido",
                                             minLength: {
@@ -629,7 +633,7 @@ export function Terminal() {
                                         type="text"
                                         id="dni-receptor"
                                         autoComplete="dni-receptor"
-                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("identificareceptor", {
                                             required: "Identificación del receptor requerido",
                                             pattern: {

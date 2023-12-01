@@ -35,12 +35,12 @@ export class RecetaElectronicaAdapter implements Adapter<IDespacho> {
         const turnoId = parseInt(sessionStorage.getItem("turno_id") || "0", 10);
 
         return {
-            numeroreceta: String(receta.numero_receta),
-            identificareceptor: String(receta.acompaniante_cedula),
-            nombrereceptor: receta.acompaniante,
+            numeroreceta: receta.numero_receta.toString(),
+            identificareceptor: receta.acompaniante_cedula ? receta.acompaniante_cedula.toString() : receta.paciente.identificacion,
+            nombrereceptor: receta.acompaniante_cedula ? receta.acompaniante : receta.paciente.nombres + ' ' + receta.paciente.apellidos,
             emisor: null,
             oid: receta.oid,
-            observacion: "",
+            observacion: '',
             recetaelectronica: 1, // 1-> El despacho tiene origen una receta electrónica
             turno_id: turnoId, // Utiliza el valor obtenido de manera segura
             paciente: this.adaptPaciente(receta.paciente),
