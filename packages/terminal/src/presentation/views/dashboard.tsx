@@ -46,17 +46,17 @@ export function Dashboard() {
                         idUsuario: sessionStorage.getItem("usuarioId_terminal"),
                         rolUsuario: sessionStorage.getItem("rol_seleccionado"),
                     },
-                    tipoimpresion:{
+                    tipoimpresion: {
                         nombre: apiTerminal?.cttipoimpresion?.nombre,
                         anchoImpresion: apiTerminal?.anchoimpresion
                     },
-                    id: turnoOpen.terminal_id,
+                    id: apiTerminal.id,
                     nombre: apiTerminal.nombre,
                     recetaElectronica: apiTerminal.recetaelectronica ? true : false,
                 })
             );
-           
-                eventDispatcher.dispatch("infoUserClicked", {
+
+            eventDispatcher.dispatch("infoUserClicked", {
                 type: "infoUserClicked",
                 nombre: sessionStorage.getItem("usuarioNombre_terminal") + " / ",
                 bodega: apiTerminal.bodega.nombre + " / ",
