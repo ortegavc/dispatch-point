@@ -19,9 +19,10 @@ function NoAcceso() {
     <div className="min-h-screen flex flex-col items-center justify-center">
       <Loader />
       Esperar ...
-      <div className="text-3xl font-semibold m-4 text-red-500">Existe un problema al Ingresar</div>
+      <div className="text-3xl font-semibold m-4 text-red-500">Ingresando al Dashboard de Puntos de Despacho</div>
       <p className="text-lg text-gray-600">
-        Lo sentimos, hay un problema al ingresar al sistema. Por favor, revisa tu conexión a Internet o asegúrate de estar registrado como usuario autorizado.
+        Expermentando intermitencias.
+        Por favor, revisa tu conexión a Internet o asegúrate de estar registrado como usuario autorizado.
       </p>
     </div>
   );

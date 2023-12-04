@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { graphql, useEventDispatcher } from "@msp/shared";
+import { graphql, Spinner, useEventDispatcher } from "@msp/shared";
 import { TerminalEstado } from "@presentation/views/components";
 import { addTerminal } from "@presentation/actions";
 import { useDispatch } from "react-redux";
@@ -14,6 +14,7 @@ export function Dashboard() {
     const { useTerminalUsuarioListLazyQuery, useTurnoOpenMutation, useTurnoCloseMutation } = graphql;
     const eventDispatcher = useEventDispatcher();
     const navigate = useNavigate();
+    const [ingresandoPDD, setIngresandoPDD] = useState<boolean>(false);
 
     const [listarConsolas, { data, loading, error }] = useTerminalUsuarioListLazyQuery();
     /**
@@ -65,8 +66,10 @@ export function Dashboard() {
             });
             //Enviar a despachar en la terminal seleccionada
             navigate("/terminal/usuario");
+            setIngresandoPDD(false);
         },
         onError: (error: any) => {
+            setIngresandoPDD(false);
             console.log("MonError", error);
         },
     });
@@ -111,9 +114,9 @@ export function Dashboard() {
     );
 
     const handleIngresarClick = (terminal: any) => {
+        setIngresandoPDD(true);
         //Guardamos en una variable los datos de la terminal seleccionada
         setApiTerminal(terminal);
-
         createTurno({
             variables: {
                 dataInput: {
@@ -145,14 +148,24 @@ export function Dashboard() {
                                         <TerminalEstado name="Receta Electrónica:" status={terminal.recetaelectronica} />
                                     </div>
                                 </div>
-                                <div className="flex justify-center py-4">
-                                    <button
-                                        className="rounded px-3 py-2 text-center font-medium leading-5 bg-blue-500 text-white hover:bg-blue-600"
-                                        onClick={() => handleIngresarClick(terminal)}
-                                    >
-                                        Ingresar
-                                    </button>
-                                </div>
+                                {ingresandoPDD && apiTerminal.id === terminal.id ? (
+                                    <div className="flex justify-center">
+                                        <div className="relative">
+                                            <Spinner />
+                                        </div>
+                                        <div className="px-8 py-1">Ingresando...</div>
+                                    </div>
+                                ) : (
+                                    <div className="flex justify-center py-4">
+                                        <button
+                                            className="rounded px-3 py-2 text-center font-medium leading-5 bg-blue-500 text-white hover:bg-blue-600"
+                                            onClick={() => handleIngresarClick(terminal)}
+                                            disabled={ingresandoPDD}
+                                        >
+                                            Ingresar
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         );
                     })}

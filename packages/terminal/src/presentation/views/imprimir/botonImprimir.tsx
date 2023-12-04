@@ -8,13 +8,13 @@ import { Loader } from "@msp/shared";
 
 
 interface TerminalDespachoMSP {
- 
+
   tipoImpresion: string;
   anchoPapelPersonalizado: number;
 }
 
-  export const BotonImprimir = forwardRef((props: { recetaProductos: IProducto[] }, ref) => {
-    const { recetaProductos } = props;
+export const BotonImprimir = forwardRef((props: { recetaProductos: IProducto[], reiniciarForm: any }, ref) => {
+  const { recetaProductos, reiniciarForm } = props;
 
   const [config, setConfig] = useState<TerminalDespachoMSP>({
     tipoImpresion: 'A4',
@@ -37,24 +37,24 @@ interface TerminalDespachoMSP {
 
 
   useEffect(() => {
-   
+
     // Recupera la configuración de IndexedDB al cargar la página
     const getStoredConfig = async () => {
 
-      if(terminal.tipoimpresion.anchoImpresion<=0){
+      if (terminal.tipoimpresion.anchoImpresion <= 0) {
         setConfig({
-          tipoImpresion:terminal.tipoimpresion.nombre ,
+          tipoImpresion: terminal.tipoimpresion.nombre,
           anchoPapelPersonalizado: 210
         });
-      }else{
+      } else {
         setConfig({
-          tipoImpresion:terminal.tipoimpresion.nombre ,
+          tipoImpresion: terminal.tipoimpresion.nombre,
           anchoPapelPersonalizado: terminal.tipoimpresion.anchoImpresion
         });
       }
 
     };
-    
+
     getStoredConfig();
   }, []);
 
@@ -63,11 +63,14 @@ interface TerminalDespachoMSP {
   const handleAfterPrint = useCallback(() => {
 
 
-    if(terminal.id>0){
+    if (terminal.id > 0) {
       setCssBoton("bg-blue-500 text-white rounded-md p-2 hover:bg-red-600 focus:outline-none");
     }
+
+    console.log('handleAfterPrint');
     
-    
+    reiniciarForm();
+
   }, []);
 
   const handleBeforePrint = useCallback(() => {
@@ -96,7 +99,7 @@ interface TerminalDespachoMSP {
     return componentRef.current;
   }, [componentRef]);
 
-  
+
   const handlePrint = useReactToPrint({
     content: reactToPrintContent,
     documentTitle: "Receta",
@@ -122,15 +125,13 @@ interface TerminalDespachoMSP {
 
   return (
     <div>
-      {loading && <Loader label={`Imprimiendo receta en formato  ${config.tipoImpresion?config.tipoImpresion:'A4'}`} />}
-
-      <button onClick={handlePrint} className={cssBoton}>
+      {loading && <Loader label={`Imprimiendo receta en formato  ${config.tipoImpresion ? config.tipoImpresion : 'A4'}`} />}
+      {/* <button onClick={handlePrint} className={cssBoton}>
         Imprimir
-      </button>
+      </button> */}
       <div className="hidden">
         <RecetaTicket ref={componentRef} text={text} receta={datosDespacho} terminal={terminal} recetaProductos={recetaProductos} PAGE_SIZE={config.anchoPapelPersonalizado} />
       </div>
-
     </div>
   );
 });

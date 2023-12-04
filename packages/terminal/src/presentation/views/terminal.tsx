@@ -54,7 +54,7 @@ export function Terminal() {
     const [getProductoStockBodegaLazyQuery] = useProductoStockBodegaLazyQuery();
     const [getRecetaLazyQuery] = useRecetaLazyQuery();
     const [setDespachoCreate] = useDespachoCreateMutation();
-    const [isRecetaElectronica, setEsRecetaElectronica] = useState<boolean>(false);
+    const [isRecetaElectronica, setIsRecetaElectronica] = useState<boolean>(false);
     const [btnSubmitDisabled, setBtnSubmitDisabled] = useState<boolean>(false);
     const [modalDistLoteIsOpen, setModalDistLoteIsOpen] = useState<boolean>(false);
     const [productosRadioGroup, setProductosRadioGroup] = useState<IProducto[]>([]);
@@ -183,19 +183,13 @@ export function Terminal() {
             // POST
             createDespachoService({ ...data, ...{ fechareceta: formattedDate, turno_id: terminal.turno.id } }, mutator)
                 .then((response: any) => {
+                    setBtnSubmitDisabled(false);
                     // You can access the response here
                     if (response?.despachoCreate.status) {
                         if (botonImprimirRef.current) {
                             botonImprimirRef.current.handlePrint();
                         }
-                    } else {
-                        setBtnSubmitDisabled(false);
                     }
-                    setInfoDialogProps({
-                        parrafo: response?.despachoCreate.message,
-                        titulo: "Despacho de recetas",
-                        isOpen: true,
-                    });
                 })
                 .catch((error) => {
                     // Handle errors here
@@ -220,6 +214,7 @@ export function Terminal() {
     });
 
     const cancelar = () => {
+        setProductosRadioGroup([]);
         setRecetaProductos([]);
         dispatch(updateDespacho(defaultValues));
     };
@@ -400,10 +395,11 @@ export function Terminal() {
         <div className="isolate px-7 py-4 min-h-screen mb-60">
             <TurnoCloseButton />
 
-            <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} />
+            <BotonImprimir reiniciarForm={cancelar} recetaProductos={recetaProductos} ref={botonImprimirRef} />
 
             <div className="mx-auto max-w-2xl text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Despacho de Recetas</h2>
+                {btnSubmitDisabled && <Loader label={`Registrando despacho`} />}
             </div>
             <div className="grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-2">
                 <div className="">
@@ -436,19 +432,8 @@ export function Terminal() {
                             <div className="sm:grid-cols-1 py-6">
                                 <RadioGroupTipoReceta
                                     emiteRecetaElectronica={terminal.recetaElectronica}
-                                    setTipoReceta={setEsRecetaElectronica}
-                                />
-                                {/* <label htmlFor="fecha-receta" className="block text-sm font-semibold leading-6 text-gray-900">
-                                    Fecha
-                                </label>
-                                <div className="mt-1">
-                                    <input
-                                        type="date"
-                                        id="fecha-receta"
-                                        autoComplete="fecha-receta"
-                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
-                                    />
-                                </div> */}
+                                    setTipoReceta={setIsRecetaElectronica}
+                                />                                
                             </div>
                             <div className="sm:grid-cols-1">
                                 <label htmlFor="no-receta" className="block text-sm font-semibold leading-6 text-gray-900">

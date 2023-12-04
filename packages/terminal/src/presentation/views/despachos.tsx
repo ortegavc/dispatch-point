@@ -270,7 +270,7 @@ export const Despachos = ()=> {
 
     return (
         <>
-        <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} />
+        <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} reiniciarForm={false}/>
             <div className="p-8 pb-2 pt-2 w-full grid grid-cols-2">
                 <legend className="text-blue-500 justify-start p-2 text-lg font-semibold">
                     Lista de Despachos
