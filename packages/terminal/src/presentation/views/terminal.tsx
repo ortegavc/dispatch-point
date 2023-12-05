@@ -214,18 +214,23 @@ export function Terminal() {
     };
 
     const searchPaciente = () => {
+        setIsSearchingPaciente(true);
         getPacienteIdentificacionLazyQuery({
             variables: {
                 identificacion: datosDespacho.paciente.identificacion,
             },
             onCompleted: async ({ pacienteIdentificacion }: any) => {
+                setIsSearchingPaciente(false);
                 if (pacienteIdentificacion) {
                     const paciente: IPacienteIdentificacion = pacienteIdentificacion;
                     const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
                     const datosDespachoUpdated = { ...datosDespacho, ...{paciente: pacienteUpdated, identificareceptor: paciente.identificacion, nombrereceptor: paciente.nombre} };
                     dispatch(updateDespacho(datosDespachoUpdated));
-                }
+                }                
             },
+            onError: () => {
+                setIsSearchingPaciente(false);
+            }
         });
     };
 
@@ -448,6 +453,7 @@ export function Terminal() {
                                             if (e.keyCode === 9 || e.keyCode === 13) {
                                                 if (isRecetaElectronica) {
                                                     handleClickSearchReceta();
+                                                    e.preventDefault();
                                                 }
                                             }
                                         }}
@@ -480,9 +486,10 @@ export function Terminal() {
                                                 message: "Formato incorrecto",
                                             },
                                         })}
-                                        onKeyDown={(e: React.KeyboardEvent) => {
-                                            if (e.keyCode === 9 || e.keyCode === 13) {
+                                        onKeyDown={(e: React.KeyboardEvent) => {                                            
+                                            if (e.keyCode === 9 || e.keyCode === 13) {                                                
                                                 searchPaciente();
+                                                e.preventDefault();
                                             }
                                         }}
                                     />
