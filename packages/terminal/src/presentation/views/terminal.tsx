@@ -222,7 +222,7 @@ export function Terminal() {
                 if (pacienteIdentificacion) {
                     const paciente: IPacienteIdentificacion = pacienteIdentificacion;
                     const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
-                    const datosDespachoUpdated = { ...datosDespacho, paciente: pacienteUpdated };
+                    const datosDespachoUpdated = { ...datosDespacho, ...{paciente: pacienteUpdated, identificareceptor: paciente.identificacion, nombrereceptor: paciente.nombre} };
                     dispatch(updateDespacho(datosDespachoUpdated));
                 }
             },
