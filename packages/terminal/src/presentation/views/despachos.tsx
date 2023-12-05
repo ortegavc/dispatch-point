@@ -44,14 +44,12 @@ export const Despachos = ()=> {
     const [getDespachoCollectionLazyQuery, {loading}] = useDespachoCollectionLazyQuery();
     const [loadingSearchDespachos, setLoadingSearchDespachos] = useState<boolean>(false);
     const [modalViewOpen, setModalViewOpen] = useState<boolean>(false);
-    const [modalPDFOpen, setModalPDFOpen] = useState<boolean>(false);
     const [row, setRow] = useState<any>(null);
     const [mensajeGridDespachos, setMensajeGridDespachos] = useState<string>("");
     const [recetaProductos, setRecetaProductos] = useState<IProducto[]>([]);
     const botonImprimirRef = React.useRef<any>(null);
     const {useDespachoLazyQuery} = graphql;
     const [getDespachoLazyQuery, {loadingDataPrint}] = useDespachoLazyQuery();
-    // const [dataDespacho, setDataDespacho] = useState<any>()
     const openView = (row: any) => {
         console.log(row);
         setModalViewOpen(true);
@@ -110,7 +108,7 @@ export const Despachos = ()=> {
                             idUsuario: usuariocreacion.id,
                             rolUsuario: ''
                         },
-                        id: -1,//Necesario poner negativo para ocultar el botón imprimir 
+                        id: -1,//Necesario poner negativo para ocultar el botón imprimir
                         nombre: turno.terminal.nombre,
                         recetaElectronica: true,
 
@@ -283,8 +281,10 @@ export const Despachos = ()=> {
                         placeholder="Filtrar por:"
                         setDataGridRecord={setDataGridRecord}
                         setMensajeGridDespachos={setMensajeGridDespachos}
+                        loadingSearchDespachos={loadingSearchDespachos}
                         setLoadingSearchDespachos={setLoadingSearchDespachos}
                     />
+                    {loadingSearchDespachos && <Loader />}
                 </div>
             </div>
             <div className="p-8 pt-0 grid grid-cols-1 w-full">

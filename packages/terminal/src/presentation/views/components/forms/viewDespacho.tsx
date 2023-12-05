@@ -28,7 +28,6 @@ export function ViewDespacho({
 
     //Hook UseEffect
     useEffect(() => {
-        console.log(despacho);
         if (despacho?.id) {
             getDespachoLazyQuery(
                 {
@@ -36,7 +35,6 @@ export function ViewDespacho({
                         id: despacho?.id
                     },
                     onCompleted: (c: any) => {
-                        console.log(c);
                         setDataDespacho(c.despacho)
                     }
                 }
