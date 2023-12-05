@@ -72,7 +72,7 @@ export function Terminal() {
         openCloseModalDistLote();
     };
 
-    const addLotesDespachoDetalle = (lotes: IStockProductoBodegaItem[]) => {
+    const addLotesDespachoDetalle = (lotes: IStockProductoBodegaItem[], oid: string) => {
         lotes.forEach((lote: IStockProductoBodegaItem) => {
             dispatch(
                 addMedicamento({
@@ -81,6 +81,7 @@ export function Terminal() {
                     cantidadrequerida: productoModal.cantidadrequerida,
                     lote_id: parseInt(lote.LOTEID),
                     producto_id: lote.PRODUCTOID,
+                    oid: oid,
                 })
             );
         });
@@ -95,8 +96,8 @@ export function Terminal() {
         console.log("finalizarDistribucionLote");
         const index = recetaProductos.findIndex((item: IProducto) => item.id === productoModal.id);
         if (index >= 0) {
-            console.log("finalizarDistribucionLote: producto ya esta en recetaProductos");
             const producto = { ...recetaProductos[index] };
+            console.log("finalizarDistribucionLote: producto ya esta en recetaProductos", producto);
             if (JSON.stringify(producto) !== JSON.stringify(productoModal)) {
                 console.log("finalizarDistribucionLote: actualizar recetaProductos");
                 // Actualizar receta, usada en form visual
@@ -116,17 +117,16 @@ export function Terminal() {
                     console.log("finalizarDistribucionLote: actualizar despachoDetalle:", tmpDespachoDetalle);
                     dispatch(updateMedicamento(tmpDespachoDetalle));
                 } else {
-                    console.log("Agregar lotes a despachodetalle en storage de redux");
+                    console.log("Agregar lotes a despachodetalle en storage de redux", productoModal.oid);
                     // Agregar lotes a despachodetalle en storage de redux
-                    addLotesDespachoDetalle(productoModal.lotes);
+                    addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
                 }
             }
         } else {
-            // TODO: revisar si este bloque de codigo es necesario, caso contrario suprimir
-            console.log("finalizarDistribucionLote: producto no esta en recetaProductos, REVISAR");
+            // Finalizar Distribucion Lote Receta Manual
             setRecetaProductos([...recetaProductos, productoModal]);
             // Agregar lotes a despachodetalle en storage de redux
-            addLotesDespachoDetalle(productoModal.lotes);
+            addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
         }
         setModalDistLoteIsOpen(false);
         setProductoModal(null);
@@ -178,6 +178,9 @@ export function Terminal() {
             });
         } else {
             setBtnSubmitDisabled(true);
+            // Descartar lotes no utilizados
+            data.despachodetalle = data.despachodetalle.filter((item) => item.cantidaddespachada > 0);
+            // POST
             createDespachoService({ ...data, ...{ fechareceta: formattedDate, turno_id: terminal.turno.id } }, mutator)
                 .then((response: any) => {
                     // You can access the response here
@@ -208,8 +211,6 @@ export function Terminal() {
                     console.log("Submit End");
                 });
         }
-        // Descartar lotes no utilizados
-        data.despachodetalle = data.despachodetalle.filter((item) => item.cantidaddespachada > 0);
     };
 
     // Watch in Field Array
@@ -243,7 +244,7 @@ export function Terminal() {
         });
     };
 
-    console.log("Validation errors", errors);
+    //console.log("Validation errors", errors);
 
     useEffect(() => {
         console.log("state.terminal", terminal);
@@ -351,23 +352,36 @@ export function Terminal() {
                     setIsSearchingReceta(false);
                     const recetaElectronica: IRecetaElectronica = data?.Receta;
                     const objetoDespacho: IDespacho = await casoUsoRecetaElectronica(recetaElectronica);
-                    dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho
+                    dispatch(updateDespacho(objetoDespacho)); // Guardar datos en state.despacho, solo header, no detalle
                     // Agregar items de receta electronica al componente de lista de receta
-                    const productos = recetaElectronica.recetaDetalle.map((item: IRecetaDetalle): IProducto => {
-                        return {
-                            cantidaddespachada: 0,
-                            cantidadrequerida: item.cantidad_prescrita,
-                            codigoproducto: item.producto.codigoproducto,
-                            estado: true,
-                            id: item.producto.id,
-                            lotes: [],
-                            manejaLote: !!item.producto.manejalote,
-                            nombre: item.producto.nombre,
-                            stock: item.producto.productostockbodega?.saldo ?? 0,
-                            unidadmedida_id: item.producto.unidadmedidaproducto.id,
-                        };
-                    });
+                    const productos = recetaElectronica.recetaDetalle
+                        .filter((item: IRecetaDetalle) => item.cantidad_dispensada < item.cantidad_prescrita) // filtrar items con cantidades pendientes de dispensar
+                        .map((item: IRecetaDetalle): IProducto => {
+                            return {
+                                cantidaddespachada: 0,
+                                cantidadrequerida: item.cantidad_prescrita - item.cantidad_dispensada,
+                                codigoproducto: item.producto.codigoproducto,
+                                estado: true,
+                                id: item.producto.id,
+                                lotes: [],
+                                manejaLote: !!item.producto.manejalote,
+                                nombre: item.producto.nombre,
+                                oid: item.oid,
+                                stock: item.producto.productostockbodega?.saldo ?? 0,
+                                unidadmedida_id: item.producto.unidadmedidaproducto.id,
+                            };
+                        });
                     setRecetaProductos(productos);
+                },
+                onError: (e: any) => {
+                    setIsSearchingReceta(false);
+                    setInfoDialogProps({
+                        parrafo:
+                            "Se ha detectado un error en la consulta de receta eléctronica, por favor verfique el número ingresado.",
+                        titulo: "Despacho de recetas",
+                        isOpen: true,
+                    });
+                    console.error(e);
                 },
             });
         }
@@ -479,12 +493,15 @@ export function Terminal() {
                                     Identificación Paciente
                                 </label>
                                 <div className="mt-0 relative">
-                                    <SearchButton handleClickSearch={searchPaciente} isSearching={isSearchingPaciente} />
+                                    {!isRecetaElectronica && (
+                                        <SearchButton handleClickSearch={searchPaciente} isSearching={isSearchingPaciente} />
+                                    )}
                                     <input
                                         type="text"
                                         id="dni-paciente"
                                         autoComplete="dni-paciente"
                                         className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
+                                        readOnly={isRecetaElectronica}
                                         {...register("paciente.identificacion", {
                                             required: "Identificación de paciente requerido",
                                             pattern: {
@@ -518,6 +535,7 @@ export function Terminal() {
                                         id="nombre-paciente"
                                         autoComplete="nombre-paciente"
                                         className="block w-full rounded-md border-0 px-3.5 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
+                                        readOnly={isRecetaElectronica}
                                         {...register("paciente.nombre", {
                                             required: "Nombre de paciente requerido",
                                             minLength: {
@@ -615,7 +633,7 @@ export function Terminal() {
                                         type="text"
                                         id="dni-receptor"
                                         autoComplete="dni-receptor"
-                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
+                                        className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 text-right shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                         {...register("identificareceptor", {
                                             required: "Identificación del receptor requerido",
                                             pattern: {
@@ -670,6 +688,7 @@ export function Terminal() {
                                     autoComplete="nombre-emisor"
                                     className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
                                     placeholder="Ingrese nombres y apellidos del profesional que emitió la receta"
+                                    readOnly={isRecetaElectronica}
                                     {...register("emisor", {
                                         required: "Nombre de emisor de receta requerido",
                                         minLength: {

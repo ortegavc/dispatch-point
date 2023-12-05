@@ -1,7 +1,7 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { graphql, useEventDispatcher } from "@msp/shared";
-import { addTerminal } from "@presentation/actions";
+import { addTerminal, resetTerminal } from "@presentation/actions";
 import { RootState } from "@presentation/stores";
 import { useNavigate } from "react-router-dom";
 
@@ -14,11 +14,7 @@ export const TurnoCloseButton = () => {
     //CERRAR TURNO
     const [cerrarTurno] = useTurnoCloseMutation({
         onCompleted: (data: any) => {
-            dispatch(
-                addTerminal({
-                    data: null,
-                })
-            );
+            dispatch(resetTerminal());
             eventDispatcher.dispatch("infoUserClicked", {
                 type: "infoUserClicked",
                 nombre: "",

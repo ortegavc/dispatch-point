@@ -14,6 +14,7 @@ interface Producto {
     id: number;
     manejaLote: boolean;
     nombre: string;
+    oid: string;
     stock: number;
     cantidadrequerida: number;
     cantidaddespachada: number;
