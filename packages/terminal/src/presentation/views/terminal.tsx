@@ -1,11 +1,11 @@
-import React, { useEffect, useState, useRef, KeyboardEvent } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useForm, useFieldArray, SubmitHandler } from "react-hook-form";
 import { AdjustmentsHorizontalIcon, TrashIcon } from "@heroicons/react/20/solid";
 import { createDespachoService } from "@application/services/despachoCreateService";
 import { casoUsoRecetaElectronica } from "@application/useCases";
-import { graphql, Loader, Spinner, SearchButton } from "@msp/shared";
+import { graphql, Loader, SearchButton } from "@msp/shared";
 import {
     IDespacho,
     IDespachoDetalle,
@@ -20,7 +20,6 @@ import { RootState } from "@presentation/stores";
 import { InfoDialog, TurnoCloseButton } from "./components";
 import { SearchBar, ModalDistribucionLote, GridProductos, RadioGroupTipoReceta } from "./components/forms";
 import { BotonImprimir } from "./imprimir/botonImprimir";
-import { error } from "console";
 
 function classNames(...classes: string[]) {
     return classes.filter(Boolean).join(" ");
@@ -67,7 +66,6 @@ export function Terminal() {
     const botonImprimirRef = React.useRef<any>(null);
 
     const editarDistribucionLotes = (producto: IProducto) => {
-        console.log("editarDistribucionLotes invoked for", producto);
         setProductoModal(producto);
         openCloseModalDistLote();
     };
@@ -93,13 +91,10 @@ export function Terminal() {
     };
 
     const finalizarDistribucionLote = () => {
-        console.log("finalizarDistribucionLote");
         const index = recetaProductos.findIndex((item: IProducto) => item.id === productoModal.id);
         if (index >= 0) {
             const producto = { ...recetaProductos[index] };
-            console.log("finalizarDistribucionLote: producto ya esta en recetaProductos", producto);
             if (JSON.stringify(producto) !== JSON.stringify(productoModal)) {
-                console.log("finalizarDistribucionLote: actualizar recetaProductos");
                 // Actualizar receta, usada en form visual
                 const tmpReceta = [...recetaProductos];
                 tmpReceta[index] = productoModal;
@@ -107,17 +102,14 @@ export function Terminal() {
                 // Actualizar state en redux
                 if (datosDespacho.despachodetalle.length) {
                     // Actualizar lotes a despachodetalle en storage de redux
-                    console.log("Actualizar lotes a despachodetalle en storage de redux");
                     const tmpDespachoDetalle = [...datosDespacho.despachodetalle].map((lote: IDespachoDetalle, index) => {
                         if (lote.producto_id === productoModal.id) {
                             return { ...lote, cantidaddespachada: productoModal.lotes[index].CANTIDADDISTRIBUIDA };
                         }
                         return { ...lote };
                     });
-                    console.log("finalizarDistribucionLote: actualizar despachoDetalle:", tmpDespachoDetalle);
                     dispatch(updateMedicamento(tmpDespachoDetalle));
                 } else {
-                    console.log("Agregar lotes a despachodetalle en storage de redux", productoModal.oid);
                     // Agregar lotes a despachodetalle en storage de redux
                     addLotesDespachoDetalle(productoModal.lotes, productoModal.oid);
                 }
@@ -160,7 +152,6 @@ export function Terminal() {
     };
 
     const onSubmit: SubmitHandler<IDespacho> = (data) => {
-        console.log("SubmitHandler started");
         const mutator: {} = { create: setDespachoCreate };
         // Format the date as "YYYY-MM-DD"
         const formattedDate = new Date().toISOString().slice(0, 10);
@@ -202,7 +193,6 @@ export function Terminal() {
                     });
                 })
                 .finally(() => {
-                    console.log("Submit End");
                 });
         }
     };
@@ -239,10 +229,8 @@ export function Terminal() {
         });
     };
 
-    //console.log("Validation errors", errors);
 
     useEffect(() => {
-        console.log("state.terminal", terminal);
         if (!terminal.id) {
             navigate("/terminal");
         }
@@ -255,7 +243,6 @@ export function Terminal() {
     }, [isRecetaElectronica]);
 
     useEffect(() => {
-        console.log("useEffect reset(datosDespacho)", datosDespacho);
         reset(datosDespacho);
     }, [datosDespacho, reset]);
 
@@ -308,7 +295,6 @@ export function Terminal() {
 
                                 // Los productos que requieren distribución por lote se agregan al finalizar el modal de distribución
                             } else {
-                                console.log("Producto no maneja lote", productoGridSelected);
 
                                 setRecetaProductos([...recetaProductos, productoGridSelected]);
                                 dispatch(
