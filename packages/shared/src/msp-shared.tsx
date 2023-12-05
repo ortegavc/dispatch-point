@@ -9,7 +9,7 @@ import { AuthClientTokens } from '@react-keycloak/core/lib/types';
 import { Main, onEvent, onTokens, RequireAuth } from "layout";
 import Keycloak from "keycloak-js";
 import { ReactKeycloakProvider } from "@react-keycloak/web";
-import { ApolloProvider } from '@apollo/client';
+import { ApolloProvider, from } from '@apollo/client';
 import { client } from '@codegen/client'
 import * as graphql from "@graphql/__generated__/graphql-types";
 
@@ -62,5 +62,6 @@ export default Layout;
 export { graphql }
 export * as sharedService from '@services/sharedServices';
 export { useEventDispatcher } from "@eventDispatcher/EventDispatcherContext";
+export * from './components';
 export * from './widgets';
-export {Datatable} from '@components/datatable/DataTable';
+// export {Datatable} from '@components/datatable/DataTable';

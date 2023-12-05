@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { graphql, useEventDispatcher } from "@msp/shared";
+import { ConfirmDialog, graphql, useEventDispatcher } from "@msp/shared";
 import { addTerminal, resetTerminal } from "@presentation/actions";
 import { RootState } from "@presentation/stores";
 import { useNavigate } from "react-router-dom";
@@ -10,6 +10,7 @@ export const TurnoCloseButton = () => {
     const navigate = useNavigate();
     const eventDispatcher = useEventDispatcher();
     const dispatch = useDispatch();
+    const [confirmDialogOpen, setConfirmDialogOpen] = useState<boolean>(false); 
     const { useTerminalUsuarioListLazyQuery, useTurnoOpenMutation, useTurnoCloseMutation } = graphql;
     //CERRAR TURNO
     const [cerrarTurno] = useTurnoCloseMutation({
@@ -32,6 +33,12 @@ export const TurnoCloseButton = () => {
 
     const handleTurnoClose = () => {
         if (terminal.turno.id) {
+            setConfirmDialogOpen(true);    
+        }
+    };
+
+    const handleDialogResponse = (response: boolean) => {
+        if(response) {
             cerrarTurno({
                 variables: {
                     dataInput: {
@@ -41,14 +48,18 @@ export const TurnoCloseButton = () => {
                 },
             });
         }
-    };
+        setConfirmDialogOpen(false);
+    }
 
     return (
-        <button
-            className="bg-red-500 text-white rounded-md mr-8 p-2 hover:bg-red-600 focus:outline-none top-left"
-            onClick={handleTurnoClose}
-        >
-            Cerrar Turno
-        </button>
+        <>
+            <ConfirmDialog isOpen={confirmDialogOpen} title={`Cerrar turno`} paragraph={`¿Está seguro que desea cerrar el turno?`} setResponse={handleDialogResponse}/>
+            <button
+                className="bg-red-500 text-white rounded-md mr-8 p-2 hover:bg-red-600 focus:outline-none top-left"
+                onClick={handleTurnoClose}
+            >
+                Cerrar Turno
+            </button>
+        </>        
     );
 };
