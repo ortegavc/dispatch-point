@@ -204,9 +204,11 @@ export function Terminal() {
     });
 
     const cancelar = () => {
+        setIsRecetaElectronica(true);  // Esta orden produce un borrado del texto de búsqueda de productos
         setProductosRadioGroup([]);
         setRecetaProductos([]);
         dispatch(updateDespacho(defaultValues));
+        setTimeout(() => setIsRecetaElectronica(false));
     };
 
     const closeInfoDialog = () => {
@@ -226,7 +228,7 @@ export function Terminal() {
                     const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
                     const datosDespachoUpdated = { ...datosDespacho, ...{paciente: pacienteUpdated, identificareceptor: paciente.identificacion, nombrereceptor: paciente.nombre} };
                     dispatch(updateDespacho(datosDespachoUpdated));
-                }                
+                }
             },
             onError: () => {
                 setIsSearchingPaciente(false);
@@ -424,7 +426,7 @@ export function Terminal() {
                                 <RadioGroupTipoReceta
                                     emiteRecetaElectronica={terminal.recetaElectronica}
                                     setTipoReceta={setIsRecetaElectronica}
-                                />                                
+                                />
                             </div>
                             <div className="sm:grid-cols-1">
                                 <label htmlFor="no-receta" className="block text-sm font-semibold leading-6 text-gray-900">
@@ -486,8 +488,8 @@ export function Terminal() {
                                                 message: "Formato incorrecto",
                                             },
                                         })}
-                                        onKeyDown={(e: React.KeyboardEvent) => {                                            
-                                            if (e.keyCode === 9 || e.keyCode === 13) {                                                
+                                        onKeyDown={(e: React.KeyboardEvent) => {
+                                            if (e.keyCode === 9 || e.keyCode === 13) {
                                                 searchPaciente();
                                                 e.preventDefault();
                                             }
