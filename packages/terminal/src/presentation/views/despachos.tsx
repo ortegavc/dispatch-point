@@ -108,7 +108,7 @@ export const Despachos = ()=> {
                             idUsuario: usuariocreacion.id,
                             rolUsuario: ''
                         },
-                        id: -1,//Necesario poner negativo para ocultar el botón imprimir 
+                        id: -1,//Necesario poner negativo para ocultar el botón imprimir
                         nombre: turno.terminal.nombre,
                         recetaElectronica: true,
 
@@ -281,8 +281,10 @@ export const Despachos = ()=> {
                         placeholder="Filtrar por:"
                         setDataGridRecord={setDataGridRecord}
                         setMensajeGridDespachos={setMensajeGridDespachos}
+                        loadingSearchDespachos={loadingSearchDespachos}
                         setLoadingSearchDespachos={setLoadingSearchDespachos}
                     />
+                    {loadingSearchDespachos && <Loader />}
                 </div>
             </div>
             <div className="p-8 pt-0 grid grid-cols-1 w-full">
