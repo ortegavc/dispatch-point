@@ -204,8 +204,7 @@ export function Terminal() {
     });
 
     const cancelar = () => {
-        setIsRecetaElectronica(true);  // Esta orden produce un borrado del texto de búsqueda de productos
-        setProductosRadioGroup([]);
+        setIsRecetaElectronica(true);  // Producir reinicio en seccion de busqueda de productos textbox y grid
         setRecetaProductos([]);
         dispatch(updateDespacho(defaultValues));
         setTimeout(() => setIsRecetaElectronica(false));
