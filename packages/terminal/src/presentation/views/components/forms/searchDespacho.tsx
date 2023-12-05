@@ -1,6 +1,6 @@
 import React, { ReactEventHandler, useEffect, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import { graphql } from "@msp/shared";
+import {graphql, Spinner} from "@msp/shared";
 import { useSelector } from "react-redux";
 import { RootState } from "@presentation/stores";
 import { Constantes } from "../../../../../../shared/src/helper/constantes";
@@ -12,6 +12,7 @@ interface FilterableListProps {
     datagridOffset: number;
     dispatch: any;
     placeholder: string;
+    loadingSearchDespachos: boolean;
     setDataGridRecord: (p: { dataGridRecord: any }) => void;
     setMensajeGridDespachos: (m: string) => void;
     setLoadingSearchDespachos: (status: boolean) => void;
@@ -62,6 +63,7 @@ export function SearchDespacho({
     placeholder,
     setDataGridRecord,
     setMensajeGridDespachos,
+    loadingSearchDespachos,
     setLoadingSearchDespachos,
 }: FilterableListProps) {
     const { useDespachoCollectionLazyQuery } = graphql;
@@ -77,7 +79,6 @@ export function SearchDespacho({
 
     const handleSearch = () => {
         setLoadingSearchDespachos(true);
-        console.log(criterio);
         return searchDespacho();
     };
 
@@ -113,20 +114,24 @@ export function SearchDespacho({
                     desc: "id",
                 },
             },
-            // fetchPolicy: cache,
             onCompleted: (c: any) => {
-                const pageInfo = c.despachoCollection.pageInfo;
-                dispatch(
-                    setPageinfo({
-                        count: pageInfo.count,
-                        hasNextPage: pageInfo.hasNextPage,
-                        hasPreviousPage: pageInfo.hasPreviousPage,
-                        limit: pageInfo.limit,
-                        offset: pageInfo.offset,
-                    })
-                );
-                dispatch(setDataGridRecord({ dataGridRecord: c.despachoCollection.data }));
-            },
+                if (c.despachoCollection.data.length) {
+                    const pageInfo = c.despachoCollection.pageInfo;
+                    dispatch(
+                        setPageinfo({
+                            count: pageInfo.count,
+                            hasNextPage: pageInfo.hasNextPage,
+                            hasPreviousPage: pageInfo.hasPreviousPage,
+                            limit: pageInfo.limit,
+                            offset: pageInfo.offset,
+                        })
+                    );
+                    dispatch(setDataGridRecord({dataGridRecord: c.despachoCollection.data}));
+                } else {
+                    setMensajeGridDespachos(`No se encontraron registros con el criterio: ${query}`);
+                }
+                setLoadingSearchDespachos(false);
+            }
         });
     };
 
@@ -142,16 +147,19 @@ export function SearchDespacho({
 
     return (
         <div className="relative my-2">
+            {loadingSearchDespachos ? (
+                <Spinner />
+            ) : (
             <span className="pointer-events-auto absolute top-2 left-2 h-6 w-6">
                 <MagnifyingGlassIcon className="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400" aria-hidden="true" />
             </span>
+            )}
             <input
                 id="buscar-despacho"
                 name="buscar-despacho"
                 type="text"
                 autoComplete="buscar-despacho"
                 className="block w-full rounded-md border-0 px-8 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6"
-                // disabled={disabled}
                 placeholder={placeholder}
                 value={query}
                 onChange={handleChangeSearchBar}
