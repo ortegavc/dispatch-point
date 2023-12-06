@@ -193,6 +193,7 @@ export function Terminal() {
                     });
                 })
                 .finally(() => {
+                    console.log("Despacho finalizado");
                 });
         }
     };
@@ -204,7 +205,7 @@ export function Terminal() {
     });
 
     const cancelar = () => {
-        setIsRecetaElectronica(true);  // Producir reinicio en seccion de busqueda de productos textbox y grid
+        setIsRecetaElectronica(true); // Producir reinicio en seccion de busqueda de productos textbox y grid
         setRecetaProductos([]);
         dispatch(updateDespacho(defaultValues));
         setTimeout(() => setIsRecetaElectronica(false));
@@ -225,16 +226,22 @@ export function Terminal() {
                 if (pacienteIdentificacion) {
                     const paciente: IPacienteIdentificacion = pacienteIdentificacion;
                     const pacienteUpdated = { ...datosDespacho.paciente, ...{ nombre: paciente.nombre, id: paciente.id } };
-                    const datosDespachoUpdated = { ...datosDespacho, ...{paciente: pacienteUpdated, identificareceptor: paciente.identificacion, nombrereceptor: paciente.nombre} };
+                    const datosDespachoUpdated = {
+                        ...datosDespacho,
+                        ...{
+                            paciente: pacienteUpdated,
+                            identificareceptor: paciente.identificacion,
+                            nombrereceptor: paciente.nombre,
+                        },
+                    };
                     dispatch(updateDespacho(datosDespachoUpdated));
                 }
             },
             onError: () => {
                 setIsSearchingPaciente(false);
-            }
+            },
         });
     };
-
 
     useEffect(() => {
         if (!terminal.id) {
@@ -286,6 +293,8 @@ export function Terminal() {
                             ? c.productoStockBodega[0].saldodisponible
                             : 0;
 
+                        productoGridSelected.costo = c.productoStockBodega[0].valorpromedio ?? 0;  // Se necesita en el impreso del comprobante
+
                         if (productoGridSelected.stock) {
                             if (productoGridSelected.manejaLote) {
                                 setProductoModal({
@@ -301,7 +310,6 @@ export function Terminal() {
 
                                 // Los productos que requieren distribución por lote se agregan al finalizar el modal de distribución
                             } else {
-
                                 setRecetaProductos([...recetaProductos, productoGridSelected]);
                                 dispatch(
                                     addMedicamento({
@@ -347,6 +355,7 @@ export function Terminal() {
                             return {
                                 cantidaddespachada: 0,
                                 cantidadrequerida: item.cantidad_prescrita - item.cantidad_dispensada,
+                                costo: 0,
                                 codigoproducto: item.producto.codigoproducto,
                                 estado: true,
                                 id: item.producto.id,
@@ -387,12 +396,12 @@ export function Terminal() {
         <div className="isolate px-7 py-4 min-h-screen mb-60">
             <TurnoCloseButton />
 
-            <BotonImprimir reiniciarForm={cancelar} recetaProductos={recetaProductos} ref={botonImprimirRef} />
-
             <div className="mx-auto max-w-2xl text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Despacho de Recetas</h2>
                 {btnSubmitDisabled && <Loader label={`Registrando despacho`} />}
+                <BotonImprimir reiniciarForm={cancelar} recetaProductos={recetaProductos} ref={botonImprimirRef} />
             </div>
+
             <div className="grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-2">
                 <div className="">
                     <div className="border rounded px-2 py-2">

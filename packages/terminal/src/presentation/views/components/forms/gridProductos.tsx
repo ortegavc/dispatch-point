@@ -1,25 +1,12 @@
 import React from "react";
 import { RadioGroup } from "@headlessui/react";
+import { IProducto } from "@domain/models";
 
 interface GridProductosProps {
-    productoGridSelected: Producto | null;
-    productosRadioGroup: Producto[] | [];
-    setProductoGridSelected: (productoGridSelected: Producto) => void;
-    setProductosRadioGroup: (productosRadioGroup: Producto[]) => void;
-}
-
-interface Producto {
-    codigoproducto: string;
-    estado: boolean;
-    id: number;
-    manejaLote: boolean;
-    nombre: string;
-    oid: string;
-    stock: number;
-    cantidadrequerida: number;
-    cantidaddespachada: number;
-    unidadmedida_id: number;
-    lotes: any[];
+    productoGridSelected: IProducto | null;
+    productosRadioGroup: IProducto[] | [];
+    setProductoGridSelected: (productoGridSelected: IProducto) => void;
+    setProductosRadioGroup: (productosRadioGroup: IProducto[]) => void;
 }
 
 function classNames(...classes: string[]) {

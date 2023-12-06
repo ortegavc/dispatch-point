@@ -14,6 +14,7 @@ export interface IProducto {
     stock: number;
     cantidadrequerida: number;
     cantidaddespachada: number;
+    costo: number;
     unidadmedida_id: number;
     lotes: IStockProductoBodegaItem[];
 }

@@ -127,26 +127,11 @@ export const Despachos = () => {
                 unidadmedida_id: item.producto.unidadmedidaproducto.nombre,
                 cantidadrequerida: item.cantidadrequerida,
                 cantidaddespachada: item.cantidaddespachada,
+                costo: item.costo,
                 estado: true,
                 manejaLote: true,
                 stock: 0,
-                lotes: [
-                    {
-                        CANTIDAD: 0,
-                        CANTIDADDISTRIBUIDA: 0,
-                        CODIGOPRODUCTO: 0,
-                        COSTO: item.costo,
-                        FECHACADUCIDAD: item.lote.fechacaducidad,
-                        FECHAELABORACION: item.lote.numerolote,
-                        LOTEID: item.lote.id,
-                        NOMBRE: "",
-                        NUMEROLOTE: "",
-                        PRODUCTOID: "",
-                        UNIDADMEDIDAABREVIATURA: "",
-                        UNIDADMEDIDAID: "",
-                        UNIDADMEDIDANOMBRE: "",
-                    },
-                ],
+                lotes: [],
             }));
 
             if (Array.isArray(datosProductos)) {
@@ -257,7 +242,7 @@ export const Despachos = () => {
         setRow(null);
     };
 
-    const reiniciarDespacho = () => {        
+    const reiniciarDespacho = () => {
         dispatch(updateDespacho(defaultValues));
     };
 
