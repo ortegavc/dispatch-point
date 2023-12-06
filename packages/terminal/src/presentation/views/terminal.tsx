@@ -293,7 +293,7 @@ export function Terminal() {
                             ? c.productoStockBodega[0].saldodisponible
                             : 0;
 
-                        productoGridSelected.costo = c.productoStockBodega[0].valorpromedio ?? 0;  // Se necesita en el impreso del comprobante
+                        productoGridSelected.costo = c.productoStockBodega[0].valorpromedio ?? 0; // Se necesita en el impreso del comprobante
 
                         if (productoGridSelected.stock) {
                             if (productoGridSelected.manejaLote) {
@@ -399,7 +399,13 @@ export function Terminal() {
             <div className="mx-auto max-w-2xl text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Despacho de Recetas</h2>
                 {btnSubmitDisabled && <Loader label={`Registrando despacho`} />}
-                <BotonImprimir reiniciarForm={cancelar} recetaProductos={recetaProductos} ref={botonImprimirRef} />
+                <BotonImprimir
+                    entidad={terminal.entidad}
+                    headerDespacho={defaultValues}
+                    reiniciarForm={cancelar}
+                    recetaProductos={recetaProductos}
+                    ref={botonImprimirRef}
+                />
             </div>
 
             <div className="grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-2">

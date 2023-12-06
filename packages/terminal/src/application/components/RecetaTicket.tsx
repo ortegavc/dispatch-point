@@ -2,6 +2,7 @@ import React, { PureComponent } from "react";
 import { IDespacho, IProducto } from "@domain/models";
 import { ITerminal } from "@domain/models/terminal.model";
 import { frontendDb } from "@infrastructure/db/configuracion";
+import { IEntidad } from "@domain/models/entidad.model";
 
 interface RecetaTicketProps {
     text: string;
@@ -54,7 +55,6 @@ export class RecetaTicket extends PureComponent<RecetaTicketProps, RecetaTicketS
 
     render() {
         const { text, terminal, receta, recetaProductos, PAGE_SIZE } = this.props;
-        console;
 
         return (
             <div className="relativeCSS">
@@ -72,11 +72,11 @@ export class RecetaTicket extends PureComponent<RecetaTicketProps, RecetaTicketS
                     <h2 className="text-center  font-semibold">MINISTERIO DE SALUD PUBLICA</h2>
                     <div className="h-8"></div>
                     <p className="text-sm">
-                        <strong>Entidad:</strong> {terminal.entidad.nombre}
+                        <strong>Entidad:</strong> {terminal.entidad?.nombre}
                     </p>
                     <p className="text-sm">
                         <strong>Dirección:</strong>
-                        {terminal.entidad.direccion}
+                        {terminal.entidad?.direccion}
                     </p>
                     <hr className="my-2" />
                     <p className="text-sm">

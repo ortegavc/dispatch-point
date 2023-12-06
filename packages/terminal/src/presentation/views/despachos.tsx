@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@presentation/stores";
 import {
-    addTerminal,
-    updateDespacho,
     setDatagridPaginationLimit,
     setDatagridPaginationOffset,
     setDataGridRecord,
@@ -14,7 +12,7 @@ import { SearchDespacho } from "./components/forms";
 import { Constantes } from "../../../../shared/src/helper/constantes";
 import { ViewDespacho } from "@presentation/views/components/forms/viewDespacho";
 import { BotonImprimir } from "@presentation/views/imprimir/botonImprimir";
-import { IDespacho, IProducto } from "@domain/models";
+import { IDespacho, IProducto, initialState } from "@domain/models";
 
 interface IGridValues {
     name: string;
@@ -40,8 +38,7 @@ export const Despachos = () => {
         cache,
         datosBusquedaFiltro,
     }: any = useSelector<RootState>((state) => state.utilitario);
-    const datosDespacho = useSelector((state: RootState) => state.despacho);
-    const [defaultValues] = useState<IDespacho>(datosDespacho);
+    const [datosDespacho, setDatosDespacho] = useState<IDespacho>(initialState);
     const { useDespachoCollectionLazyQuery } = graphql;
     const [getDespachoCollectionLazyQuery, { loading }] = useDespachoCollectionLazyQuery();
     const [loadingSearchDespachos, setLoadingSearchDespachos] = useState<boolean>(false);
@@ -52,6 +49,7 @@ export const Despachos = () => {
     const botonImprimirRef = React.useRef<any>(null);
     const { useDespachoLazyQuery } = graphql;
     const [getDespachoLazyQuery, { loadingDataPrint }] = useDespachoLazyQuery();
+    const [entidadOrigen, setEntidadOrigen] = useState<any>(null);
     const openView = (row: any) => {
         console.log(row);
         setModalViewOpen(true);
@@ -64,57 +62,24 @@ export const Despachos = () => {
                 id: row?.id,
             },
             onCompleted: (data: any) => {
-                const { entidadorigen, bodegaorigen, turno, usuariocreacion } = data.despacho;
-
-                //Llenamos los datos de la receta
-                dispatch(
-                    updateDespacho({
-                        numeroreceta: data.despacho.documentorespaldo,
-                        identificareceptor: data.despacho.identificareceptor,
-                        nombrereceptor: data.despacho.nombrereceptor,
-                        recetaelectronica: 0,
-                        paciente: {
-                            id: 0,
-                            cttipoidentificacion_id: 0,
-                            identificacion: data.despacho.colaborador?.identificacion,
-                            nombre: data.despacho.colaborador?.nombre,
-                        },
-                        oid: "",
-                        turno_id: 0,
-                        despachodetalle: [],
-                    })
-                );
-                //Llenamos el storage del datos de la terminal
-                dispatch(
-                    addTerminal({
-                        entidad: {
-                            id: 0,
-                            nombre: entidadorigen.nombre,
-                            unicodigo: entidadorigen.unicodigo,
-                            direccion: entidadorigen.direccion,
-                        },
-                        bodega: {
-                            id: 0,
-                            codigo: bodegaorigen.id,
-                            nombre: bodegaorigen.nombre,
-                        },
-                        turno: {
-                            id: 0,
-                            numeroturno: turno.numeroturno,
-                            numerodispensacion: turno.numerodispensacion,
-                            estado: true,
-                            fechainicio: null,
-                            usuario: usuariocreacion.nombres,
-                            idUsuario: usuariocreacion.id,
-                            rolUsuario: "",
-                        },
-                        id: -1, //Necesario poner negativo para ocultar el botón imprimir
-                        nombre: turno.terminal.nombre,
-                        recetaElectronica: true,
-                    })
-                );
+                // const { entidadorigen, bodegaorigen, turno, usuariocreacion } = data.despacho;
+                setDatosDespacho({...datosDespacho, ...{
+                    numeroreceta: data.despacho.documentorespaldo,
+                    identificareceptor: data.despacho.identificareceptor,
+                    nombrereceptor: data.despacho.nombrereceptor,
+                    paciente: {
+                        id: 0,
+                        cttipoidentificacion_id: 0,
+                        identificacion: data.despacho.colaborador?.identificacion,
+                        nombre: data.despacho.colaborador?.nombre,
+                    },
+                    despachodetalle: [],
+                }});
+                setEntidadOrigen(data.despacho.entidadorigen);
             },
         });
+
+        console.log('response getDespachoLazyQuery', dataProductos);
 
         //Llenamos el detalle
 
@@ -243,12 +208,18 @@ export const Despachos = () => {
     };
 
     const reiniciarDespacho = () => {
-        dispatch(updateDespacho(defaultValues));
+        // dispatch(updateDespacho(defaultValues));  // Eliminar lo referente a defaultValues
     };
 
     return (
         <>
-            <BotonImprimir recetaProductos={recetaProductos} ref={botonImprimirRef} reiniciarForm={() => reiniciarDespacho()} />
+            <BotonImprimir
+                entidad={entidadOrigen}
+                headerDespacho={datosDespacho}
+                recetaProductos={recetaProductos}
+                ref={botonImprimirRef}
+                reiniciarForm={() => reiniciarDespacho()}
+            />
             <div className="p-8 pb-2 pt-2 w-full grid grid-cols-2">
                 <legend className="text-blue-500 justify-start p-2 text-lg font-semibold">Lista de Despachos</legend>
                 <div className="justify-center grid grid-cols-1 md:grid-cols-1">
