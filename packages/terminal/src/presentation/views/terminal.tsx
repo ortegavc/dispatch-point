@@ -293,9 +293,8 @@ export function Terminal() {
                             ? c.productoStockBodega[0].saldodisponible
                             : 0;
 
-                        productoGridSelected.costo = c.productoStockBodega[0].valorpromedio ?? 0; // Se necesita en el impreso del comprobante
-
                         if (productoGridSelected.stock) {
+                            productoGridSelected.costo = c.productoStockBodega[0].valorpromedio ?? 0; // Se necesita en el impreso del comprobante
                             if (productoGridSelected.manejaLote) {
                                 setProductoModal({
                                     ...productoGridSelected,
@@ -322,6 +321,7 @@ export function Terminal() {
                                 );
                             }
                         } else {
+                            setProductoGridSelected(null);
                             setInfoDialogProps({
                                 parrafo: "El producto seleccionado no tiene stock.",
                                 titulo: "Despacho de recetas",
