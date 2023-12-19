@@ -1,20 +1,22 @@
 # Proyecto Front-end para Sistema: Terminal de Despacho de Medicamentos e Insumos Médicos.
 **ESTADO**: ACTIVO
 ### Tabla de contenidos
-1. [Actores](#actores)
+1. [Autores](#autores)
 2. [Fases del proyecto](#fases)
 3. [Aspectos funcionales](#aspectos-funcionales)
 4. [Aspectos técnicos](#aspectos-técnicos)
 5. [Procedimiento de instalación](#procedimiento-de-instalación)
 6. [Otros documentos](#otros-documentos)
-
-## Actores
+7. [DevOps](#devops)
+## Autores
 * **Álvaro Sánchez** / MSP - Arquitecto de Software / alvaro.sanchez@msp.gob.ec
-* **Cristian Ortega** / MSP - Responsable Técnico / roberto.maldonado@msp.gob.ec
+* **Cristian Ortega** / MSP - Responsable Técnico / cristhian.ortega@msp.gob.ec
+* **Lorena García** / MSP - Responsable Técnico / lorena.garcia@msp.gob.ec
 
 ## Fases
 - [X] Planificación
 - [X] Implementación
+- [ ] Pruebas
 - [ ] Producción
 
 ### Objetivo:
@@ -65,7 +67,7 @@ Lenguaje de programación: Javascript / typescript
 
 ### A quien va dirigido:
 
-Desarrolladores
+Desarrolladores y DevOps
 
 ## Aspectos Técnicos
 
@@ -73,12 +75,8 @@ Desarrolladores
 ### Pre-requisitos
 
 *   Node js: 18.13.0 LTS
-*   Npm: 8.19.3
-*   yarn
-*   Lerna
-*   single-spa 4.1.3
-
- 
+*   Npm
+*   Yarn
 
 ### Fix Unable to Run Yarn in Windows Terminal – PowerShell
 Si tiene problemas para ejecutar yarn en sistema operativo Windows, abra PowerShell como administrador y ejecute 
@@ -88,25 +86,21 @@ Si tiene problemas para ejecutar yarn en sistema operativo Windows, abra PowerSh
 
 ```plaintext
 $ git clone https://git.msp.gob.ec/microservicios/proyectos/frontend/app_inventario_despacho.git
-
 ```
 ### Instalar las dependencias del proyecto
 
 ```plaintext
-$ yarn bootstrap
-
+$ cd app_inventario_despacho
+$ yarn install
+$ yarn codegen
 ```
 
-```
 ### Ejecutar 
-
 ```plaintext
 $ yarn start
-
 ```
 
 ###  Compilar el código de la aplicación
-
 Es recomendable borrar el código compilado durante el desarrollo y las pruebas.
 
 - Borrar las dependencias y descargar nuevamente
@@ -157,3 +151,30 @@ $ yarn deploy:prod
  - importmap.stg.json (dev y test)
  - importmap.prod.json (producción)
 
+## DevOps
+Para desplegar el proyecto compilado a cualquiera de los tres entornos (dev, test, prod) que en adelante se le llamará **env**.
+### Descargar Repositorio
+Recuerde: el parámetro **env** debe ser reemplazado por dev, test o prod; según entorno de despliegue.
+```sh
+> git clone -b env https://git.msp.gob.ec/microservicios/proyectos/frontend/app_inventario_despacho.git
+```
+### Activar permisos ejecución de bash scripts
+```sh
+> cd app_inventario_despacho
+> for dir in ./scripts/ ./packages/app-root/scripts/ ./packages/import-maps/scripts/ ./packages/shared/scripts/ ./packages/terminal/scripts/; do chmod +x "$dir"*.sh; done
+```
+### Instalar dependencias
+```sh
+> yarn install
+```
+### Compilar objetos
+Recuerde: el parámetro **env** debe ser reemplazado por dev, test o prod; según entorno de despliegue.
+```sh
+> yarn codegen
+> yarn build:shared
+> yarn build:env
+```
+### Deploy
+```sh
+> yarn deploy:env
+```
