@@ -618,6 +618,9 @@ export function Terminal() {
                                     </ul>
                                 </div>
                             </div>
+                            <div className="col-span-full pr-1">
+                                <p className="text-right">Total Items: {recetaProductos.length}</p>
+                            </div>
                             <div>
                                 <label htmlFor="dni-receptor" className="block text-sm font-semibold leading-6 text-gray-900">
                                     Identificación Receptor
