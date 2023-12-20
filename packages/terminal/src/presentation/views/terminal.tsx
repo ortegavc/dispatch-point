@@ -663,7 +663,11 @@ export function Terminal() {
                                             required: "Nombre de receptor requerido",
                                             minLength: {
                                                 value: 6,
-                                                message: "Nombre de paciente debe tener mínimo seis caracteres",
+                                                message: "Nombre de receptor debe tener mínimo 6 caracteres",
+                                            },
+                                            maxLength: {
+                                                value: 40,
+                                                message: "Nombre de receptor debe tener máximo 40 caracteres",
                                             },
                                             pattern: {
                                                 value: /^[A-Za-z\s'-]+$/i,
