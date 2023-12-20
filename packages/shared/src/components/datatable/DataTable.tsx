@@ -3,7 +3,7 @@ import {format} from "date-fns";
 import DataTable,{ ExpanderComponentProps, TableColumn } from "react-data-table-component";
 import { CSVLink } from "react-csv";
 import {Download2Fill} from "@components/views/ViewIcons";
-import {EyeIcon,DocumentArrowDownIcon} from "@heroicons/react/24/solid";
+import {EyeIcon, PrinterIcon} from "@heroicons/react/24/solid";
 
 
 interface columnacampos {
@@ -158,8 +158,8 @@ export function Datatable(props: any) {
                                     className="px-2 py-2 rounded bg-white-600 font-medium text-center hover:bg-white-500 disabled:opacity-75"
                                     onClick={() => onClickPrint(row)}
                             >
-                                <DocumentArrowDownIcon
-                                    className="text-red-500 h-5"
+                                <PrinterIcon
+                                    className="text-gray-500 h-5"
                                     aria-hidden="true"
                                 />
                             </button>{" "}

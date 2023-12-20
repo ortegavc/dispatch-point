@@ -259,6 +259,7 @@ export const DESPACHO_LIST_FIELDS = gql`
         fechaegreso
         id
         numerotransaccion
+        emisor
         periodo
         tipodocumento_id
         tipotransaccion_id
