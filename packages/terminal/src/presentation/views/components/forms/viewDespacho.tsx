@@ -86,38 +86,37 @@ export function ViewDespacho({
                                                     className="flex gap-3 text-xs font-semibold text-blue-500 border p-2 rounded-md uppercase border-slate-300">
                                                     <RiHospitalLine className="w-4 h-4"/> Cabecera Despacho
                                                 </legend>
-                                                <div className="grid md:grid-cols-1 gap-3 mb-2 text-sm">
-                                                    <div className="grid md:grid-cols-2 gap-1">
+                                                <div className="grid md:grid-cols-3 gap-1 mb-5 text-sm">
+                                                    <div className="grid md:grid-cols-1 gap-1">
                                                         <div><b>N° Despacho:</b> {dataDespacho.numerotransaccion}</div>
-                                                        <div><b>Entidad:</b> {dataDespacho.entidadorigen?.nombre}</div>
-                                                    </div>
-                                                    <div className="grid md:grid-cols-2 gap-1">
-                                                        <div><b>Fecha Despacho:</b> {dataDespacho.fechaegreso}</div>
-                                                        <div><b>Punto de
-                                                            Despacho:</b> {dataDespacho.turno?.terminal?.nombre}</div>
-                                                    </div>
-                                                    <div className="grid md:grid-cols-2 gap-1">
-                                                        <div><b>Tipo de
-                                                            Transacción:</b> {dataDespacho.tipotransaccion?.nombre}
-                                                        </div>
-                                                        <div><b>Número de Receta:</b> {dataDespacho.documentorespaldo}
-                                                        </div>
-                                                    </div>
-                                                    <div className="grid md:grid-cols-2 gap-1">
                                                         <div><b>Identificación de
                                                             Paciente:</b> {dataDespacho.colaborador?.identificacion}
                                                         </div>
-                                                        <div><b>Nombre Paciente:</b> {dataDespacho.colaborador?.nombre}
+                                                        <div><b>Número de Receta:</b> {dataDespacho.documentorespaldo}
                                                         </div>
-                                                    </div>
-                                                    <div className="grid md:grid-cols-2 gap-1">
                                                         <div><b>Identificación de
                                                             Receptor:</b> {dataDespacho.identificareceptor}</div>
+                                                    </div>
+                                                    <div className="grid md:grid-cols-1 gap-1">
+                                                        <div><b>Tipo de
+                                                            Transacción:</b> {dataDespacho.tipotransaccion?.nombre}
+                                                        </div>
+                                                        <div><b>Nombre Paciente:</b> {dataDespacho.colaborador?.nombre}
+                                                        </div>
+                                                        <div><b>Punto de
+                                                            Despacho:</b> {dataDespacho.turno?.terminal?.nombre}</div>
                                                         <div><b>Nombre Receptor:</b> {dataDespacho.nombrereceptor}</div>
                                                     </div>
                                                     <div className="grid md:grid-cols-1 gap-1">
+                                                        <div><b>Fecha Despacho:</b> {dataDespacho.fechaegreso}</div>
+                                                        <div><b>Profesional de Salud:</b> {dataDespacho.emisor}
+                                                        </div>
                                                         <div><b>Usuario
                                                             Despacho:</b> {dataDespacho.usuariocreacion?.nombre}</div>
+                                                        <div><b>Entidad:</b> {dataDespacho.entidadorigen?.nombre}</div>
+                                                    </div>
+                                                    <div className="grid md:grid-cols-1 gap-1">
+                                                        <div><b>Observaciones:</b> {dataDespacho.observacion}</div>
                                                     </div>
                                                 </div>
                                             </fieldset>
@@ -135,14 +134,15 @@ export function ViewDespacho({
                                                                 <th className=" border-gray-100 bg-gray-50 p-2 rounded-l-lg text-xs w-10">&nbsp;</th>
                                                                 <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-40">Nombre</th>
                                                                 <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Lote</th>
-                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Fecha
-                                                                    de Caducidad
-                                                                </th>
                                                                 <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Cantidad
                                                                     Solicitada
                                                                 </th>
                                                                 <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Cantidad
                                                                     Despachada
+                                                                </th>
+                                                                <th className=" border-gray-100 bg-gray-50 p-2 text-xs w-20">Costo
+                                                                </th>
+                                                                <th className=" border-gray-150 bg-gray-50 p-2 text-xs w-20">Total
                                                                 </th>
                                                             </tr>
                                                             </thead>
@@ -154,9 +154,10 @@ export function ViewDespacho({
                                                                             <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800 ">{(key + 1)}</td>
                                                                             <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800">{detalle?.producto?.nombre}</td>
                                                                             <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800 text-center">{detalle?.lote?.numerolote}</td>
-                                                                            <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800">{detalle?.lote?.fechacaducidad}</td>
                                                                             <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800 text-center">{detalle?.cantidadrequerida}</td>
                                                                             <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800 text-center">{detalle.cantidaddespachada}</td>
+                                                                            <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800 text-center">{detalle.costo.toFixed(2)}</td>
+                                                                            <td className="border-b border-gray-100 p-2 font-normal text-xs text-gray-800 text-center">{(detalle.cantidaddespachada * detalle.costo).toFixed(2)}</td>
                                                                         </tr>
                                                                     )
                                                                 }
